@@ -1,0 +1,23 @@
+{
+  "name": "testlab",
+  "version": "1.0.0",
+  "description": "Trend test hub",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scorch28/testlab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/scorch28/testlab/issues"
+  },
+  "homepage": "https://github.com/scorch28/testlab#readme",
+  "devDependencies": {
+    "pretendard": "^1.3.9"
+  },
+  "private": true
+}

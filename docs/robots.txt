@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scorch28.github.io/testlab/sitemap.xml

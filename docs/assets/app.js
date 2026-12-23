@@ -1,0 +1,63 @@
+// Quiz runner. window.TEST is embedded by the build.
+(function () {
+  var T = window.TEST;
+  var root = document.getElementById('app');
+  if (!T || !root) return;
+  var picks = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function start() {
+    document.getElementById('intro').hidden = true;
+    root.hidden = false;
+    picks = [];
+    show(0);
+    window.scrollTo(0, 0);
+  }
+
+  function show(i) {
+    var q = T.questions[i];
+    root.innerHTML = '';
+    var bar = el('div', 'bar');
+    var fill = el('i');
+    fill.style.width = Math.round((i / T.questions.length) * 100) + '%';
+    bar.appendChild(fill);
+    root.appendChild(bar);
+    root.appendChild(el('div', 'step', (i + 1) + ' / ' + T.questions.length));
+    root.appendChild(el('div', 'q', q.q));
+    q.a.forEach(function (a) {
+      var b = el('button', 'opt', a.t);
+      b.type = 'button';
+      b.onclick = function () {
+        picks[i] = a.r;
+        if (i + 1 < T.questions.length) show(i + 1);
+        else finish();
+      };
+      root.appendChild(b);
+    });
+    if (i > 0) {
+      var back = el('button', 'back', '← 이전 질문');
+      back.type = 'button';
+      back.onclick = function () { show(i - 1); };
+      root.appendChild(back);
+    }
+  }
+
+  function finish() {
+    var score = {};
+    picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
+    var best = T.order[0];
+    T.order.forEach(function (k) {
+      if ((score[k] || 0) > (score[best] || 0)) best = k;
+    });
+    var qs = location.search ? location.search + '&me=1' : '?me=1';
+    location.href = 'r/' + best + '/' + qs;
+  }
+
+  document.getElementById('start').onclick = start;
+})();
