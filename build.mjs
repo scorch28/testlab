@@ -13,6 +13,8 @@ const readJson = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'ut
 const site = readJson('site.config.json');
 const UI = readJson('src', 'ui.json');
 const withImages = !process.argv.includes('--no-img');
+// Small scripts are inlined so a tap never lands before its handler has loaded.
+const inline = (f) => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8').replace(/<\/script/gi, '<\\/script');
 
 const LANGS = Object.keys(site.langs);
 const DEF = site.defaultLang;
@@ -160,7 +162,7 @@ function testPage(t, lang) {
 </div>
 <div class="card" id="app" hidden></div>`,
     scripts: `<script>window.TEST=${json({ questions: x.questions, answers: t.answers, order: t.order, back: u.back })}</script>
-<script src="${base}/assets/app.js"></script>`,
+<script>${inline('app.js')}</script>`,
   }));
 }
 
@@ -211,7 +213,7 @@ function resultPage(t, lang, key) {
 ${others ? `<h2>${u.others}</h2><div class="all">${others}</div>` : ''}
 </div>`,
     scripts: `<script>window.SHARE=${json(share)}</script>
-<script src="${base}/assets/share.js"></script>`,
+<script>${inline('share.js')}</script>`,
   }));
 }
 
@@ -289,7 +291,7 @@ async function images() {
 // A full build starts from an empty docs/; --no-img keeps the existing images.
 if (withImages) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-for (const f of ['style.css', 'app.js', 'share.js', 'lang.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));
+for (const f of ['style.css', 'lang.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));
 write('.nojekyll', '');
 const urls = [];
 for (const lang of LANGS) {

@@ -44,6 +44,69 @@
 </div>
 <div class="toast" id="toast"></div>
 <script>window.TEST={"questions":[{"q":"12월 31일 밤 11시 50분, 나는?","a":["새 다이어리 첫 장에 올해 목표 10개를 적는 중","분기별 목표가 정리된 표를 마지막으로 점검 중","평소처럼 하던 거 하다가 카운트다운만 봄","이미 자고 있다. 새해는 일어나서 맞으면 됨"]},{"q":"헬스장 1월 등록 이벤트를 봤다","a":["1년 치 결제는 손해 아닌가? 월 단가부터 계산한다","작년 12월에도 다니고 있었어서 해당 없음","이건 운명이다. 12개월 바로 결제","3월에 사람 빠지면 생각해 본다"]},{"q":"친구가 \"올해 목표가 뭐야?\"라고 물으면","a":["\"음… 건강하게 살기?\" 하고 화제를 돌린다","영어, 운동, 독서, 자격증, 저축… 10분째 말하는 중","\"딱히 없어\"라고 하지만 사실 하나 정해둔 게 있다","정리해 둔 목표 목록을 보여준다"]},{"q":"새 다이어리를 샀다. 지금 상태는?","a":["1월은 꽉 찼고 2월부터 새하얗다","색깔별 인덱스와 기호 규칙까지 정해져 있다","하루 한 줄씩, 화려하진 않아도 안 빠지고 쓴다","아직 비닐을 안 뜯었다"]},{"q":"1월 4일, 어제 하기로 한 운동을 못 했다","a":["오늘 하면 된다. 그냥 다시 한다","이미 틀렸다. 2월 1일부터 다시 시작하기로 한다","계획표의 주간 목표 횟수를 조정한다","하기로 했었나…?"]},{"q":"새로운 걸 배우기로 했다. 제일 먼저 하는 일은?","a":["커리큘럼과 후기를 비교한 표부터 만든다","장비부터 풀세트로 산다","일단 무료 영상 하나 틀어놓고 따라 해본다","\"언젠가 배울 것\" 목록에 추가한다"]},{"q":"작년에 세운 목표, 지금 생각해 보면","a":["뭐였는지 기억이 안 난다","달성률을 숫자로 말할 수 있다","1월의 나는 정말 멋있었다","말은 안 했지만 거의 다 했다"]},{"q":"아침 6시 기상 챌린지에 초대받았다","a":["인증샷 각도까지 정해놨다. 내일부터 간다","원래 그 시간에 일어나서 챌린지인 줄 몰랐다","내 수면 시간으로 가능한지 먼저 따져본다","알림을 끄고 조용히 방을 나간다"]},{"q":"나에게 '계획'이란?","a":["세우는 순간이 제일 즐거운 것","나를 불타오르게 하는 것","굳이 말 안 해도 그냥 하는 것","없어도 사는 데 지장 없는 것"]},{"q":"12월의 내가 1월의 나에게 한마디 한다면","a":["\"올해도 하던 대로만 해\"","\"너 그거 3일 간다\"","\"무리하지 마. 어차피 잘 살았어\"","\"표는 그만 만들고 이제 시작해\""]}],"answers":[["fire","excel","turtle","sofa"],["excel","turtle","fire","sofa"],["sofa","fire","turtle","excel"],["fire","excel","turtle","sofa"],["turtle","fire","excel","sofa"],["excel","fire","turtle","sofa"],["sofa","excel","fire","turtle"],["fire","turtle","excel","sofa"],["excel","fire","turtle","sofa"],["turtle","fire","sofa","excel"]],"order":["fire","excel","turtle","sofa"],"back":"← 이전 질문"}</script>
-<script src="/testlab/assets/app.js"></script>
+<script>// Quiz runner. window.TEST is embedded by the build.
+(function () {
+  var T = window.TEST;
+  var root = document.getElementById('app');
+  if (!T || !root) return;
+  var picks = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function start() {
+    document.getElementById('intro').hidden = true;
+    root.hidden = false;
+    picks = [];
+    show(0);
+    window.scrollTo(0, 0);
+  }
+
+  function show(i) {
+    var q = T.questions[i];
+    root.innerHTML = '';
+    var bar = el('div', 'bar');
+    var fill = el('i');
+    fill.style.width = Math.round((i / T.questions.length) * 100) + '%';
+    bar.appendChild(fill);
+    root.appendChild(bar);
+    root.appendChild(el('div', 'step', (i + 1) + ' / ' + T.questions.length));
+    root.appendChild(el('div', 'q', q.q));
+    q.a.forEach(function (text, j) {
+      var b = el('button', 'opt', text);
+      b.type = 'button';
+      b.onclick = function () {
+        picks[i] = T.answers[i][j];
+        if (i + 1 < T.questions.length) show(i + 1);
+        else finish();
+      };
+      root.appendChild(b);
+    });
+    if (i > 0) {
+      var back = el('button', 'back', T.back);
+      back.type = 'button';
+      back.onclick = function () { show(i - 1); };
+      root.appendChild(back);
+    }
+  }
+
+  function finish() {
+    var score = {};
+    picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
+    var best = T.order[0];
+    T.order.forEach(function (k) {
+      if ((score[k] || 0) > (score[best] || 0)) best = k;
+    });
+    var qs = location.search ? location.search + '&me=1' : '?me=1';
+    location.href = 'r/' + best + '/' + qs;
+  }
+
+  document.getElementById('start').onclick = start;
+})();
+</script>
 </body>
 </html>

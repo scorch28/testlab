@@ -58,6 +58,41 @@
 </div>
 <div class="toast" id="toast"></div>
 <script>window.SHARE={"url":"https://scorch28.github.io/testlab/ja/newyear-plan/r/sofa/","title":"新年の目標タイプ診断の結果:来年の自分におまかせ型","text":"わたしは「来年の自分におまかせ型」🛋️ 計画がないこと、それが計画。あなたは?","copied":"リンクをコピーしました"}</script>
-<script src="/testlab/assets/share.js"></script>
+<script>// Result page: share + "my result" state. window.SHARE is embedded by the build.
+(function () {
+  var S = window.SHARE;
+  if (!S) return;
+  var mine = /[?&]me=1/.test(location.search);
+  document.querySelectorAll('[data-mine]').forEach(function (e) { e.hidden = !mine; });
+  document.querySelectorAll('[data-visitor]').forEach(function (e) { e.hidden = mine; });
+
+  var toast = document.getElementById('toast');
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    setTimeout(function () { toast.classList.remove('on'); }, 1800);
+  }
+  function copy() {
+    var done = function () { say(S.copied); };
+    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = S.url;
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
+      t.remove();
+    }
+  }
+  var shareBtn = document.getElementById('share');
+  if (shareBtn) shareBtn.onclick = function () {
+    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    else copy();
+  };
+  var copyBtn = document.getElementById('copy');
+  if (copyBtn) copyBtn.onclick = copy;
+})();
+</script>
 </body>
 </html>

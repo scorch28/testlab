@@ -44,6 +44,69 @@
 </div>
 <div class="toast" id="toast"></div>
 <script>window.TEST={"questions":[{"q":"It's 11:50 PM on December 31st. You are…","a":["Writing 10 goals on the first page of a brand-new planner","Giving my quarterly goals spreadsheet one last review","Doing what I always do, then glancing at the countdown","Already asleep. The new year will still be there in the morning"]},{"q":"You spot a January gym membership deal","a":["Is a full year really worth it? Let me work out the monthly cost first","Doesn't apply. I was already going in December","This is fate. Twelve months, paid in full","I'll think about it in March when the crowd thins out"]},{"q":"A friend asks, \"So what are your goals this year?\"","a":["\"Uh… stay healthy?\" Then I change the subject","Language, workouts, reading, a certificate, savings… I'm ten minutes in","\"Nothing really,\" I say. I actually have one picked out","I pull up my organized list of goals"]},{"q":"You bought a new planner. How does it look now?","a":["January is packed. February onward is spotless","Color-coded tabs and my own symbol key, all set","One line a day. Nothing fancy, never skipped","Still in the shrink wrap"]},{"q":"January 4th. You skipped yesterday's workout","a":["I'll just do it today. No big deal","It's ruined. I'll restart on February 1st","I adjust the weekly target in my plan","Wait, was I supposed to work out…?"]},{"q":"You've decided to learn something new. First move?","a":["Build a comparison table of courses and reviews","Buy the full set of gear","Put on a free video and just try it","Add it to my \"someday\" list"]},{"q":"Looking back at last year's goals…","a":["I can't remember what they were","I can give you my completion rate as a number","January me was truly magnificent","Never mentioned them, but I did almost all of it"]},{"q":"You're invited to a 6 AM wake-up challenge","a":["I've already planned my proof-photo angle. Starting tomorrow","I get up then anyway. Didn't know it was a challenge","First I check whether it fits my sleep schedule","I mute the chat and quietly leave"]},{"q":"To me, a \"plan\" is…","a":["Most fun at the moment I'm making it","The thing that sets me on fire","Something I just do without announcing it","Something I get along fine without"]},{"q":"If December you could say one thing to January you","a":["\"Just keep doing what you're doing\"","\"That's going to last three days\"","\"Take it easy. You turned out fine anyway\"","\"Stop making tables and start already\""]}],"answers":[["fire","excel","turtle","sofa"],["excel","turtle","fire","sofa"],["sofa","fire","turtle","excel"],["fire","excel","turtle","sofa"],["turtle","fire","excel","sofa"],["excel","fire","turtle","sofa"],["sofa","excel","fire","turtle"],["fire","turtle","excel","sofa"],["excel","fire","turtle","sofa"],["turtle","fire","sofa","excel"]],"order":["fire","excel","turtle","sofa"],"back":"← Previous"}</script>
-<script src="/testlab/assets/app.js"></script>
+<script>// Quiz runner. window.TEST is embedded by the build.
+(function () {
+  var T = window.TEST;
+  var root = document.getElementById('app');
+  if (!T || !root) return;
+  var picks = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function start() {
+    document.getElementById('intro').hidden = true;
+    root.hidden = false;
+    picks = [];
+    show(0);
+    window.scrollTo(0, 0);
+  }
+
+  function show(i) {
+    var q = T.questions[i];
+    root.innerHTML = '';
+    var bar = el('div', 'bar');
+    var fill = el('i');
+    fill.style.width = Math.round((i / T.questions.length) * 100) + '%';
+    bar.appendChild(fill);
+    root.appendChild(bar);
+    root.appendChild(el('div', 'step', (i + 1) + ' / ' + T.questions.length));
+    root.appendChild(el('div', 'q', q.q));
+    q.a.forEach(function (text, j) {
+      var b = el('button', 'opt', text);
+      b.type = 'button';
+      b.onclick = function () {
+        picks[i] = T.answers[i][j];
+        if (i + 1 < T.questions.length) show(i + 1);
+        else finish();
+      };
+      root.appendChild(b);
+    });
+    if (i > 0) {
+      var back = el('button', 'back', T.back);
+      back.type = 'button';
+      back.onclick = function () { show(i - 1); };
+      root.appendChild(back);
+    }
+  }
+
+  function finish() {
+    var score = {};
+    picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
+    var best = T.order[0];
+    T.order.forEach(function (k) {
+      if ((score[k] || 0) > (score[best] || 0)) best = k;
+    });
+    var qs = location.search ? location.search + '&me=1' : '?me=1';
+    location.href = 'r/' + best + '/' + qs;
+  }
+
+  document.getElementById('start').onclick = start;
+})();
+</script>
 </body>
 </html>
