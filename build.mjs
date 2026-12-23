@@ -71,6 +71,10 @@ function validate(t) {
   }
 }
 
+// ---------- analytics ----------
+// Counts visits on the live host only, so local previews stay out of the numbers.
+const ga = site.ga ? `<script>if(location.hostname===${JSON.stringify(new URL(site.url).hostname)}){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${site.ga}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.ga}')}</script>` : '';
+
 // ---------- page shell ----------
 // rel: path under the language root ("", "slug/", "slug/r/key/"); langs: languages this page exists in.
 function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg }) {
@@ -105,6 +109,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, rel)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${bg || '#fff1ee'}">
 <link rel="stylesheet" href="${base}/assets/style.css">
+${ga}
 ${color ? `<style>:root{--c:${color};--bg:${bg}}</style>` : ''}
 </head>
 <body>
@@ -269,7 +274,7 @@ async function images() {
   const sizes = { og: [1200, 630], sq: [1080, 1080], story: [1080, 1920] };
   for (const lang of LANGS) {
     const s = site.langs[lang];
-    await shot(`assets/og-${lang}.png`, { lang, w: 1200, h: 630, bg: '#fff1ee', color: '#ff5a5f', kicker: host, emoji: '🧪', name: s.name, tagline: s.tagline, foot: '' });
+    await shot(`assets/og-${lang}.png`, { lang, w: 1200, h: 630, bg: '#fff1ee', color: '#ff5a5f', kicker: host, emoji: '🎁', name: s.name, tagline: s.tagline, foot: '' });
   }
   for (const t of tests) for (const lang of t.langs) {
     const x = t.text[lang];
@@ -293,6 +298,8 @@ if (withImages) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of ['style.css', 'lang.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));
 write('.nojekyll', '');
+// GitHub Pages reads the custom domain from this file.
+if (!host.includes('/') && !host.endsWith('github.io')) write('CNAME', `${host}\n`);
 const urls = [];
 for (const lang of LANGS) {
   hub(lang);

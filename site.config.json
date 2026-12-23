@@ -1,10 +1,11 @@
 {
-  "url": "https://scorch28.github.io/testlab",
+  "url": "https://jjanbox.com",
+  "ga": "G-TVF9YS2XCE",
   "defaultLang": "ko",
   "fallbackLang": "en",
   "langs": {
-    "ko": { "label": "한국어", "name": "테스트랩", "tagline": "지금 유행하는 테스트, 제일 먼저" },
-    "en": { "label": "English", "name": "TestLab", "tagline": "Trending quizzes, first" },
-    "ja": { "label": "日本語", "name": "テストラボ", "tagline": "いま流行りの診断を、いち早く" }
+    "ko": { "label": "한국어", "name": "짠박스", "tagline": "짠! 하고 나오는 재밌는 것들" },
+    "en": { "label": "English", "name": "JJANBOX", "tagline": "Ta-da! Fun quizzes & more" },
+    "ja": { "label": "日本語", "name": "ジャンボックス", "tagline": "ジャジャーン!おもしろいもの、いろいろ" }
   }
 }

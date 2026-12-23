@@ -18,9 +18,9 @@
     "feed": "피드 이미지",
     "retry": "다시 하기",
     "others": "다른 테스트",
-    "hero": "오늘은 어떤<br>테스트를 해볼까요?",
-    "hubDesc": "{name}에서 지금 유행하는 테스트를 해보세요.",
-    "footer": "재미로 보는 테스트이며 전문적인 진단이 아닙니다.<br>답변은 저장하지 않습니다.",
+    "hero": "오늘은 뭐가<br>나올까요?",
+    "hubDesc": "{name}에서 지금 유행하는 테스트와 재밌는 것들을 만나보세요.",
+    "footer": "재미로 보는 테스트이며 전문적인 진단이 아닙니다.<br>답변은 저장하지 않으며, 방문 통계에 Google 애널리틱스를 씁니다.",
     "shareTitle": "{test} 결과: {name}",
     "shareText": "나는 \"{name}\" {emoji} {tagline}. 너는?"
   },
@@ -43,9 +43,9 @@
     "feed": "Feed image",
     "retry": "Try again",
     "others": "More quizzes",
-    "hero": "Which quiz<br>will it be today?",
-    "hubDesc": "Take the quizzes everyone is sharing right now on {name}.",
-    "footer": "Just for fun, not a professional assessment.<br>Your answers are not stored.",
+    "hero": "What's in the box<br>today?",
+    "hubDesc": "Trending quizzes and other fun little things, all on {name}.",
+    "footer": "Just for fun, not a professional assessment.<br>Your answers are not stored. We use Google Analytics to count visits.",
     "shareTitle": "{test}: {name}",
     "shareText": "I got \"{name}\" {emoji} {tagline}. What about you?"
   },
@@ -68,9 +68,9 @@
     "feed": "フィード用画像",
     "retry": "もう一度",
     "others": "ほかの診断",
-    "hero": "今日はどの診断に<br>しますか?",
-    "hubDesc": "{name}で、いま流行りの診断をためしてみよう。",
-    "footer": "お楽しみ用の診断で、専門的な診断ではありません。<br>回答は保存されません。",
+    "hero": "今日は何が<br>出るかな?",
+    "hubDesc": "{name}で、いま流行りの診断やおもしろいものを楽しもう。",
+    "footer": "お楽しみ用の診断で、専門的な診断ではありません。<br>回答は保存されません。アクセス解析にGoogleアナリティクスを使用しています。",
     "shareTitle": "{test}の結果:{name}",
     "shareText": "わたしは「{name}」{emoji} {tagline}。あなたは?"
   }
