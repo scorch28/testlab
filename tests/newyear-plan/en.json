@@ -1,0 +1,126 @@
+{
+  "title": "What's Your New Year's Resolution Type?",
+  "desc": "Who will you be on January 1st? 10 questions to find your resolution personality.",
+  "questions": [
+    {
+      "q": "It's 11:50 PM on December 31st. You are…",
+      "a": [
+        "Writing 10 goals on the first page of a brand-new planner",
+        "Giving my quarterly goals spreadsheet one last review",
+        "Doing what I always do, then glancing at the countdown",
+        "Already asleep. The new year will still be there in the morning"
+      ]
+    },
+    {
+      "q": "You spot a January gym membership deal",
+      "a": [
+        "Is a full year really worth it? Let me work out the monthly cost first",
+        "Doesn't apply. I was already going in December",
+        "This is fate. Twelve months, paid in full",
+        "I'll think about it in March when the crowd thins out"
+      ]
+    },
+    {
+      "q": "A friend asks, \"So what are your goals this year?\"",
+      "a": [
+        "\"Uh… stay healthy?\" Then I change the subject",
+        "Language, workouts, reading, a certificate, savings… I'm ten minutes in",
+        "\"Nothing really,\" I say. I actually have one picked out",
+        "I pull up my organized list of goals"
+      ]
+    },
+    {
+      "q": "You bought a new planner. How does it look now?",
+      "a": [
+        "January is packed. February onward is spotless",
+        "Color-coded tabs and my own symbol key, all set",
+        "One line a day. Nothing fancy, never skipped",
+        "Still in the shrink wrap"
+      ]
+    },
+    {
+      "q": "January 4th. You skipped yesterday's workout",
+      "a": [
+        "I'll just do it today. No big deal",
+        "It's ruined. I'll restart on February 1st",
+        "I adjust the weekly target in my plan",
+        "Wait, was I supposed to work out…?"
+      ]
+    },
+    {
+      "q": "You've decided to learn something new. First move?",
+      "a": [
+        "Build a comparison table of courses and reviews",
+        "Buy the full set of gear",
+        "Put on a free video and just try it",
+        "Add it to my \"someday\" list"
+      ]
+    },
+    {
+      "q": "Looking back at last year's goals…",
+      "a": [
+        "I can't remember what they were",
+        "I can give you my completion rate as a number",
+        "January me was truly magnificent",
+        "Never mentioned them, but I did almost all of it"
+      ]
+    },
+    {
+      "q": "You're invited to a 6 AM wake-up challenge",
+      "a": [
+        "I've already planned my proof-photo angle. Starting tomorrow",
+        "I get up then anyway. Didn't know it was a challenge",
+        "First I check whether it fits my sleep schedule",
+        "I mute the chat and quietly leave"
+      ]
+    },
+    {
+      "q": "To me, a \"plan\" is…",
+      "a": [
+        "Most fun at the moment I'm making it",
+        "The thing that sets me on fire",
+        "Something I just do without announcing it",
+        "Something I get along fine without"
+      ]
+    },
+    {
+      "q": "If December you could say one thing to January you",
+      "a": [
+        "\"Just keep doing what you're doing\"",
+        "\"That's going to last three days\"",
+        "\"Take it easy. You turned out fine anyway\"",
+        "\"Stop making tables and start already\""
+      ]
+    }
+  ],
+  "results": {
+    "fire": {
+      "name": "The Three-Day Blaze",
+      "tagline": "Nobody starts bigger than I do",
+      "desc": "On January 1st, no one burns brighter than you. Ten goals, a full set of gear, proof photos ready to go. The only catch is that the flame quietly goes out around January 4th. That's fine. Make a three-day resolution a hundred times a year and you've covered 300 days.",
+      "traits": ["Quick to hit \"pay now\"", "Lives for the thrill of starting", "\"I'll restart next month\" is a catchphrase", "Quits fast, comes back just as fast"],
+      "tip": "Try cutting ten goals down to one. Same fire, with all the wood in one place."
+    },
+    "excel": {
+      "name": "The Spreadsheet Architect",
+      "tagline": "Once the plan is done, I'm 90% there",
+      "desc": "Your new year begins in a table. Quarterly goals, weekly counts, color coding, not a gap anywhere. The trouble is the table is so perfect there's not much time left to act on it. For you, planning is close to a hobby in itself.",
+      "traits": ["Never pays without a comparison table", "Reports progress as a percentage", "When the plan breaks, fixes the plan", "Owns more planner supplies than workout gear"],
+      "tip": "Start on row one before the table is finished. An unfinished plan still rolls."
+    },
+    "turtle": {
+      "name": "The Quiet Finisher",
+      "tagline": "Didn't say a word. Got it all done",
+      "desc": "Nothing much changes for you at New Year, because you simply keep doing what you were already doing. No big announcements, no proof photos, yet by December you're the one who has quietly finished everything. People around you sometimes find that a little scary.",
+      "traits": ["Doesn't tell anyone their goals", "Misses a day, picks it up the next", "Doing the challenge without knowing it's one", "Finds the January gym crowd annoying"],
+      "tip": "It's okay to show off once in a while. Nobody can congratulate you if nobody knows."
+    },
+    "sofa": {
+      "name": "The Future-Me Delegator",
+      "tagline": "Having no plan is the plan",
+      "desc": "Your only New Year's resolution is to not make one. While others fill in planners, you pull up the blanket. With nothing to fall short of, you stay at peace all year. Surprisingly, you're often the least worn-out person by December.",
+      "traits": ["Keeps the planner safely in its wrap", "\"I'll think about it in March\"", "Quietly leaves group challenge chats", "Low stress levels"],
+      "tip": "Pick just one thing, and make it tiny. Something you can do from under the blanket."
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "slug": "newyear-plan",
+  "emoji": "🎍",
+  "color": "#ff5a5f",
+  "bg": "#fff1ee",
+  "published": "2026-12-23",
+  "order": [
+    "fire",
+    "excel",
+    "turtle",
+    "sofa"
+  ],
+  "answers": [
+    [
+      "fire",
+      "excel",
+      "turtle",
+      "sofa"
+    ],
+    [
+      "excel",
+      "turtle",
+      "fire",
+      "sofa"
+    ],
+    [
+      "sofa",
+      "fire",
+      "turtle",
+      "excel"
+    ],
+    [
+      "fire",
+      "excel",
+      "turtle",
+      "sofa"
+    ],
+    [
+      "turtle",
+      "fire",
+      "excel",
+      "sofa"
+    ],
+    [
+      "excel",
+      "fire",
+      "turtle",
+      "sofa"
+    ],
+    [
+      "sofa",
+      "excel",
+      "fire",
+      "turtle"
+    ],
+    [
+      "fire",
+      "turtle",
+      "excel",
+      "sofa"
+    ],
+    [
+      "excel",
+      "fire",
+      "turtle",
+      "sofa"
+    ],
+    [
+      "turtle",
+      "fire",
+      "sofa",
+      "excel"
+    ]
+  ],
+  "results": {
+    "fire": {
+      "emoji": "🔥",
+      "good": "turtle",
+      "bad": "sofa"
+    },
+    "excel": {
+      "emoji": "📊",
+      "good": "fire",
+      "bad": "sofa"
+    },
+    "turtle": {
+      "emoji": "🐢",
+      "good": "fire",
+      "bad": "excel"
+    },
+    "sofa": {
+      "emoji": "🛋️",
+      "good": "turtle",
+      "bad": "excel"
+    }
+  }
+}

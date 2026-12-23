@@ -30,18 +30,18 @@
     root.appendChild(bar);
     root.appendChild(el('div', 'step', (i + 1) + ' / ' + T.questions.length));
     root.appendChild(el('div', 'q', q.q));
-    q.a.forEach(function (a) {
-      var b = el('button', 'opt', a.t);
+    q.a.forEach(function (text, j) {
+      var b = el('button', 'opt', text);
       b.type = 'button';
       b.onclick = function () {
-        picks[i] = a.r;
+        picks[i] = T.answers[i][j];
         if (i + 1 < T.questions.length) show(i + 1);
         else finish();
       };
       root.appendChild(b);
     });
     if (i > 0) {
-      var back = el('button', 'back', '← 이전 질문');
+      var back = el('button', 'back', T.back);
       back.type = 'button';
       back.onclick = function () { show(i - 1); };
       root.appendChild(back);

@@ -13,7 +13,7 @@
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
-    var done = function () { say('링크를 복사했어요'); };
+    var done = function () { say(S.copied); };
     if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
     else fallback();
     function fallback() {
