@@ -98,29 +98,65 @@
       "name": "The Three-Day Blaze",
       "tagline": "Nobody starts bigger than I do",
       "desc": "On January 1st, no one burns brighter than you. Ten goals, a full set of gear, proof photos ready to go. The only catch is that the flame quietly goes out around January 4th. That's fine. Make a three-day resolution a hundred times a year and you've covered 300 days.",
-      "traits": ["Quick to hit \"pay now\"", "Lives for the thrill of starting", "\"I'll restart next month\" is a catchphrase", "Quits fast, comes back just as fast"],
+      "traits": [
+        "Quick to hit \"pay now\"",
+        "Lives for the thrill of starting",
+        "\"I'll restart next month\" is a catchphrase",
+        "Quits fast, comes back just as fast"
+      ],
       "tip": "Try cutting ten goals down to one. Same fire, with all the wood in one place."
     },
     "excel": {
       "name": "The Spreadsheet Architect",
       "tagline": "Once the plan is done, I'm 90% there",
       "desc": "Your new year begins in a table. Quarterly goals, weekly counts, color coding, not a gap anywhere. The trouble is the table is so perfect there's not much time left to act on it. For you, planning is close to a hobby in itself.",
-      "traits": ["Never pays without a comparison table", "Reports progress as a percentage", "When the plan breaks, fixes the plan", "Owns more planner supplies than workout gear"],
+      "traits": [
+        "Never pays without a comparison table",
+        "Reports progress as a percentage",
+        "When the plan breaks, fixes the plan",
+        "Owns more planner supplies than workout gear"
+      ],
       "tip": "Start on row one before the table is finished. An unfinished plan still rolls."
     },
     "turtle": {
       "name": "The Quiet Finisher",
       "tagline": "Didn't say a word. Got it all done",
       "desc": "Nothing much changes for you at New Year, because you simply keep doing what you were already doing. No big announcements, no proof photos, yet by December you're the one who has quietly finished everything. People around you sometimes find that a little scary.",
-      "traits": ["Doesn't tell anyone their goals", "Misses a day, picks it up the next", "Doing the challenge without knowing it's one", "Finds the January gym crowd annoying"],
+      "traits": [
+        "Doesn't tell anyone their goals",
+        "Misses a day, picks it up the next",
+        "Doing the challenge without knowing it's one",
+        "Finds the January gym crowd annoying"
+      ],
       "tip": "It's okay to show off once in a while. Nobody can congratulate you if nobody knows."
     },
     "sofa": {
       "name": "The Future-Me Delegator",
       "tagline": "Having no plan is the plan",
       "desc": "Your only New Year's resolution is to not make one. While others fill in planners, you pull up the blanket. With nothing to fall short of, you stay at peace all year. Surprisingly, you're often the least worn-out person by December.",
-      "traits": ["Keeps the planner safely in its wrap", "\"I'll think about it in March\"", "Quietly leaves group challenge chats", "Low stress levels"],
+      "traits": [
+        "Keeps the planner safely in its wrap",
+        "\"I'll think about it in March\"",
+        "Quietly leaves group challenge chats",
+        "Low stress levels"
+      ],
       "tip": "Pick just one thing, and make it tiny. Something you can do from under the blanket."
     }
-  }
+  },
+  "basis": "We made up the four types for fun. The notes on habits below draw on a habit-formation study from University College London. This is not a personality test or a diagnosis.",
+  "guide": [
+    {
+      "h": "What works for every type",
+      "p": [
+        "In that study, the median time for a new habit to feel natural was 66 days, with a range from 18 to 254. Burning out on day three or quietly getting it all done are both perfectly normal.",
+        "Missing one day did not seriously affect how a habit formed. If you skip January 4, start again on January 5, not February 1."
+      ]
+    },
+    {
+      "h": "How to begin, by type",
+      "p": [
+        "If you start with a blaze, keep only one goal. If you love planning, do the first line before the spreadsheet is finished. If you're already steady, add just one thing. If you leave it to next year's you, pick something you can do from under the blanket."
+      ]
+    }
+  ]
 }

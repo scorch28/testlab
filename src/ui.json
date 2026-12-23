@@ -17,12 +17,16 @@
     "story": "스토리 이미지",
     "feed": "피드 이미지",
     "retry": "다시 하기",
-    "others": "다른 테스트",
+    "others": "이것도 해보세요",
     "hero": "오늘은 뭐가<br>나올까요?",
     "hubDesc": "{name}에서 지금 유행하는 테스트와 재밌는 것들을 만나보세요.",
-    "footer": "재미로 보는 테스트이며 전문적인 진단이 아닙니다.<br>답변은 저장하지 않으며, 방문 통계에 Google 애널리틱스를 씁니다.",
+    "footer": "재미와 참고를 위한 콘텐츠이며 전문적인 진단이 아닙니다.",
     "shareTitle": "{test} 결과: {name}",
-    "shareText": "나는 \"{name}\" {emoji} {tagline}. 너는?"
+    "shareText": "나는 \"{name}\" {emoji} {tagline}. 너는?",
+    "src": "📚 이 콘텐츠의 근거",
+    "about": "소개",
+    "privacy": "개인정보처리방침",
+    "contact": "문의"
   },
   "en": {
     "start": "Start the quiz",
@@ -42,12 +46,16 @@
     "story": "Story image",
     "feed": "Feed image",
     "retry": "Try again",
-    "others": "More quizzes",
+    "others": "Try these next",
     "hero": "What's in the box<br>today?",
     "hubDesc": "Trending quizzes and other fun little things, all on {name}.",
-    "footer": "Just for fun, not a professional assessment.<br>Your answers are not stored. We use Google Analytics to count visits.",
+    "footer": "For fun and general information, not professional advice.",
     "shareTitle": "{test}: {name}",
-    "shareText": "I got \"{name}\" {emoji} {tagline}. What about you?"
+    "shareText": "I got \"{name}\" {emoji} {tagline}. What about you?",
+    "src": "📚 What this is based on",
+    "about": "About",
+    "privacy": "Privacy",
+    "contact": "Contact"
   },
   "ja": {
     "start": "診断スタート",
@@ -67,11 +75,15 @@
     "story": "ストーリー用画像",
     "feed": "フィード用画像",
     "retry": "もう一度",
-    "others": "ほかの診断",
+    "others": "こちらもどうぞ",
     "hero": "今日は何が<br>出るかな?",
     "hubDesc": "{name}で、いま流行りの診断やおもしろいものを楽しもう。",
-    "footer": "お楽しみ用の診断で、専門的な診断ではありません。<br>回答は保存されません。アクセス解析にGoogleアナリティクスを使用しています。",
+    "footer": "楽しみと参考のためのコンテンツで、専門的な診断ではありません。",
     "shareTitle": "{test}の結果:{name}",
-    "shareText": "わたしは「{name}」{emoji} {tagline}。あなたは?"
+    "shareText": "わたしは「{name}」{emoji} {tagline}。あなたは?",
+    "src": "📚 参考にした資料",
+    "about": "サイトについて",
+    "privacy": "プライバシー",
+    "contact": "お問い合わせ"
   }
 }

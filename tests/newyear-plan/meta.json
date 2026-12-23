@@ -93,5 +93,12 @@
       "good": "turtle",
       "bad": "excel"
     }
-  }
+  },
+  "rank": 0,
+  "sources": [
+    {
+      "label": "Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.",
+      "url": "https://doi.org/10.1002/ejsp.674"
+    }
+  ]
 }

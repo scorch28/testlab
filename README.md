@@ -21,3 +21,10 @@
 ## 홍보물
 
 `node promo.mjs <slug> [언어] [출력 폴더]` 가 세로 영상(1080x1920)과 캐러셀 표지를 만듭니다. 장면 구성은 `tests/<slug>/promo.<언어>.json` 에 있습니다. ffmpeg 가 필요하며, 결과물(`promo-out/`)은 저장소에 올리지 않습니다. 영상은 무음이라 올릴 때 앱에서 음악을 고릅니다.
+
+## 콘텐츠 추가
+
+- 테스트: `tests/<slug>/meta.json` + 언어별 `ko.json`, `en.json`, `ja.json`
+- 계산기: `tools/<slug>/meta.json` + 언어별 JSON + `app.js` (공용 도구는 `src/tool.js`)
+- 모든 콘텐츠에 `sources`(출처), `basis`(근거 설명), `guide`(해설)가 있어야 빌드됩니다. 실제로 반영한 자료만 적습니다.
+- `rank` 는 첫 화면 순서입니다. `site.config.json` 에 `contact` 메일을 넣으면 문의 페이지가 생깁니다.

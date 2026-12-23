@@ -1,0 +1,15 @@
+{
+  "slug": "chat-style", "emoji": "💬", "color": "#7c4fe0", "bg": "#f4efff", "published": "2026-12-24", "rank": 4,
+  "order": ["dot", "lol", "emoji", "burst"],
+  "answers": [
+    ["dot", "lol", "emoji", "burst"], ["burst", "dot", "lol", "emoji"], ["emoji", "burst", "dot", "lol"], ["lol", "emoji", "burst", "dot"],
+    ["dot", "burst", "lol", "emoji"], ["emoji", "lol", "dot", "burst"], ["burst", "emoji", "dot", "lol"], ["lol", "dot", "burst", "emoji"]
+  ],
+  "results": {
+    "dot": { "emoji": "🖋️", "good": "burst", "bad": "lol" },
+    "lol": { "emoji": "🛡️", "good": "emoji", "bad": "dot" },
+    "emoji": { "emoji": "🧸", "good": "lol", "bad": "dot" },
+    "burst": { "emoji": "🚀", "good": "dot", "bad": "emoji" }
+  },
+  "sources": [{ "label": "Gunraj et al. (2016). Texting insincerely: The role of the period in text messaging. Computers in Human Behavior, 55, 1067–1075.", "url": "https://doi.org/10.1016/j.chb.2015.11.003" }]
+}

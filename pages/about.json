@@ -1,0 +1,80 @@
+{
+  "ko": {
+    "title": "짠박스 소개",
+    "desc": "{name}는 지금 궁금한 것을 가볍게 풀어보는 테스트와 계산기를 만드는 곳입니다.",
+    "body": [
+      {
+        "p": [
+          "\"짠!\" 하고 재미있는 것이 나오는 상자, {name}입니다. 지금 사람들이 궁금해하는 주제를 골라 테스트와 계산기로 만듭니다.",
+          "가입도 앱 설치도 없습니다. 링크만 열면 바로 할 수 있습니다."
+        ]
+      },
+      {
+        "h": "출처를 밝힙니다",
+        "p": [
+          "모든 콘텐츠에는 참고한 연구나 공식 발표를 적고 원문 링크를 겁니다. 실제로 반영한 자료만 적습니다.",
+          "연구에서 확인된 내용과 재미로 붙인 내용은 나눠서 설명합니다. 유형 이름이나 점수 계산식처럼 저희가 정한 것은 그렇다고 밝힙니다."
+        ]
+      },
+      {
+        "h": "만드는 방법",
+        "p": [
+          "글과 코드를 만들 때 AI 도구의 도움을 받습니다. 틀린 내용을 찾으면 고칩니다.",
+          "건강과 관련된 콘텐츠는 일반적인 정보이며 진단이나 치료를 대신하지 않습니다."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "About",
+    "desc": "{name} makes light quizzes and calculators about things people are curious about right now.",
+    "body": [
+      {
+        "p": [
+          "\"Jjan!\" is Korean for \"ta-da!\", and {name} is a box that fun things pop out of. We pick topics people are curious about and turn them into quizzes and calculators.",
+          "No sign-up, no app. Open the link and start."
+        ]
+      },
+      {
+        "h": "We show our sources",
+        "p": [
+          "Everything here names the study or official announcement it draws on and links to it. We only list sources we actually used.",
+          "We keep research findings apart from the parts we added for fun. When a type name or a scoring formula is our own, we say so."
+        ]
+      },
+      {
+        "h": "How we make things",
+        "p": [
+          "We use AI tools to help write text and code. When we find a mistake, we fix it.",
+          "Health-related content is general information and does not replace diagnosis or treatment."
+        ]
+      }
+    ]
+  },
+  "ja": {
+    "title": "サイトについて",
+    "desc": "{name}は、いま気になることを気軽に楽しめる診断と計算機を作っています。",
+    "body": [
+      {
+        "p": [
+          "「ジャン!」とおもしろいものが飛び出す箱、{name}です。いま気になる話題を選んで、診断や計算機にしています。",
+          "登録もアプリも必要ありません。リンクを開けばすぐに始められます。"
+        ]
+      },
+      {
+        "h": "出典を明記します",
+        "p": [
+          "すべてのコンテンツに、参考にした研究や公式発表を書き、原文へのリンクをつけます。実際に使った資料だけを載せます。",
+          "研究でわかっていることと、楽しみとして加えた部分は分けて説明します。タイプの名前や点数の計算式など、当サイトが決めたものはそう明記します。"
+        ]
+      },
+      {
+        "h": "作り方",
+        "p": [
+          "文章とコードの作成にAIツールを利用しています。まちがいを見つけたら直します。",
+          "健康に関するコンテンツは一般的な情報であり、診断や治療の代わりにはなりません。"
+        ]
+      }
+    ]
+  }
+}

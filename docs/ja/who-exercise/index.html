@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.LANGS={"cur":"ja","fallback":"en","alt":{"ko":"/who-exercise/","en":"/en/who-exercise/","ja":"/ja/who-exercise/"}}</script>
+<script src="/assets/lang.js"></script>
+<title>あなたの運動量、WHO基準で何点? | ジャンボックス</title>
+<meta name="description" content="1週間の運動時間を入れると、世界保健機関のおすすめ量と比べられます">
+<link rel="canonical" href="https://jjanbox.com/ja/who-exercise/">
+<link rel="alternate" hreflang="ko" href="https://jjanbox.com/who-exercise/">
+<link rel="alternate" hreflang="en" href="https://jjanbox.com/en/who-exercise/">
+<link rel="alternate" hreflang="ja" href="https://jjanbox.com/ja/who-exercise/">
+<link rel="alternate" hreflang="x-default" href="https://jjanbox.com/en/who-exercise/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ジャンボックス">
+<meta property="og:locale" content="ja">
+<meta property="og:title" content="あなたの運動量、WHO基準で何点? | ジャンボックス">
+<meta property="og:description" content="1週間の運動時間を入れると、世界保健機関のおすすめ量と比べられます">
+<meta property="og:url" content="https://jjanbox.com/ja/who-exercise/">
+<meta property="og:image" content="https://jjanbox.com/ja/who-exercise/img/cover-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#edf2ff">
+<link rel="stylesheet" href="/assets/style.css">
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<style>:root{--c:#2459d6;--bg:#edf2ff}</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="home" href="/ja/">ジャンボックス</a><span>ジャジャーン!と楽しい診断</span></div>
+<div class="card">
+<div class="big">🏃</div>
+<h1>あなたの運動量、WHO基準で何点?</h1>
+<p class="lead">1週間の運動時間を入れると、世界保健機関のおすすめ量と比べられます</p>
+<div id="tool"></div>
+<div id="out" aria-live="polite" hidden></div>
+<div class="share" id="sharebox" hidden>
+<button class="btn" id="share" type="button">結果をシェア</button>
+<button class="btn line" id="copy" type="button">リンクをコピー</button>
+</div>
+<h2>こちらもどうぞ</h2><div class="all"><a href="/ja/chat-style/"><span>💬</span>あなたのLINEの話し方タイプ診断</a><a href="/ja/chronotype/"><span>🦉</span>朝型?夜型?体内時計診断</a><a href="/ja/newyear-plan/"><span>🌅</span>新年の目標タイプ診断</a></div>
+</div>
+<div class="card read"><h2>中強度と高強度の見分け方</h2><p>運動しながら会話はできるけれど歌うのは難しいなら、たいてい中強度です。少し話すだけで息が切れるなら高強度です。早歩きや軽い自転車は中強度、ランニングや縄跳びは高強度に近い運動です。</p><h2>150分は思ったより近い</h2><p>1日30分を5日で150分です。通勤でひと駅分を早歩きするのも数に入ります。一度にまとめてする必要はありません。</p><h2>始める前に</h2><p>この計算機は健康状態を診断するものではありません。持病がある方、妊娠中の方、長く運動していない方は、強度を上げる前に医療の専門家に相談してください。65歳以上の方と子どもは、すすめられる内容が異なります。</p>
+<div class="src"><b>📚 参考にした資料</b><p>世界保健機関(WHO)の2020年ガイドラインは、18〜64歳の成人に週150〜300分の中強度の有酸素運動、または75〜150分の高強度の運動、または同じ量の組み合わせをすすめています。さらに、主な筋肉をすべて使う筋トレを週2日以上行うこともすすめています。この計算機では高強度1分を中強度2分として数えます。100点満点の点数(有酸素70点、筋トレ30点)と段階の名前は当サイトが決めたもので、WHOの評価ではありません。</p><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7719906/" target="_blank" rel="noopener">World Health Organization 2020 guidelines on physical activity and sedentary behaviour (Bull et al., British Journal of Sports Medicine, 54, 1451–1462).</a></div></div>
+<div class="langs"><a href="/who-exercise/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/who-exercise/" data-lang="en" hreflang="en">English</a><a href="/ja/who-exercise/" data-lang="ja" hreflang="ja" class="on">日本語</a></div>
+<footer>楽しみと参考のためのコンテンツで、専門的な診断ではありません。<br><a href="/ja/about/">サイトについて</a><a href="/ja/privacy/">プライバシー</a><br>© ジャンボックス</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.TOOL={"lang":"ja","t":{"mod":"少し息がはずむ運動(早歩きなど)","vig":"かなり息が切れる運動(ランニングなど)","str":"筋トレ","min":"週{n}分","days":"週{n}日","go":"点数を見る","score":"{n}点","l0":"ソファと一体化","l1":"エンジン始動中","l2":"あと少し","l3":"WHO基準クリア","l4":"基準を大きく超えました","aero":"有酸素運動(中強度に換算)","aeroV":"{n}分 / 150分以上","strV":"{n}日 / 2日以上","gap":"早歩きでおぎなうなら","gapV":"1日{n}分を週5日","sgap":"筋トレ","sgapV":"週にあと{n}日","ok":"有酸素も筋トレもクリア。この調子で!","some":"少しでも動くほうが、まったく動かないよりよい。WHOもそう伝えています。","share":"WHO運動基準で{n}点、「{l}」でした。あなたは何点?"},"data":{}};window.SHARE={"url":"https://jjanbox.com/ja/who-exercise/","title":"あなたの運動量、WHO基準で何点?","text":"1週間の運動時間を入れると、世界保健機関のおすすめ量と比べられます","copied":"リンクをコピーしました"}</script>
+<script>// Shared helpers for calculator pages. window.TOOL = { lang, t, data } is embedded by the build.
+// All dates are UTC-midnight timestamps, so daylight saving never shifts a day.
+function tool(run) {
+  var T = window.TOOL, root = document.getElementById('tool'), out = document.getElementById('out'), shareBox = document.getElementById('sharebox');
+  function el(tag, props, text) {
+    var e = document.createElement(tag);
+    for (var k in props || {}) e[k] = props[k];
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fill(s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); }
+  function field(label, input) {
+    var l = el('label', { className: 'field' });
+    l.appendChild(el('span', null, label));
+    l.appendChild(input);
+    root.appendChild(l);
+    return input;
+  }
+  var fmt = {};
+  var h = {
+    t: T.t, data: T.data, el: el, fill: fill, field: field,
+    today: function () { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); },
+    iso: function (ms) { return new Date(ms).toISOString().slice(0, 10); },
+    parse: function (s) { return /^\d{4}-\d\d-\d\d$/.test(s) ? Date.parse(s + 'T00:00:00Z') : null; },
+    date: function (ms) {
+      var other = new Date(ms).getUTCFullYear() !== 2027;
+      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: T.lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short' });
+      return f.format(ms);
+    },
+    slider: function (label, min, max, step, value, unit) {
+      var box = el('label', { className: 'field' }), head = el('span', null, label), val = el('b');
+      var i = el('input', { type: 'range', min: min, max: max, step: step });
+      i.value = value;
+      var show = function () { val.textContent = fill(unit, { n: i.value }); };
+      i.oninput = show; show();
+      head.appendChild(val); box.appendChild(head); box.appendChild(i); root.appendChild(box);
+      return i;
+    },
+    choice: function (label, opts) {
+      var cur = opts[0][0], box = el('div', { className: 'field' }), row = el('div', { className: 'choice' });
+      box.appendChild(el('span', null, label));
+      opts.forEach(function (o) {
+        var b = el('button', { type: 'button', className: o[0] === cur ? 'on' : '' }, o[1]);
+        b.setAttribute('aria-pressed', o[0] === cur);
+        b.onclick = function () {
+          cur = o[0];
+          [].forEach.call(row.children, function (c) { c.className = c === b ? 'on' : ''; c.setAttribute('aria-pressed', c === b); });
+        };
+        row.appendChild(b);
+      });
+      box.appendChild(row); root.appendChild(box);
+      return function () { return cur; };
+    },
+    button: function (text, fn) { var b = el('button', { type: 'button', className: 'btn', id: 'go' }, text); b.onclick = fn; root.appendChild(b); },
+    say: function (m) { var s = document.getElementById('toast'); s.textContent = m; s.classList.add('on'); setTimeout(function () { s.classList.remove('on'); }, 1800); },
+    share: function (text) { window.SHARE.text = text; shareBox.hidden = false; },
+    result: function (draw) {
+      out.innerHTML = ''; out.hidden = false; shareBox.hidden = true;
+      draw({
+        add: function (cls, text) { out.appendChild(el('div', { className: cls }, text)); },
+        bar: function (p) { var b = el('div', { className: 'bar' }), i = el('i'); i.style.width = Math.max(0, Math.min(1, p)) * 100 + '%'; b.appendChild(i); out.appendChild(b); },
+        row: function (l, v, hot) { var r = el('div', { className: 'row' + (hot ? ' hot' : '') }); r.appendChild(el('span', null, l)); r.appendChild(el('b', null, v)); out.appendChild(r); },
+        pick: function (big, a, b, c, hot) { var r = el('div', { className: 'pick' + (hot ? ' hot' : '') }); r.appendChild(el('b', null, big)); r.appendChild(el('strong', null, a)); r.appendChild(el('span', null, b)); r.appendChild(el('small', null, c)); out.appendChild(r); }
+      });
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+  run(h);
+}
+</script>
+<script>tool(function (h) {
+  var t = h.t;
+  var mod = h.slider(t.mod, 0, 420, 10, 60, t.min);
+  var vig = h.slider(t.vig, 0, 240, 5, 0, t.min);
+  var str = h.slider(t.str, 0, 7, 1, 0, t.days);
+  h.button(t.go, function () {
+    var eq = +mod.value + 2 * +vig.value, days = +str.value;
+    var score = Math.floor(70 * Math.min(1, eq / 150) + 30 * Math.min(1, days / 2));
+    var pass = eq >= 150 && days >= 2;
+    var level = pass ? (eq > 300 ? t.l4 : t.l3) : score >= 70 ? t.l2 : score >= 20 ? t.l1 : t.l0;
+    h.result(function (r) {
+      r.add('rname', h.fill(t.score, { n: score }));
+      r.add('rtag', level);
+      r.bar(score / 100);
+      r.row(t.aero, h.fill(t.aeroV, { n: eq }), eq >= 150);
+      r.row(t.str, h.fill(t.strV, { n: days }), days >= 2);
+      if (eq < 150) r.row(t.gap, h.fill(t.gapV, { n: Math.ceil((150 - eq) / 5) }));
+      if (days < 2) r.row(t.sgap, h.fill(t.sgapV, { n: 2 - days }));
+      r.add('tip', pass ? t.ok : t.some);
+      h.share(h.fill(t.share, { n: score, l: level }));
+    });
+  });
+});
+</script>
+<script>// Result page: share + "my result" state. window.SHARE is embedded by the build.
+(function () {
+  var S = window.SHARE;
+  if (!S) return;
+  var mine = /[?&]me=1/.test(location.search);
+  document.querySelectorAll('[data-mine]').forEach(function (e) { e.hidden = !mine; });
+  document.querySelectorAll('[data-visitor]').forEach(function (e) { e.hidden = mine; });
+
+  var toast = document.getElementById('toast');
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    setTimeout(function () { toast.classList.remove('on'); }, 1800);
+  }
+  function copy() {
+    var done = function () { say(S.copied); };
+    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = S.url;
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
+      t.remove();
+    }
+  }
+  var shareBtn = document.getElementById('share');
+  if (shareBtn) shareBtn.onclick = function () {
+    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    else copy();
+  };
+  var copyBtn = document.getElementById('copy');
+  if (copyBtn) copyBtn.onclick = copy;
+})();
+</script>
+</body>
+</html>

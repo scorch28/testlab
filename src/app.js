@@ -49,12 +49,20 @@
   }
 
   function finish() {
+    if (T.bands) {
+      var sum = picks.reduce(function (a, b) { return a + b; }, 0);
+      return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
+    }
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];
     T.order.forEach(function (k) {
       if ((score[k] || 0) > (score[best] || 0)) best = k;
     });
+    go(best);
+  }
+
+  function go(best) {
     var qs = location.search ? location.search + '&me=1' : '?me=1';
     location.href = 'r/' + best + '/' + qs;
   }

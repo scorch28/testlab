@@ -40,8 +40,10 @@
 <div class="all"><a href="/en/newyear-plan/r/fire/"><span>🔥</span>The Three-Day Blaze</a><a href="/en/newyear-plan/r/excel/"><span>📊</span>The Spreadsheet Architect</a><a href="/en/newyear-plan/r/turtle/"><span>🐢</span>The Quiet Finisher</a><a href="/en/newyear-plan/r/sofa/"><span>🛋️</span>The Future-Me Delegator</a></div>
 </div>
 <div class="card" id="app" hidden></div>
+<div class="card read"><h2>What works for every type</h2><p>In that study, the median time for a new habit to feel natural was 66 days, with a range from 18 to 254. Burning out on day three or quietly getting it all done are both perfectly normal.</p><p>Missing one day did not seriously affect how a habit formed. If you skip January 4, start again on January 5, not February 1.</p><h2>How to begin, by type</h2><p>If you start with a blaze, keep only one goal. If you love planning, do the first line before the spreadsheet is finished. If you're already steady, add just one thing. If you leave it to next year's you, pick something you can do from under the blanket.</p>
+<div class="src"><b>📚 What this is based on</b><p>We made up the four types for fun. The notes on habits below draw on a habit-formation study from University College London. This is not a personality test or a diagnosis.</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.</a></div></div>
 <div class="langs"><a href="/newyear-plan/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/newyear-plan/" data-lang="en" hreflang="en" class="on">English</a><a href="/ja/newyear-plan/" data-lang="ja" hreflang="ja">日本語</a></div>
-<footer>Just for fun, not a professional assessment.<br>Your answers are not stored. We use Google Analytics to count visits.<br>© JJANBOX</footer>
+<footer>For fun and general information, not professional advice.<br><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><br>© JJANBOX</footer>
 </div>
 <div class="toast" id="toast"></div>
 <script>window.TEST={"questions":[{"q":"It's 11:50 PM on December 31st. You are…","a":["Writing 10 goals on the first page of a brand-new planner","Giving my quarterly goals spreadsheet one last review","Doing what I always do, then glancing at the countdown","Already asleep. The new year will still be there in the morning"]},{"q":"You spot a January gym membership deal","a":["Is a full year really worth it? Let me work out the monthly cost first","Doesn't apply. I was already going in December","This is fate. Twelve months, paid in full","I'll think about it in March when the crowd thins out"]},{"q":"A friend asks, \"So what are your goals this year?\"","a":["\"Uh… stay healthy?\" Then I change the subject","Language, workouts, reading, a certificate, savings… I'm ten minutes in","\"Nothing really,\" I say. I actually have one picked out","I pull up my organized list of goals"]},{"q":"You bought a new planner. How does it look now?","a":["January is packed. February onward is spotless","Color-coded tabs and my own symbol key, all set","One line a day. Nothing fancy, never skipped","Still in the shrink wrap"]},{"q":"January 4th. You skipped yesterday's workout","a":["I'll just do it today. No big deal","It's ruined. I'll restart on February 1st","I adjust the weekly target in my plan","Wait, was I supposed to work out…?"]},{"q":"You've decided to learn something new. First move?","a":["Build a comparison table of courses and reviews","Buy the full set of gear","Put on a free video and just try it","Add it to my \"someday\" list"]},{"q":"Looking back at last year's goals…","a":["I can't remember what they were","I can give you my completion rate as a number","January me was truly magnificent","Never mentioned them, but I did almost all of it"]},{"q":"You're invited to a 6 AM wake-up challenge","a":["I've already planned my proof-photo angle. Starting tomorrow","I get up then anyway. Didn't know it was a challenge","First I check whether it fits my sleep schedule","I mute the chat and quietly leave"]},{"q":"To me, a \"plan\" is…","a":["Most fun at the moment I'm making it","The thing that sets me on fire","Something I just do without announcing it","Something I get along fine without"]},{"q":"If December you could say one thing to January you","a":["\"Just keep doing what you're doing\"","\"That's going to last three days\"","\"Take it easy. You turned out fine anyway\"","\"Stop making tables and start already\""]}],"answers":[["fire","excel","turtle","sofa"],["excel","turtle","fire","sofa"],["sofa","fire","turtle","excel"],["fire","excel","turtle","sofa"],["turtle","fire","excel","sofa"],["excel","fire","turtle","sofa"],["sofa","excel","fire","turtle"],["fire","turtle","excel","sofa"],["excel","fire","turtle","sofa"],["turtle","fire","sofa","excel"]],"order":["fire","excel","turtle","sofa"],"back":"← Previous"}</script>
@@ -96,12 +98,20 @@
   }
 
   function finish() {
+    if (T.bands) {
+      var sum = picks.reduce(function (a, b) { return a + b; }, 0);
+      return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
+    }
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];
     T.order.forEach(function (k) {
       if ((score[k] || 0) > (score[best] || 0)) best = k;
     });
+    go(best);
+  }
+
+  function go(best) {
     var qs = location.search ? location.search + '&me=1' : '?me=1';
     location.href = 'r/' + best + '/' + qs;
   }

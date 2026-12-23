@@ -1,4 +1,4 @@
-// Builds the whole site into docs/ from tests/<slug>/{meta,<lang>}.json.
+// Builds the whole site into docs/ from tests/<slug>/ (quizzes), tools/<slug>/ (calculators) and pages/ (about, privacy, contact).
 //   node build.mjs            pages + images
 //   node build.mjs --no-img   pages only (fast)
 import fs from 'node:fs';
@@ -34,30 +34,43 @@ const write = (rel, body) => {
   fs.writeFileSync(p, body);
 };
 
-// ---------- load tests ----------
-const tests = fs.readdirSync(path.join(ROOT, 'tests'), { withFileTypes: true })
+// ---------- load content ----------
+const load = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => {
-    const meta = readJson('tests', d.name, 'meta.json');
+    const meta = readJson(dir, d.name, 'meta.json');
     const text = {};
     for (const l of LANGS) {
-      const f = path.join(ROOT, 'tests', d.name, `${l}.json`);
+      const f = path.join(ROOT, dir, d.name, `${l}.json`);
       if (fs.existsSync(f)) text[l] = JSON.parse(fs.readFileSync(f, 'utf8'));
     }
-    return { ...meta, text, langs: LANGS.filter((l) => text[l]) };
-  })
-  .sort((a, b) => (a.published < b.published ? 1 : -1));
+    return { ...meta, dir, text, langs: LANGS.filter((l) => text[l]) };
+  });
+const byRank = (a, b) => a.rank - b.rank;
+const tests = load('tests').sort(byRank);
+const tools = load('tools').sort(byRank);
+const contents = [...tests, ...tools].sort(byRank);
+const PAGES = ['about', 'privacy', ...(site.contact ? ['contact'] : [])];
 
+for (const c of contents) {
+  const fail = (m) => { throw new Error(`[${c.slug}] ${m}`); };
+  if (!/^[a-z0-9-]+$/.test(c.slug)) fail('slug must be lowercase letters, digits, hyphens');
+  if ([...LANGS, 'assets', 'about', 'privacy', 'contact'].includes(c.slug)) fail('slug collides with a reserved folder name');
+  if (contents.filter((o) => o.slug === c.slug).length > 1) fail('duplicate slug');
+  if (!c.text[DEF]) fail(`missing ${DEF}.json`);
+  if (!c.sources || !c.sources.length) fail('sources are required');
+  for (const l of c.langs) if (!c.text[l].basis || !c.text[l].guide) fail(`${l}: basis and guide are required`);
+}
 for (const t of tests) validate(t);
 
 function validate(t) {
   const keys = Object.keys(t.results);
   const fail = (m) => { throw new Error(`[${t.slug}] ${m}`); };
-  if (!/^[a-z0-9-]+$/.test(t.slug)) fail('slug must be lowercase letters, digits, hyphens');
-  if (LANGS.includes(t.slug) || t.slug === 'assets') fail('slug collides with a reserved folder name');
-  if (!t.text[DEF]) fail(`missing ${DEF}.json`);
   if (t.order.length !== keys.length || t.order.some((k) => !t.results[k])) fail('order must list every result key once');
-  t.answers.forEach((row, i) => row.forEach((r) => { if (!t.results[r]) fail(`answers[${i}] points to unknown result "${r}"`); }));
+  if (t.bands) {
+    if (t.bands.some(([, k]) => !t.results[k]) || t.bands.at(-1)[0] > 0) fail('bands must name known results and end at 0');
+    if (t.answers.flat().some((n) => !Number.isFinite(n))) fail('answers must be numbers when bands are used');
+  } else t.answers.forEach((row, i) => row.forEach((r) => { if (!t.results[r]) fail(`answers[${i}] points to unknown result "${r}"`); }));
   keys.forEach((k) => ['good', 'bad'].forEach((f) => { if (!t.results[t.results[k][f]]) fail(`result ${k}.${f} is unknown`); }));
   for (const l of t.langs) {
     const x = t.text[l];
@@ -117,7 +130,7 @@ ${color ? `<style>:root{--c:${color};--bg:${bg}}</style>` : ''}
 <div class="top"><a class="home" href="${href(lang, '')}">${esc(s.name)}</a><span>${esc(s.tagline)}</span></div>
 ${body}
 ${switcher}
-<footer>${u.footer}<br>© ${esc(s.name)}</footer>
+<footer>${u.footer}<br>${PAGES.map((p) => `<a href="${href(lang, `${p}/`)}">${u[p]}</a>`).join('')}<br>© ${esc(s.name)}</footer>
 </div>
 <div class="toast" id="toast"></div>
 ${scripts}
@@ -126,11 +139,22 @@ ${scripts}
 `;
 }
 
+// ---------- shared blocks ----------
+const sourceBox = (c, lang) => `<div class="src"><b>${UI[lang].src}</b><p>${esc(c.text[lang].basis)}</p>${c.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div>`;
+const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
+${sourceBox(c, lang)}</div>`;
+function othersList(slug, lang) {
+  const list = contents.filter((o) => o.slug !== slug && o.text[lang]);
+  const at = contents.findIndex((o) => o.slug === slug);
+  const next = [...list.filter((o) => contents.indexOf(o) > at), ...list.filter((o) => contents.indexOf(o) < at)].slice(0, 3);
+  return next.length ? `<h2>${UI[lang].others}</h2><div class="all">${next.map((o) => `<a href="${href(lang, `${o.slug}/`)}"><span>${o.emoji}</span>${esc(o.text[lang].title)}</a>`).join('')}</div>` : '';
+}
+
 // ---------- hub ----------
 function hub(lang) {
   const s = site.langs[lang];
   const u = UI[lang];
-  const mine = tests.filter((t) => t.text[lang]);
+  const mine = contents.filter((t) => t.text[lang]);
   const items = mine.map((t) => `<a href="${href(lang, `${t.slug}/`)}">
 <div class="e" style="background:${t.bg}">${t.emoji}</div>
 <div><b>${esc(t.text[lang].title)}</b><p>${esc(t.text[lang].desc)}</p></div></a>`).join('\n');
@@ -165,8 +189,9 @@ function testPage(t, lang) {
 <h2>${fill(u.types, { n: t.order.length })}</h2>
 <div class="all">${types}</div>
 </div>
-<div class="card" id="app" hidden></div>`,
-    scripts: `<script>window.TEST=${json({ questions: x.questions, answers: t.answers, order: t.order, back: u.back })}</script>
+<div class="card" id="app" hidden></div>
+${readCard(t, lang)}`,
+    scripts: `<script>window.TEST=${json({ questions: x.questions, answers: t.answers, bands: t.bands, order: t.order, back: u.back })}</script>
 <script>${inline('app.js')}</script>`,
   }));
 }
@@ -179,8 +204,6 @@ function resultPage(t, lang, key) {
   const rel = `${t.slug}/r/${key}/`;
   const img = (name) => href(lang, `${t.slug}/img/${name}`);
   const pair = (label, k) => `<a href="${href(lang, `${t.slug}/r/${k}/`)}"><small>${label}</small><div class="e">${t.results[k].emoji}</div><b>${esc(x.results[k].name)}</b></a>`;
-  const others = tests.filter((o) => o.slug !== t.slug && o.text[lang]).slice(0, 3)
-    .map((o) => `<a href="${href(lang, `${o.slug}/`)}"><span>${o.emoji}</span>${esc(o.text[lang].title)}</a>`).join('');
   const share = {
     url: abs(lang, rel),
     title: fill(u.shareTitle, { test: x.title, name: r.name }),
@@ -215,10 +238,57 @@ function resultPage(t, lang, key) {
 </div>
 <a class="btn ghost" data-mine hidden href="${href(lang, `${t.slug}/`)}">${u.retry}</a>
 </div>
-${others ? `<h2>${u.others}</h2><div class="all">${others}</div>` : ''}
+${othersList(t.slug, lang)}
+${sourceBox(t, lang)}
 </div>`,
     scripts: `<script>window.SHARE=${json(share)}</script>
 <script>${inline('share.js')}</script>`,
+  }));
+}
+
+// ---------- calculators ----------
+function toolPage(c, lang) {
+  const x = c.text[lang];
+  const u = UI[lang];
+  const rel = `${c.slug}/`;
+  const app = fs.readFileSync(path.join(ROOT, 'tools', c.slug, 'app.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+  write(`${pre(lang)}${rel}index.html`, page({
+    lang, langs: c.langs, rel,
+    title: `${x.title} | ${site.langs[lang].name}`,
+    desc: x.desc,
+    image: abs(lang, `${rel}img/cover-og.png`),
+    color: c.color, bg: c.bg,
+    body: `<div class="card">
+<div class="big">${c.emoji}</div>
+<h1>${esc(x.title)}</h1>
+<p class="lead">${esc(x.desc)}</p>
+<div id="tool"></div>
+<div id="out" aria-live="polite" hidden></div>
+<div class="share" id="sharebox" hidden>
+<button class="btn" id="share" type="button">${u.share}</button>
+<button class="btn line" id="copy" type="button">${u.copy}</button>
+</div>
+${othersList(c.slug, lang)}
+</div>
+${readCard(c, lang)}`,
+    scripts: `<script>window.TOOL=${json({ lang, t: x.t, data: { holidays: c.holidays } })};window.SHARE=${json({ url: abs(lang, rel), title: x.title, text: x.desc, copied: u.copied })}</script>
+<script>${inline('tool.js')}</script>
+<script>${app}</script>
+<script>${inline('share.js')}</script>`,
+  }));
+}
+
+// ---------- about, privacy, contact ----------
+function docPage(name, lang) {
+  const x = readJson('pages', `${name}.json`)[lang];
+  const vars = { name: site.langs[lang].name, contact: site.contact || '' };
+  const para = (p) => esc(fill(p, vars)).replace(/https:\/\/[^\s)、。]+/g, (l) => `<a href="${l}" target="_blank" rel="noopener">${l}</a>`).replace(/[\w.+-]+@[\w-]+\.[\w.]+\w/g, (m) => `<a href="mailto:${m}">${m}</a>`);
+  write(`${pre(lang)}${name}/index.html`, page({
+    lang, langs: LANGS, rel: `${name}/`,
+    title: `${x.title} | ${site.langs[lang].name}`,
+    desc: fill(x.desc, vars),
+    image: `${origin}${base}/assets/og-${lang}.png`,
+    body: `<div class="card read doc"><h1>${esc(x.title)}</h1>${x.body.map((b) => `${b.h ? `<h2>${esc(b.h)}</h2>` : ''}${b.p.filter((p) => site.contact || !p.includes('{contact}')).map((p) => `<p>${para(p)}</p>`).join('')}`).join('')}</div>`,
   }));
 }
 
@@ -288,6 +358,10 @@ async function images() {
       }
     }
   }
+  for (const c of tools) for (const lang of c.langs) {
+    const x = c.text[lang];
+    await shot(`${pre(lang)}${c.slug}/img/cover-og.png`, { lang, bg: c.bg, color: c.color, w: 1200, h: 630, kicker: site.langs[lang].name, emoji: c.emoji, name: x.title, tagline: x.desc, foot: host });
+  }
   await browser.close();
   fs.rmSync(tmp, { force: true });
 }
@@ -309,6 +383,8 @@ for (const lang of LANGS) {
     urls.push(abs(lang, `${t.slug}/`));
     for (const key of t.order) { resultPage(t, lang, key); urls.push(abs(lang, `${t.slug}/r/${key}/`)); }
   }
+  for (const c of tools.filter((x) => x.text[lang])) { toolPage(c, lang); urls.push(abs(lang, `${c.slug}/`)); }
+  for (const p of PAGES) { docPage(p, lang); urls.push(abs(lang, `${p}/`)); }
 }
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -317,4 +393,4 @@ ${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}
 `);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 if (withImages) await images();
-console.log(`built ${tests.length} test(s) in ${LANGS.length} language(s), ${urls.length} pages${withImages ? ', images rendered' : ''}`);
+console.log(`built ${tests.length} quiz(zes) and ${tools.length} calculator(s) in ${LANGS.length} language(s), ${urls.length} pages${withImages ? ', images rendered' : ''}`);

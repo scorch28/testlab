@@ -1,0 +1,15 @@
+{
+  "slug": "chronotype", "emoji": "🦉", "color": "#4b50c8", "bg": "#eeeffc", "published": "2026-12-24", "rank": 5,
+  "order": ["lark", "noon", "dusk", "owl"],
+  "bands": [[25, "lark"], [20, "noon"], [16, "dusk"], [0, "owl"]],
+  "answers": [[4, 3, 2, 1], [4, 3, 2, 1], [1, 2, 3, 4], [4, 3, 2, 1], [1, 2, 3, 4], [4, 3, 2, 1], [1, 2, 3, 4], [4, 3, 2, 1]],
+  "results": {
+    "lark": { "emoji": "🐦", "good": "noon", "bad": "owl" },
+    "noon": { "emoji": "🌻", "good": "dusk", "bad": "owl" },
+    "dusk": { "emoji": "🐈", "good": "noon", "bad": "lark" },
+    "owl": { "emoji": "🦉", "good": "dusk", "bad": "lark" }
+  },
+  "sources": [
+    { "label": "Horne & Östberg (1976). A self-assessment questionnaire to determine morningness-eveningness in human circadian rhythms. International Journal of Chronobiology, 4(2), 97–110.", "url": "https://pubmed.ncbi.nlm.nih.gov/1027738/" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "When Will My Habit Stick?",
+  "desc": "Enter your start date and see when a new habit is likely to feel automatic.",
+  "t": { "habit": "The habit you want", "ph": "e.g. a glass of water a day", "start": "Start date", "go": "Show my date", "need": "Please pick a start date", "main": "Your habit could stick by", "d3": "The day-3 slump", "d18": "Fast starters", "d66": "Typical", "d254": "Slow and steady", "dn": "day {n}", "prog": "Today is day {n}, {p}% of the way to 66", "before": "{n} days until you start", "done": "You're past day 66. Does it feel automatic yet?", "share": "{habit}: my habit could stick by {date}. When's yours?", "def": "My new habit" },
+  "basis": "A University College London team asked 96 people to pick one new healthy behavior and do it daily for 12 weeks. The median time for it to become automatic was 66 days, with a wide range from 18 to 254 days. The 254-day figure is a projection beyond the end of the study. This calculator turns those numbers into dates. It can't guarantee your own result.",
+  "guide": [
+    { "h": "One missed day isn't the end", "p": ["In the same study, missing a single day did not seriously affect how the habit formed. If you skip a workout on January 4, do it on January 5. People who skipped often, however, did not manage to build the habit."] },
+    { "h": "How to help it stick", "p": ["Attach it to something you already do every day. Participants linked the new behavior to a once-a-day cue, such as \"after lunch\".", "Start laughably small. One glass of water or one push-up is enough. Doing it daily comes before doing it big."] },
+    { "h": "What about 21 days?", "p": ["\"It takes 21 days\" is repeated everywhere, but it doesn't match the figures in this study. If it still feels hard after three weeks, that's normal, not a lack of willpower."] }
+  ]
+}

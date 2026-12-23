@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.LANGS={"cur":"ja","fallback":"en","alt":{"ko":"/habit-date/","en":"/en/habit-date/","ja":"/ja/habit-date/"}}</script>
+<script src="/assets/lang.js"></script>
+<title>三日坊主 卒業日計算機 | ジャンボックス</title>
+<meta name="description" content="始めた日を入れると、習慣が身につく予想日がわかります">
+<link rel="canonical" href="https://jjanbox.com/ja/habit-date/">
+<link rel="alternate" hreflang="ko" href="https://jjanbox.com/habit-date/">
+<link rel="alternate" hreflang="en" href="https://jjanbox.com/en/habit-date/">
+<link rel="alternate" hreflang="ja" href="https://jjanbox.com/ja/habit-date/">
+<link rel="alternate" hreflang="x-default" href="https://jjanbox.com/en/habit-date/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ジャンボックス">
+<meta property="og:locale" content="ja">
+<meta property="og:title" content="三日坊主 卒業日計算機 | ジャンボックス">
+<meta property="og:description" content="始めた日を入れると、習慣が身につく予想日がわかります">
+<meta property="og:url" content="https://jjanbox.com/ja/habit-date/">
+<meta property="og:image" content="https://jjanbox.com/ja/habit-date/img/cover-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ebf8f1">
+<link rel="stylesheet" href="/assets/style.css">
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<style>:root{--c:#16824f;--bg:#ebf8f1}</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="home" href="/ja/">ジャンボックス</a><span>ジャジャーン!と楽しい診断</span></div>
+<div class="card">
+<div class="big">🌱</div>
+<h1>三日坊主 卒業日計算機</h1>
+<p class="lead">始めた日を入れると、習慣が身につく予想日がわかります</p>
+<div id="tool"></div>
+<div id="out" aria-live="polite" hidden></div>
+<div class="share" id="sharebox" hidden>
+<button class="btn" id="share" type="button">結果をシェア</button>
+<button class="btn line" id="copy" type="button">リンクをコピー</button>
+</div>
+<h2>こちらもどうぞ</h2><div class="all"><a href="/ja/who-exercise/"><span>🏃</span>あなたの運動量、WHO基準で何点?</a><a href="/ja/chat-style/"><span>💬</span>あなたのLINEの話し方タイプ診断</a><a href="/ja/chronotype/"><span>🦉</span>朝型?夜型?体内時計診断</a></div>
+</div>
+<div class="card read"><h2>1日休んでも終わりではありません</h2><p>同じ研究では、1日抜けても習慣づくりに大きな影響はありませんでした。1月4日に運動できなかったら、1月5日にすれば大丈夫です。ただし、何度も抜けた人は習慣にできませんでした。</p><h2>早く身につけるには</h2><p>すでに毎日していることのあとにつなげましょう。研究の参加者も「昼食のあと」のように、1日1回ある場面と新しい行動を結びつけました。</p><p>最初は笑ってしまうほど小さく始めましょう。水1杯、腕立て1回で十分です。大きくするより、毎日することが先です。</p><h2>「21日で習慣になる」は?</h2><p>「習慣は21日」とよく言われますが、上の研究の数字とはちがいます。3週間たってもまだ大変なら、意志が弱いのではなく自然なことです。</p>
+<div class="src"><b>📚 参考にした資料</b><p>ロンドン大学(UCL)の研究チームは、96人に新しい健康習慣をひとつ選んでもらい、12週間毎日続けてもらいました。行動が自動的にできるようになるまでの期間は中央値で66日、人によって18日から254日まで大きな差がありました。254日は調査期間のあとを計算で推定した値です。この計算機はその数字を日付に置きかえたもので、結果を保証するものではありません。</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.</a></div></div>
+<div class="langs"><a href="/habit-date/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/habit-date/" data-lang="en" hreflang="en">English</a><a href="/ja/habit-date/" data-lang="ja" hreflang="ja" class="on">日本語</a></div>
+<footer>楽しみと参考のためのコンテンツで、専門的な診断ではありません。<br><a href="/ja/about/">サイトについて</a><a href="/ja/privacy/">プライバシー</a><br>© ジャンボックス</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.TOOL={"lang":"ja","t":{"habit":"身につけたい習慣","ph":"例:毎日コップ1杯の水","start":"始める日","go":"卒業日を見る","need":"始める日を選んでください","main":"三日坊主 卒業予想日","d3":"三日坊主の山場","d18":"早い人","d66":"ふつうの人","d254":"のんびりな人","dn":"{n}日目","prog":"今日は{n}日目、66日まで{p}%","before":"始まるまであと{n}日","done":"66日を超えました。もう習慣になりましたか?","share":"「{habit}」の習慣、{date}に三日坊主を卒業予定!あなたはいつ?","def":"新年の目標"},"data":{}};window.SHARE={"url":"https://jjanbox.com/ja/habit-date/","title":"三日坊主 卒業日計算機","text":"始めた日を入れると、習慣が身につく予想日がわかります","copied":"リンクをコピーしました"}</script>
+<script>// Shared helpers for calculator pages. window.TOOL = { lang, t, data } is embedded by the build.
+// All dates are UTC-midnight timestamps, so daylight saving never shifts a day.
+function tool(run) {
+  var T = window.TOOL, root = document.getElementById('tool'), out = document.getElementById('out'), shareBox = document.getElementById('sharebox');
+  function el(tag, props, text) {
+    var e = document.createElement(tag);
+    for (var k in props || {}) e[k] = props[k];
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fill(s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); }
+  function field(label, input) {
+    var l = el('label', { className: 'field' });
+    l.appendChild(el('span', null, label));
+    l.appendChild(input);
+    root.appendChild(l);
+    return input;
+  }
+  var fmt = {};
+  var h = {
+    t: T.t, data: T.data, el: el, fill: fill, field: field,
+    today: function () { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); },
+    iso: function (ms) { return new Date(ms).toISOString().slice(0, 10); },
+    parse: function (s) { return /^\d{4}-\d\d-\d\d$/.test(s) ? Date.parse(s + 'T00:00:00Z') : null; },
+    date: function (ms) {
+      var other = new Date(ms).getUTCFullYear() !== 2027;
+      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: T.lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short' });
+      return f.format(ms);
+    },
+    slider: function (label, min, max, step, value, unit) {
+      var box = el('label', { className: 'field' }), head = el('span', null, label), val = el('b');
+      var i = el('input', { type: 'range', min: min, max: max, step: step });
+      i.value = value;
+      var show = function () { val.textContent = fill(unit, { n: i.value }); };
+      i.oninput = show; show();
+      head.appendChild(val); box.appendChild(head); box.appendChild(i); root.appendChild(box);
+      return i;
+    },
+    choice: function (label, opts) {
+      var cur = opts[0][0], box = el('div', { className: 'field' }), row = el('div', { className: 'choice' });
+      box.appendChild(el('span', null, label));
+      opts.forEach(function (o) {
+        var b = el('button', { type: 'button', className: o[0] === cur ? 'on' : '' }, o[1]);
+        b.setAttribute('aria-pressed', o[0] === cur);
+        b.onclick = function () {
+          cur = o[0];
+          [].forEach.call(row.children, function (c) { c.className = c === b ? 'on' : ''; c.setAttribute('aria-pressed', c === b); });
+        };
+        row.appendChild(b);
+      });
+      box.appendChild(row); root.appendChild(box);
+      return function () { return cur; };
+    },
+    button: function (text, fn) { var b = el('button', { type: 'button', className: 'btn', id: 'go' }, text); b.onclick = fn; root.appendChild(b); },
+    say: function (m) { var s = document.getElementById('toast'); s.textContent = m; s.classList.add('on'); setTimeout(function () { s.classList.remove('on'); }, 1800); },
+    share: function (text) { window.SHARE.text = text; shareBox.hidden = false; },
+    result: function (draw) {
+      out.innerHTML = ''; out.hidden = false; shareBox.hidden = true;
+      draw({
+        add: function (cls, text) { out.appendChild(el('div', { className: cls }, text)); },
+        bar: function (p) { var b = el('div', { className: 'bar' }), i = el('i'); i.style.width = Math.max(0, Math.min(1, p)) * 100 + '%'; b.appendChild(i); out.appendChild(b); },
+        row: function (l, v, hot) { var r = el('div', { className: 'row' + (hot ? ' hot' : '') }); r.appendChild(el('span', null, l)); r.appendChild(el('b', null, v)); out.appendChild(r); },
+        pick: function (big, a, b, c, hot) { var r = el('div', { className: 'pick' + (hot ? ' hot' : '') }); r.appendChild(el('b', null, big)); r.appendChild(el('strong', null, a)); r.appendChild(el('span', null, b)); r.appendChild(el('small', null, c)); out.appendChild(r); }
+      });
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+  run(h);
+}
+</script>
+<script>tool(function (h) {
+  var name = h.field(h.t.habit, h.el('input', { type: 'text', maxLength: 30, placeholder: h.t.ph }));
+  var date = h.field(h.t.start, h.el('input', { type: 'date', value: h.iso(h.today()), min: '2020-01-01', max: '2099-12-31' }));
+  h.button(h.t.go, function () {
+    var s = h.parse(date.value);
+    if (s === null) return h.say(h.t.need);
+    var day = function (n) { return s + (n - 1) * 864e5; }; // day 1 is the start date
+    var n = Math.round((h.today() - s) / 864e5) + 1;
+    h.result(function (r) {
+      r.add('rtag', h.t.main);
+      r.add('rname', h.date(day(66)));
+      r.add('rtag', n < 1 ? h.fill(h.t.before, { n: 1 - n }) : n > 66 ? h.t.done : h.fill(h.t.prog, { n: n, p: Math.round(n / 66 * 100) }));
+      r.bar(n / 66);
+      [3, 18, 66, 254].forEach(function (d) { r.row(h.t['d' + d] + ' · ' + h.fill(h.t.dn, { n: d }), h.date(day(d)), d === 66); });
+      h.share(h.fill(h.t.share, { habit: name.value.trim() || h.t.def, date: h.date(day(66)) }));
+    });
+  });
+});
+</script>
+<script>// Result page: share + "my result" state. window.SHARE is embedded by the build.
+(function () {
+  var S = window.SHARE;
+  if (!S) return;
+  var mine = /[?&]me=1/.test(location.search);
+  document.querySelectorAll('[data-mine]').forEach(function (e) { e.hidden = !mine; });
+  document.querySelectorAll('[data-visitor]').forEach(function (e) { e.hidden = mine; });
+
+  var toast = document.getElementById('toast');
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    setTimeout(function () { toast.classList.remove('on'); }, 1800);
+  }
+  function copy() {
+    var done = function () { say(S.copied); };
+    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = S.url;
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
+      t.remove();
+    }
+  }
+  var shareBtn = document.getElementById('share');
+  if (shareBtn) shareBtn.onclick = function () {
+    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    else copy();
+  };
+  var copyBtn = document.getElementById('copy');
+  if (copyBtn) copyBtn.onclick = copy;
+})();
+</script>
+</body>
+</html>
