@@ -6,6 +6,6 @@
   "langs": {
     "ko": { "label": "한국어", "name": "짠박스", "tagline": "짠! 하고 나오는 재밌는 것들" },
     "en": { "label": "English", "name": "JJANBOX", "tagline": "Ta-da! Fun quizzes & more" },
-    "ja": { "label": "日本語", "name": "ジャンボックス", "tagline": "ジャジャーン!おもしろいもの、いろいろ" }
+    "ja": { "label": "日本語", "name": "ジャンボックス", "tagline": "ジャジャーン!と楽しい診断" }
   }
 }
