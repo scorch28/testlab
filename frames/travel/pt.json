@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "q": "Primeira manhã da viagem. O que você faz primeiro?",
+      "a": [
+        "Vou ao café de que todo mundo está falando",
+        "Abro a janela e fico admirando a vista",
+        "Leio sobre a história dos lugares do dia",
+        "Saio à caça do melhor café da manhã"
+      ]
+    },
+    {
+      "q": "O que mais importa na hospedagem?",
+      "a": [
+        "Ser no centro, com vida noturna por perto",
+        "Ter silêncio e uma vista linda",
+        "Ser um prédio com charme antigo",
+        "Ficar perto de um mercado ou rua de comida"
+      ]
+    },
+    {
+      "q": "O que lota a galeria do seu celular?",
+      "a": [
+        "Lojas e ruas descoladas",
+        "Mar, montanha, céu",
+        "Prédios antigos e ruelas",
+        "Comida, comida e comida"
+      ]
+    },
+    {
+      "q": "Quando bate a vontade de viajar?",
+      "a": [
+        "Quando todo dia parece igual",
+        "Quando a energia acaba e não quero fazer nada",
+        "Quando um livro ou série desperta minha curiosidade por um lugar",
+        "Quando quero dividir uma comida boa com alguém"
+      ]
+    },
+    {
+      "q": "Do nada, começa a chover!",
+      "a": [
+        "Partiu shopping ou exposição",
+        "Descanso ouvindo a chuva",
+        "Hora do museu",
+        "Algum lugar com uma sopa bem quente"
+      ]
+    },
+    {
+      "q": "Qual é o maior desperdício de dinheiro?",
+      "a": [
+        "Lembrancinha que se acha em qualquer lugar",
+        "Excursão lotada de paradas, sem tempo nem de respirar",
+        "Ingresso só pra tirar foto, sem história nenhuma por trás",
+        "Uma refeição ruim"
+      ]
+    },
+    {
+      "q": "De que você se gaba quando volta pra casa?",
+      "a": [
+        "Do lugar que descobri antes de todo mundo",
+        "Da minha cara de quem descansou",
+        "Das histórias que aprendi",
+        "Da minha lista de melhores refeições da vida"
+      ]
+    }
+  ]
+}

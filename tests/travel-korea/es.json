@@ -1,0 +1,77 @@
+{
+  "title": "¿Qué viaje a Corea va contigo?",
+  "desc": "Si vas adonde va todo el mundo, solo te quedan fotos. 7 preguntas para encontrar tu propia ruta por Corea.",
+  "cite": "Motivos de viaje (1979) y Korea Tourism 100",
+  "traitsTitle": "Tu ruta",
+  "results": {
+    "city": {
+      "name": "A la caza de lo nuevo",
+      "tagline": "Quieres llegar antes que nadie",
+      "desc": "Para ti, viajar es descubrir algo nuevo. Una tienda que abrió ayer le gana a un monumento que lleva siglos ahí. Empieza en Seúl, donde todo cambia rápido, y termina de noche junto al mar en Busan.",
+      "traits": [
+        "Seongsu, Seúl: tiendas pop-up y cafés",
+        "Parque del río Han: ramyeon instantáneo al atardecer",
+        "Jeonpo, Busan: cafés en callecitas escondidas",
+        "Gwangalli, Busan: el puente de noche"
+      ],
+      "tip": "Las pop-up duran poco. Revisa las fechas el día antes de ir."
+    },
+    "heal": {
+      "name": "Modo recarga",
+      "tagline": "El plan es no tener plan",
+      "desc": "Tú viajas para descansar. Con dos paradas al día sobra. Ve a donde puedas caminar, sentarte y quedarte mirando a la nada. Se te va a notar al volver.",
+      "traits": [
+        "Bahía de Suncheon: un paseo entre juncos",
+        "Damyang: el bosque de bambú Juknokwon",
+        "Este de Jeju: colinas volcánicas y mar",
+        "Gangneung: un café frente al mar"
+      ],
+      "tip": "Deja huecos en tu itinerario. Los huecos son lo importante."
+    },
+    "past": {
+      "name": "Viaje en el tiempo",
+      "tagline": "Cuanto más sabes, más se disfruta",
+      "desc": "Tú coleccionas historias. Hasta una piedra se ve distinta cuando sabes lo que pasó ahí. Pon Gyeongju en primer lugar. Toda la ciudad parece un museo.",
+      "traits": [
+        "Gyeongju: el templo Bulguksa y Seokguram",
+        "Gyeongju: el palacio Donggung y el estanque Wolji de noche",
+        "Suwon: un paseo por la fortaleza Hwaseong",
+        "Andong: la aldea Hahoe, abrazada por un río"
+      ],
+      "tip": "Haz coincidir tu visita con un recorrido guiado. El mismo lugar se vuelve el doble de bueno."
+    },
+    "food": {
+      "name": "Ruta del buen comer",
+      "tagline": "El turismo es lo que pasa entre comidas",
+      "desc": "En tu mapa solo hay restaurantes. Comer rico y en buena compañía es toda la razón del viaje. Elige ciudades con mercados llenos de vida.",
+      "traits": [
+        "Jeonju: la aldea hanok y el bibimbap",
+        "Busan: sopa de cerdo con arroz y mercado Jagalchi",
+        "Mokpo: pulpo y mariscos",
+        "Sokcho: antojitos en el mercado central"
+      ],
+      "tip": "No te llenes en un solo lugar. Gana quien come poquito en muchos."
+    }
+  },
+  "basis": "Un estudio de 1979 basado en entrevistas sobre por qué la gente se va de vacaciones encontró nueve motivos, entre ellos la novedad, el aprendizaje, el descanso y la interacción social. Esos cuatro nos dieron la idea para los tipos. Relacionar la comida con la interacción social es idea nuestra. Las rutas mezclan lugares de Korea Tourism 100, una lista del Ministerio de Cultura de Corea y la Organización de Turismo de Corea, con otros que elegimos nosotros. Este test es por diversión y no es una prueba psicológica validada.",
+  "guide": [
+    {
+      "h": "Elige el motivo antes que el lugar",
+      "p": [
+        "Busan es una ciudad para quien busca vistas nocturnas y otra distinta para quien busca una buena sopa. Si necesitas descansar pero vas a un lugar lleno de gente porque es famoso, solo vuelves con cansancio. Decide por qué quieres ir y la lista se acorta sola."
+      ]
+    },
+    {
+      "h": "Si viajas con alguien de otros gustos",
+      "p": [
+        "Repartan el día. La mañana es tuya y la tarde, de la otra persona. Incluso acordar un solo imperdible por cabeza basta para evitar la mayoría de las peleas."
+      ]
+    },
+    {
+      "h": "Antes de salir",
+      "p": [
+        "Los días de cierre, los horarios y las reglas de reserva cambian. Consulta la información oficial antes de salir. Muchas de estas ciudades están lejos entre sí, así que elige una o dos si el viaje es corto."
+      ]
+    }
+  ]
+}

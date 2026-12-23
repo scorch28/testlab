@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "q": "Premier matin du voyage. Tu fais quoi en premier ?",
+      "a": [
+        "Direction le café dont tout le monde parle",
+        "J'ouvre la fenêtre et je contemple la vue",
+        "Je me renseigne sur l'histoire des visites du jour",
+        "Je traque le meilleur petit-déj"
+      ]
+    },
+    {
+      "q": "Le plus important pour ton logement ?",
+      "a": [
+        "En plein centre, avec de quoi sortir le soir",
+        "Au calme, avec une belle vue",
+        "Un bâtiment au charme ancien",
+        "Près d'un marché ou d'une rue où l'on mange bien"
+      ]
+    },
+    {
+      "q": "Qu'est-ce qui remplit ta galerie photo ?",
+      "a": [
+        "Des boutiques et des rues stylées",
+        "La mer, la montagne, le ciel",
+        "Des vieux bâtiments et des ruelles",
+        "À manger, à manger, à manger"
+      ]
+    },
+    {
+      "q": "Qu'est-ce qui te donne envie de partir ?",
+      "a": [
+        "Quand tous les jours se ressemblent",
+        "Quand je suis à plat et que je ne veux plus rien faire",
+        "Quand un livre ou une série m'intrigue sur un lieu",
+        "Quand j'ai envie de partager un bon repas avec quelqu'un"
+      ]
+    },
+    {
+      "q": "Et soudain, il pleut !",
+      "a": [
+        "Direction un centre commercial ou une expo",
+        "Je me repose en écoutant la pluie",
+        "C'est l'heure du musée",
+        "Vite, un endroit avec une soupe bien chaude"
+      ]
+    },
+    {
+      "q": "Le pire gaspillage d'argent ?",
+      "a": [
+        "Des souvenirs qu'on trouve partout",
+        "Un circuit surchargé, sans une minute pour souffler",
+        "Un billet juste pour les photos, sans rien apprendre",
+        "Un seul mauvais repas"
+      ]
+    },
+    {
+      "q": "De retour chez toi, tu te vantes de quoi ?",
+      "a": [
+        "Du lieu que j'ai déniché avant tout le monde",
+        "De ma mine reposée",
+        "Des histoires que j'ai apprises",
+        "De ma liste des meilleurs repas de ma vie"
+      ]
+    }
+  ]
+}

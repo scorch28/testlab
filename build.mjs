@@ -44,6 +44,11 @@ const load = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true
       const f = path.join(ROOT, dir, d.name, `${l}.json`);
       if (fs.existsSync(f)) text[l] = JSON.parse(fs.readFileSync(f, 'utf8'));
     }
+    // A quiz with a `frame` shares its questions and answers with the others in frames/<frame>/ (e.g. one per country).
+    if (meta.frame) {
+      Object.assign(meta, readJson('frames', meta.frame, 'meta.json'));
+      for (const l of Object.keys(text)) text[l].questions = readJson('frames', meta.frame, `${l}.json`).questions;
+    }
     return { ...meta, dir, text, langs: LANGS.filter((l) => text[l]) };
   });
 const byRank = (a, b) => a.rank - b.rank;
@@ -88,6 +93,11 @@ function validate(t) {
 // Counts visits on the live host only, so local previews stay out of the numbers.
 const ga = site.ga ? `<script>if(location.hostname===${JSON.stringify(new URL(site.url).hostname)}){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${site.ga}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.ga}')}</script>` : '';
 
+// ---------- ads ----------
+// AdSense ownership check and Auto ads. Where ads appear is set in the AdSense console, not here.
+const ads = site.adsense ? `<meta name="google-adsense-account" content="ca-${site.adsense}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${site.adsense}" crossorigin="anonymous"></script>` : '';
+
 // ---------- page shell ----------
 // rel: path under the language root ("", "slug/", "slug/r/key/"); langs: languages this page exists in.
 function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg }) {
@@ -123,6 +133,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, rel)}">
 <meta name="theme-color" content="${bg || '#fff1ee'}">
 <link rel="stylesheet" href="${base}/assets/style.css">
 ${ga}
+${ads}
 ${color ? `<style>:root{--c:${color};--bg:${bg}}</style>` : ''}
 </head>
 <body>
@@ -245,7 +256,7 @@ function resultPage(t, lang, key) {
 <div class="rtag">${esc(r.tagline)}</div>
 <a class="btn" data-visitor href="${href(lang, `${t.slug}/`)}" style="margin-top:22px">${u.try}</a>
 <p class="desc">${esc(r.desc)}</p>
-<h2>${u.traits}</h2>
+<h2>${esc(x.traitsTitle || u.traits)}</h2>
 <ul class="traits">${r.traits.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
 <h2>${u.tip}</h2>
 <div class="tip">${esc(r.tip)}</div>
@@ -412,6 +423,7 @@ async function images() {
 // A full build starts from an empty docs/; --no-img keeps the existing images.
 if (withImages) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+if (site.adsense) write('ads.txt', `google.com, ${site.adsense}, DIRECT, f08c47fec0942fa0\n`);
 for (const f of ['style.css', 'lang.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));
 write('.nojekyll', '');
 // GitHub Pages reads the custom domain from this file.

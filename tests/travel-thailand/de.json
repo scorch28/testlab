@@ -1,0 +1,77 @@
+{
+  "title": "Welche Thailand-Reise passt zu dir?",
+  "desc": "Wer nur Bangkok sieht, hat nur die Hälfte gesehen. 7 Fragen zu deiner eigenen Thailand-Route.",
+  "cite": "Reisemotive (1979), UNESCO-Welterbeliste",
+  "traitsTitle": "Deine Route",
+  "results": {
+    "city": {
+      "name": "Bangkok-Fieber",
+      "tagline": "Die Reise, die nachts nicht aufhört",
+      "desc": "Du liebst alles Neue, also ist Bangkok deine Stadt. Tagsüber Cafés und Märkte, abends der Fluss und die Rooftop-Bars. Ein Tag wird nicht reichen.",
+      "traits": [
+        "Chatuchak-Markt: am besten am Wochenende",
+        "Ari: ein Viertel voller Cafés",
+        "Song Wat Road: neue Läden im alten Viertel",
+        "Chao Phraya: Bootsfahrt bei Sonnenuntergang"
+      ],
+      "tip": "Die Mittagshitze ist kein Spaß. Bleib nachmittags drinnen und geh abends raus."
+    },
+    "heal": {
+      "name": "Strandpause",
+      "tagline": "Wellenrauschen statt Handyklingeln",
+      "desc": "Du reist, um dich auszuruhen, also ab ans Meer oder in den Wald. Statt Inseln abzuhaken, bleib lieber eine Weile an einem Ort.",
+      "traits": [
+        "Railay, Krabi: Strände unter Felswänden",
+        "Ko Lanta: eine Insel zum Runterkommen",
+        "Khao Sok: See und Regenwald",
+        "Khao-Yai-Nationalpark: Wald, von Bangkok aus erreichbar"
+      ],
+      "tip": "Das Meer um Krabi ist von November bis April meist klarer. In der Regenzeit fahren Boote möglicherweise nicht."
+    },
+    "past": {
+      "name": "Tempelzauber",
+      "tagline": "Jeder Tempel hat eine Geschichte",
+      "desc": "Du liebst Geschichten, also geh dorthin, wo einst Königreiche standen. Ayutthaya und Sukhothai sind UNESCO-Welterbestätten. Wenn du ihre Vergangenheit kennst, sieht sogar ein Ziegelstein anders aus.",
+      "traits": [
+        "Ayutthaya: Tagesausflug ab Bangkok",
+        "Sukhothai: Ruinen mit dem Fahrrad",
+        "Bangkok: Wat Pho und Wat Arun",
+        "Altstadt von Chiang Mai: Tempelspaziergang"
+      ],
+      "tip": "Bedeck im Tempel Schultern und Knie. Eine leichte, lange Hose erledigt das."
+    },
+    "food": {
+      "name": "Schlemmertour",
+      "tagline": "Fünf Mahlzeiten am Tag? Klar",
+      "desc": "Du reist, um zu essen, und Thailand ist das Paradies. Jede Region schmeckt anders, also geht es in jeder neuen Stadt wieder von vorne los.",
+      "traits": [
+        "Yaowarat, Bangkok: abends Streetfood in Chinatown",
+        "Chiang Mai: eine Schüssel Khao Soi",
+        "Altstadt von Phuket: Frühstück nach Art des Südens",
+        "Phetchaburi: Desserts mit Palmzucker"
+      ],
+      "tip": "Angst vor der Schärfe? Sag „mai phet“ (nicht scharf). Scharf sein kann es trotzdem."
+    }
+  },
+  "basis": "Eine Interviewstudie von 1979 dazu, warum Menschen Urlaub machen, fand neun Motive, darunter Neues erleben, Bildung, Entspannung und soziales Miteinander. Diese vier haben uns auf die Idee für unsere Typen gebracht. Essen mit sozialem Miteinander zu verbinden ist unsere eigene Idee. Ayutthaya, Sukhothai und der Waldkomplex, zu dem Khao Yai gehört, sind UNESCO-Welterbestätten. Die anderen Orte haben wir selbst ausgesucht. Dieses Quiz ist zum Spaß da und kein validierter psychologischer Test.",
+  "guide": [
+    {
+      "h": "Du musst nicht alles sehen",
+      "p": [
+        "Bangkok, Chiang Mai und Krabi liegen weit auseinander. Für eine fünftägige Reise reicht Bangkok plus ein weiterer Ort völlig. Auch Zeit unterwegs ist Reisezeit."
+      ]
+    },
+    {
+      "h": "Das Wetter bestimmt die Route",
+      "p": [
+        "An Thailands Küsten fällt der starke Regen zu unterschiedlichen Zeiten im Jahr. Wenn du auf eine Insel willst, schau dir zuerst das Wetter in der Gegend an."
+      ]
+    },
+    {
+      "h": "Bevor du losfährst",
+      "p": [
+        "Einreiseregeln, Schließzeiten der Nationalparks und Öffnungszeiten ändern sich. Schau vor der Abreise in die offiziellen Infos."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "travel-korea",
+  "emoji": "🧳",
+  "color": "#be185d",
+  "bg": "#fdeff5",
+  "published": "2026-12-24",
+  "rank": 0.2,
+  "frame": "travel",
+  "results": {
+    "city": {
+      "emoji": "🌃"
+    },
+    "heal": {
+      "emoji": "🌊"
+    },
+    "past": {
+      "emoji": "🏯"
+    },
+    "food": {
+      "emoji": "🍲"
+    }
+  },
+  "sources": [
+    {
+      "label": "Crompton, J. L. (1979). Motivations for pleasure vacation. Annals of Tourism Research, 6(4), 408–424.",
+      "url": "https://doi.org/10.1016/0160-7383(79)90004-5"
+    },
+    {
+      "label": "문화체육관광부·한국관광공사 「2025~2026 한국관광 100선」 (머니투데이 보도, 2025년 1월 20일)",
+      "url": "https://www.mt.co.kr/culture/2025/01/20/2025012013223334519"
+    }
+  ]
+}

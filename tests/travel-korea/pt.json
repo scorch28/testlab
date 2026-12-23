@@ -1,0 +1,77 @@
+{
+  "title": "Qual viagem pela Coreia é a sua cara?",
+  "desc": "Quem só segue a multidão volta só com fotos. 7 perguntas para achar um roteiro na Coreia com o seu jeito.",
+  "cite": "Motivos de viagem (1979), Korea Tourism 100",
+  "traitsTitle": "Seu roteiro",
+  "results": {
+    "city": {
+      "name": "Caça-Tendências",
+      "tagline": "Você quer chegar antes de todo mundo",
+      "desc": "Para você, viajar é encontrar novidade. Uma loja que abriu ontem ganha de um ponto turístico que está lá há séculos. Comece por Seul, onde tudo muda rápido, e termine à beira-mar, à noite, em Busan.",
+      "traits": [
+        "Seongsu, Seul: lojas pop-up e cafés",
+        "Parque do Rio Han: lámen instantâneo ao pôr do sol",
+        "Jeonpo, Busan: cafés nas ruazinhas",
+        "Gwangalli, Busan: a ponte à noite"
+      ],
+      "tip": "Loja pop-up dura pouco. Confira as datas na véspera."
+    },
+    "heal": {
+      "name": "Modo Recarga",
+      "tagline": "O plano é não ter plano",
+      "desc": "Você viaja para descansar. Duas paradas por dia já está ótimo. Vá aonde dê para caminhar, sentar e ficar olhando para o nada. Na volta, todo mundo vai notar.",
+      "traits": [
+        "Baía de Suncheon: passeio entre os juncos",
+        "Damyang: a floresta de bambu Juknokwon",
+        "Leste de Jeju: colinas vulcânicas e mar",
+        "Gangneung: café de frente para o mar"
+      ],
+      "tip": "Deixe espaços em branco na agenda. São eles que importam."
+    },
+    "past": {
+      "name": "Viagem no Tempo",
+      "tagline": "Quanto mais você sabe, melhor fica",
+      "desc": "Você coleciona histórias. Até uma pedra muda de figura quando você sabe o que aconteceu ali. Coloque Gyeongju em primeiro lugar. A cidade inteira parece um museu.",
+      "traits": [
+        "Gyeongju: templo Bulguksa e Seokguram",
+        "Gyeongju: palácio Donggung e lago Wolji à noite",
+        "Suwon: caminhada pela fortaleza de Hwaseong",
+        "Andong: a vila de Hahoe, abraçada por um rio"
+      ],
+      "tip": "Programe a visita para o horário de um tour guiado. O mesmo lugar fica duas vezes melhor."
+    },
+    "food": {
+      "name": "Rota da Comilança",
+      "tagline": "Turismo é o que acontece entre as refeições",
+      "desc": "No seu mapa só tem restaurante. Comer bem com gente boa é todo o motivo da viagem. Escolha cidades com mercados cheios de vida.",
+      "traits": [
+        "Jeonju: a vila de casas hanok e o bibimbap",
+        "Busan: sopa de porco com arroz e mercado Jagalchi",
+        "Mokpo: polvo e frutos do mar",
+        "Sokcho: petiscos no mercado central"
+      ],
+      "tip": "Não encha a barriga num lugar só. Um pouquinho em vários ganha."
+    }
+  },
+  "basis": "Um estudo de 1979, feito com entrevistas sobre por que as pessoas tiram férias, encontrou nove motivos, entre eles novidade, aprendizado, descanso e convívio social. Esses quatro nos deram a ideia dos tipos. Ligar comida a convívio social é ideia nossa. Os roteiros misturam lugares da Korea Tourism 100, uma lista do ministério da cultura da Coreia e da Organização de Turismo da Coreia, com escolhas nossas. Este quiz é por diversão e não é um teste psicológico validado.",
+  "guide": [
+    {
+      "h": "Escolha o motivo antes do lugar",
+      "p": [
+        "Busan é uma cidade para quem vai atrás da vista noturna e outra para quem vai atrás de sopa. Se você precisa descansar mas vai a um lugar lotado só porque é famoso, só volta para casa sem energia. Decida por que você quer ir, e a lista encurta."
+      ]
+    },
+    {
+      "h": "Viajando com quem gosta de outras coisas",
+      "p": [
+        "Dividam o dia. A manhã é sua, a tarde é da outra pessoa. Só combinar um programa imperdível para cada um já evita a maioria das brigas."
+      ]
+    },
+    {
+      "h": "Antes de ir",
+      "p": [
+        "Dias de fechamento, horários e regras de reserva mudam. Confira as informações oficiais antes de sair. Muitas dessas cidades ficam longe umas das outras, então escolha uma ou duas se a viagem for curta."
+      ]
+    }
+  ]
+}

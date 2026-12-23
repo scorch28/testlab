@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "q": "Primera mañana del viaje. ¿Qué es lo primero que haces?",
+      "a": [
+        "Voy al café del que habla todo el mundo",
+        "Abro la ventana y me quedo mirando el paisaje",
+        "Leo la historia de lo que toca visitar hoy",
+        "Busco el mejor desayuno de la zona"
+      ]
+    },
+    {
+      "q": "¿Qué es lo que más te importa del alojamiento?",
+      "a": [
+        "Que sea céntrico y con vida nocturna cerca",
+        "Que sea tranquilo y con una vista preciosa",
+        "Que el edificio tenga encanto antiguo",
+        "Que haya un mercado o una calle de comida cerca"
+      ]
+    },
+    {
+      "q": "¿De qué está llena la galería de tu teléfono?",
+      "a": [
+        "Tiendas y calles con estilo",
+        "Mar, montañas, cielo",
+        "Edificios antiguos y callejones",
+        "Comida, comida y comida"
+      ]
+    },
+    {
+      "q": "¿Cuándo te dan ganas de viajar?",
+      "a": [
+        "Cuando todos los días se parecen",
+        "Cuando no puedo más y quiero no hacer nada",
+        "Cuando un libro o una serie me deja con curiosidad por un lugar",
+        "Cuando quiero compartir una buena comida con alguien"
+      ]
+    },
+    {
+      "q": "¡De repente empieza a llover!",
+      "a": [
+        "Me voy a un centro comercial o a una exposición",
+        "Descanso y escucho la lluvia",
+        "Hora de museo",
+        "A buscar una sopita caliente"
+      ]
+    },
+    {
+      "q": "¿Cuál es el dinero peor gastado?",
+      "a": [
+        "Recuerdos que se consiguen en cualquier parte",
+        "Un tour apretadísimo, sin tiempo ni para respirar",
+        "Una entrada solo para la foto, sin nada de historia",
+        "Una mala comida"
+      ]
+    },
+    {
+      "q": "¿De qué presumes al volver a casa?",
+      "a": [
+        "Del lugar que descubrí antes que nadie",
+        "De mi cara de haber descansado",
+        "De las historias que aprendí",
+        "De mi lista de mejores comidas de la vida"
+      ]
+    }
+  ]
+}

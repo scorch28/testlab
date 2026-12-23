@@ -1,0 +1,52 @@
+{
+  "order": [
+    "city",
+    "heal",
+    "past",
+    "food"
+  ],
+  "answers": [
+    [
+      "city",
+      "heal",
+      "past",
+      "food"
+    ],
+    [
+      "city",
+      "heal",
+      "past",
+      "food"
+    ],
+    [
+      "city",
+      "heal",
+      "past",
+      "food"
+    ],
+    [
+      "city",
+      "heal",
+      "past",
+      "food"
+    ],
+    [
+      "city",
+      "heal",
+      "past",
+      "food"
+    ],
+    [
+      "city",
+      "heal",
+      "past",
+      "food"
+    ],
+    [
+      "city",
+      "heal",
+      "past",
+      "food"
+    ]
+  ]
+}

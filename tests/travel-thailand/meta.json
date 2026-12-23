@@ -1,0 +1,41 @@
+{
+  "slug": "travel-thailand",
+  "emoji": "🐘",
+  "color": "#a16207",
+  "bg": "#fdf6e3",
+  "published": "2026-12-24",
+  "rank": 0.3,
+  "frame": "travel",
+  "results": {
+    "city": {
+      "emoji": "🛍️"
+    },
+    "heal": {
+      "emoji": "🏝️"
+    },
+    "past": {
+      "emoji": "🛕"
+    },
+    "food": {
+      "emoji": "🍜"
+    }
+  },
+  "sources": [
+    {
+      "label": "Crompton, J. L. (1979). Motivations for pleasure vacation. Annals of Tourism Research, 6(4), 408–424.",
+      "url": "https://doi.org/10.1016/0160-7383(79)90004-5"
+    },
+    {
+      "label": "UNESCO World Heritage: Historic City of Ayutthaya",
+      "url": "https://whc.unesco.org/en/list/576"
+    },
+    {
+      "label": "UNESCO World Heritage: Historic Town of Sukhothai and Associated Historic Towns",
+      "url": "https://whc.unesco.org/en/list/574"
+    },
+    {
+      "label": "UNESCO World Heritage: Dong Phayayen-Khao Yai Forest Complex",
+      "url": "https://whc.unesco.org/en/list/590"
+    }
+  ]
+}

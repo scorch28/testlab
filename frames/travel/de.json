@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "q": "Der erste Morgen im Urlaub. Was machst du zuerst?",
+      "a": [
+        "Ab in das Café, von dem gerade alle reden",
+        "Fenster auf und einfach die Aussicht anstarren",
+        "Nachlesen, welche Geschichte hinter den heutigen Stopps steckt",
+        "Das beste Frühstück der Stadt aufspüren"
+      ]
+    },
+    {
+      "q": "Was ist dir bei der Unterkunft am wichtigsten?",
+      "a": [
+        "Mittendrin, mit Nachtleben um die Ecke",
+        "Ruhig und mit schöner Aussicht",
+        "Ein Haus mit altem Charme",
+        "Nah am Markt oder an der Fressmeile"
+      ]
+    },
+    {
+      "q": "Was ist auf deinen Urlaubsfotos?",
+      "a": [
+        "Coole Läden und Straßen",
+        "Meer, Berge, Himmel",
+        "Alte Häuser und Gassen",
+        "Essen, Essen, Essen"
+      ]
+    },
+    {
+      "q": "Wann packt dich das Fernweh?",
+      "a": [
+        "Wenn sich jeder Tag gleich anfühlt",
+        "Wenn ich platt bin und nichts tun will",
+        "Wenn mich ein Buch oder eine Serie neugierig auf einen Ort macht",
+        "Wenn ich mit jemandem richtig gut essen will"
+      ]
+    },
+    {
+      "q": "Plötzlich fängt es an zu regnen!",
+      "a": [
+        "Auf in die Mall oder in eine Ausstellung",
+        "Ich ruhe mich aus und höre dem Regen zu",
+        "Zeit fürs Museum",
+        "Irgendwohin, wo es heiße Suppe gibt"
+      ]
+    },
+    {
+      "q": "Wofür ist dir dein Geld am meisten zu schade?",
+      "a": [
+        "Souvenirs, die es überall gibt",
+        "Eine vollgestopfte Tour ohne Verschnaufpause",
+        "Eintritt nur fürs Foto, ohne Geschichte dahinter",
+        "Ein einziges schlechtes Essen"
+      ]
+    },
+    {
+      "q": "Womit gibst du zu Hause an?",
+      "a": [
+        "Mit dem Ort, den ich vor allen anderen entdeckt habe",
+        "Damit, wie erholt ich aussehe",
+        "Mit den Geschichten, die ich gelernt habe",
+        "Mit der Liste meiner besten Essen aller Zeiten"
+      ]
+    }
+  ]
+}

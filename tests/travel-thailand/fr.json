@@ -1,0 +1,77 @@
+{
+  "title": "Quel voyage en Thaïlande te ressemble ?",
+  "desc": "Ne voir que Bangkok, c'est n'en voir que la moitié. 7 questions pour trouver ton propre itinéraire en Thaïlande.",
+  "cite": "Motivations (1979), listes de l'UNESCO",
+  "traitsTitle": "Ton itinéraire",
+  "results": {
+    "city": {
+      "name": "Bangkok Non-Stop",
+      "tagline": "Le voyage qui continue la nuit",
+      "desc": "Tu aimes la nouveauté, donc Bangkok est ta ville. Cafés et marchés le jour, fleuve et rooftops la nuit. Un seul jour ne suffira pas.",
+      "traits": [
+        "Marché de Chatuchak : vas-y le week-end",
+        "Ari : un quartier rempli de cafés",
+        "Song Wat Road : nouvelles adresses, vieux quartier",
+        "Chao Phraya : le fleuve en bateau au coucher du soleil"
+      ],
+      "tip": "La chaleur de la mi-journée ne rigole pas. Reste à l'intérieur l'après-midi et sors le soir."
+    },
+    "heal": {
+      "name": "Recharge à la Plage",
+      "tagline": "Des vagues, pas des notifs",
+      "desc": "Tu voyages pour te reposer, alors cap sur la mer ou la forêt. Au lieu de cocher les îles une par une, pose-toi un moment au même endroit.",
+      "traits": [
+        "Railay, Krabi : des plages au pied des falaises",
+        "Ko Lanta : une île pour ralentir",
+        "Khao Sok : un lac et la forêt tropicale",
+        "Parc national de Khao Yai : la forêt à portée de Bangkok"
+      ],
+      "tip": "Autour de Krabi, la mer est en général plus claire de novembre à avril. À la saison des pluies, les bateaux peuvent ne pas circuler."
+    },
+    "past": {
+      "name": "Sur les Pas des Rois",
+      "tagline": "Chaque temple a son histoire",
+      "desc": "Tu aimes les histoires, alors va là où se dressaient d'anciens royaumes. Ayutthaya et Sukhothai sont inscrites au patrimoine mondial de l'UNESCO. Une fois leur passé connu, même une brique change d'allure.",
+      "traits": [
+        "Ayutthaya : une excursion d'un jour depuis Bangkok",
+        "Sukhothai : les ruines à vélo",
+        "Bangkok : Wat Pho et Wat Arun",
+        "Vieille ville de Chiang Mai : balade de temple en temple"
+      ],
+      "tip": "Dans les temples, couvre tes épaules et tes genoux. Un pantalon long et léger, et c'est réglé."
+    },
+    "food": {
+      "name": "Pèlerinage Gourmand",
+      "tagline": "Cinq repas par jour ? Avec plaisir",
+      "desc": "Tu voyages pour manger, et la Thaïlande est un paradis. Les saveurs changent d'une région à l'autre : à chaque nouvelle ville, tout recommence.",
+      "traits": [
+        "Yaowarat, Bangkok : la street food de Chinatown la nuit",
+        "Chiang Mai : un bol de khao soi",
+        "Vieille ville de Phuket : petit-déj façon sud",
+        "Phetchaburi : les desserts au sucre de palme"
+      ],
+      "tip": "Peur du piment ? Dis « mai phet » (pas épicé). Ça le sera peut-être quand même."
+    }
+  },
+  "basis": "Une étude par entretiens de 1979 sur les raisons de partir en vacances a relevé neuf motivations, dont la nouveauté, l'éducation, la détente et les relations sociales. Ces quatre-là nous ont donné l'idée de nos profils. Le lien entre la nourriture et les relations sociales est une idée à nous. Ayutthaya, Sukhothai et le complexe forestier qui comprend Khao Yai sont inscrits au patrimoine mondial de l'UNESCO. Les autres lieux sont nos propres choix. Ce quiz est fait pour s'amuser et n'est pas un test psychologique validé.",
+  "guide": [
+    {
+      "h": "N'essaie pas de tout voir",
+      "p": [
+        "Bangkok, Chiang Mai et Krabi sont loin les unes des autres. Pour un voyage de cinq jours, Bangkok plus un autre endroit, c'est largement assez. Le temps de trajet, c'est aussi du temps de voyage."
+      ]
+    },
+    {
+      "h": "La météo change l'itinéraire",
+      "p": [
+        "Selon la côte, les fortes pluies n'arrivent pas au même moment de l'année en Thaïlande. Si tu vas sur une île, regarde d'abord la météo de cette zone."
+      ]
+    },
+    {
+      "h": "Avant de partir",
+      "p": [
+        "Les règles d'entrée, les fermetures des parcs nationaux et les horaires changent. Vérifie les infos officielles avant le départ."
+      ]
+    }
+  ]
+}

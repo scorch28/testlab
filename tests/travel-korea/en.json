@@ -1,0 +1,77 @@
+{
+  "title": "Which Korea Trip Fits You?",
+  "desc": "Follow the crowd and all you get is photos. 7 questions to find a Korea route that's really you.",
+  "cite": "Travel motives (1979), Korea Tourism 100",
+  "traitsTitle": "Your route",
+  "results": {
+    "city": {
+      "name": "Trend Hunter",
+      "tagline": "You want to get there first",
+      "desc": "For you, travel means something new. A shop that opened yesterday beats a landmark that's been there for centuries. Start in Seoul, where things change fast, and finish by the sea at night in Busan.",
+      "traits": [
+        "Seongsu, Seoul: pop-up stores and cafés",
+        "Hangang Park: instant ramyeon at sunset",
+        "Jeonpo, Busan: cafés in the back streets",
+        "Gwangalli, Busan: the bridge at night"
+      ],
+      "tip": "Pop-ups don't last long. Check the dates the day before you go."
+    },
+    "heal": {
+      "name": "Recharge Mode",
+      "tagline": "The plan is to have no plan",
+      "desc": "You travel to rest. Two stops a day is plenty. Go where you can walk, sit down and stare into the distance. People will notice when you get back.",
+      "traits": [
+        "Suncheon Bay: a walk through the reeds",
+        "Damyang: the Juknokwon bamboo forest",
+        "East Jeju: volcanic hills and the sea",
+        "Gangneung: coffee facing the water"
+      ],
+      "tip": "Leave blanks in your schedule. The blanks are the point."
+    },
+    "past": {
+      "name": "Time Traveler",
+      "tagline": "The more you know, the better it gets",
+      "desc": "You collect stories. Even a stone looks different once you know what happened there. Put Gyeongju first. The whole city feels like a museum.",
+      "traits": [
+        "Gyeongju: Bulguksa Temple and Seokguram",
+        "Gyeongju: Donggung Palace and Wolji Pond at night",
+        "Suwon: a walk along Hwaseong Fortress",
+        "Andong: Hahoe village, wrapped by a river"
+      ],
+      "tip": "Time your visit for a guided tour. The same place gets twice as good."
+    },
+    "food": {
+      "name": "Food Pilgrim",
+      "tagline": "Sightseeing happens between meals",
+      "desc": "Your map has nothing but restaurants on it. A good meal with good people is the whole reason to go. Pick cities with lively markets.",
+      "traits": [
+        "Jeonju: the hanok village and bibimbap",
+        "Busan: pork and rice soup, Jagalchi Market",
+        "Mokpo: octopus and seafood",
+        "Sokcho: snacks at the central market"
+      ],
+      "tip": "Don't fill up at one place. A little at many places wins."
+    }
+  },
+  "basis": "A 1979 interview study of why people take vacations found nine motives, including novelty, education, relaxation and social interaction. Those four gave us the idea for our types. Linking food with social interaction is our own idea. The routes mix places from the Korea Tourism 100, a list by Korea's culture ministry and the Korea Tourism Organization, with our own picks. This quiz is for fun and is not a validated psychological test.",
+  "guide": [
+    {
+      "h": "Pick the reason before the place",
+      "p": [
+        "Busan is one city for someone chasing night views and another for someone chasing soup. If you need rest but go somewhere crowded because it's famous, you just come home tired. Decide why you want to go, and the list gets short."
+      ]
+    },
+    {
+      "h": "Traveling with someone who likes other things",
+      "p": [
+        "Split the day. Mornings are yours, afternoons are theirs. Even agreeing on one must-do each is enough to avoid most arguments."
+      ]
+    },
+    {
+      "h": "Before you go",
+      "p": [
+        "Closing days, hours and booking rules change. Check the official information before you leave. Many of these cities are far apart, so choose one or two for a short trip."
+      ]
+    }
+  ]
+}

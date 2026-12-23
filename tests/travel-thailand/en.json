@@ -1,0 +1,77 @@
+{
+  "title": "Which Thailand Trip Fits You?",
+  "desc": "See only Bangkok and you've seen half of it. 7 questions to find your own Thailand route.",
+  "cite": "Travel motives (1979), UNESCO listings",
+  "traitsTitle": "Your route",
+  "results": {
+    "city": {
+      "name": "Bangkok Explorer",
+      "tagline": "The trip that doesn't end at night",
+      "desc": "You love what's new, so Bangkok is your city. Cafés and markets by day, the river and rooftops by night. One day won't be enough.",
+      "traits": [
+        "Chatuchak Market: go on a weekend",
+        "Ari: a neighborhood full of cafés",
+        "Song Wat Road: new shops in an old quarter",
+        "Chao Phraya River: a boat ride at sunset"
+      ],
+      "tip": "Midday heat is serious. Stay indoors in the afternoon and go out in the evening."
+    },
+    "heal": {
+      "name": "Beach Recharger",
+      "tagline": "Waves over notifications",
+      "desc": "You travel to rest, so head for the sea or the forest. Instead of ticking off islands, stay in one place for a while.",
+      "traits": [
+        "Railay, Krabi: beaches under the cliffs",
+        "Ko Lanta: an island for slowing down",
+        "Khao Sok: a lake and rainforest",
+        "Khao Yai National Park: forest within reach of Bangkok"
+      ],
+      "tip": "The sea around Krabi is usually clearer from November to April. In the rainy season, boats may not run."
+    },
+    "past": {
+      "name": "Ancient City Walker",
+      "tagline": "Every temple has a story",
+      "desc": "You love stories, so go where old kingdoms stood. Ayutthaya and Sukhothai are UNESCO World Heritage sites. Once you know their past, even a brick looks different.",
+      "traits": [
+        "Ayutthaya: a day trip from Bangkok",
+        "Sukhothai: ruins by bicycle",
+        "Bangkok: Wat Pho and Wat Arun",
+        "Chiang Mai Old City: a temple walk"
+      ],
+      "tip": "Cover your shoulders and knees at temples. One pair of light, long pants does the job."
+    },
+    "food": {
+      "name": "Food Pilgrim",
+      "tagline": "Five meals a day? Sure",
+      "desc": "You travel to eat, and Thailand is paradise. Flavors change from region to region, so every new city is a fresh start.",
+      "traits": [
+        "Yaowarat, Bangkok: Chinatown street food at night",
+        "Chiang Mai: a bowl of khao soi",
+        "Phuket Old Town: a southern-style breakfast",
+        "Phetchaburi: palm sugar desserts"
+      ],
+      "tip": "Worried about spice? Say \"mai phet\" (not spicy). It may still be spicy."
+    }
+  },
+  "basis": "A 1979 interview study of why people take vacations found nine motives, including novelty, education, relaxation and social interaction. Those four gave us the idea for our types. Linking food with social interaction is our own idea. Ayutthaya, Sukhothai and the forest complex that includes Khao Yai are UNESCO World Heritage sites. The other places are our own picks. This quiz is for fun and is not a validated psychological test.",
+  "guide": [
+    {
+      "h": "Don't try to see it all",
+      "p": [
+        "Bangkok, Chiang Mai and Krabi are far apart. For a five-day trip, Bangkok plus one other place is plenty. Time spent moving is travel time too."
+      ]
+    },
+    {
+      "h": "Weather changes the route",
+      "p": [
+        "Thailand's coasts get their heavy rain at different times of year. If you're going to an island, check the weather for that area first."
+      ]
+    },
+    {
+      "h": "Before you go",
+      "p": [
+        "Entry rules, national park closures and opening hours change. Check the official information before you leave."
+      ]
+    }
+  ]
+}

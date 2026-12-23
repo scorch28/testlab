@@ -1,0 +1,77 @@
+{
+  "title": "Welche Korea-Reise passt zu dir?",
+  "desc": "Wer nur der Masse folgt, bringt nur Fotos mit. 7 Fragen zu der Korea-Route, die wirklich zu dir passt.",
+  "cite": "Reisemotive (1979), Korea Tourism 100",
+  "traitsTitle": "Deine Route",
+  "results": {
+    "city": {
+      "name": "Trendjagd",
+      "tagline": "Hauptsache, vor allen anderen da",
+      "desc": "Reisen heißt für dich: Neues entdecken. Ein Laden, der gestern aufgemacht hat, schlägt jede jahrhundertealte Sehenswürdigkeit. Starte in Seoul, wo sich alles schnell verändert, und lass die Reise nachts am Meer in Busan ausklingen.",
+      "traits": [
+        "Seongsu, Seoul: Pop-up-Stores und Cafés",
+        "Hangang-Park: Instant-Ramyeon bei Sonnenuntergang",
+        "Jeonpo, Busan: Cafés in den Seitenstraßen",
+        "Gwangalli, Busan: die Brücke bei Nacht"
+      ],
+      "tip": "Pop-ups sind schnell wieder weg. Schau am Tag vorher nach, ob sie noch laufen."
+    },
+    "heal": {
+      "name": "Akku laden",
+      "tagline": "Der Plan ist, keinen Plan zu haben",
+      "desc": "Du reist, um dich auszuruhen. Zwei Stopps am Tag reichen völlig. Fahr dorthin, wo du spazieren, dich hinsetzen und Löcher in die Luft starren kannst. Nach deiner Rückkehr wird man es dir ansehen.",
+      "traits": [
+        "Bucht von Suncheon: Spaziergang durchs Schilf",
+        "Damyang: der Bambuswald Juknokwon",
+        "Jejus Osten: Vulkanhügel und Meer",
+        "Gangneung: Kaffee mit Blick aufs Wasser"
+      ],
+      "tip": "Lass Lücken im Zeitplan. Um die Lücken geht es ja."
+    },
+    "past": {
+      "name": "Zeitreise",
+      "tagline": "Je mehr du weißt, desto schöner wird's",
+      "desc": "Du sammelst Geschichten. Sogar ein Stein sieht anders aus, wenn du weißt, was dort passiert ist. Setz Gyeongju auf Platz eins. Die ganze Stadt fühlt sich an wie ein Museum.",
+      "traits": [
+        "Gyeongju: Bulguksa-Tempel und Seokguram-Grotte",
+        "Gyeongju: Donggung-Palast und Wolji-Teich bei Nacht",
+        "Suwon: Spaziergang an der Festung Hwaseong",
+        "Andong: das Dorf Hahoe in der Flussschleife"
+      ],
+      "tip": "Leg deinen Besuch so, dass du eine Führung erwischst. Derselbe Ort wird doppelt so gut."
+    },
+    "food": {
+      "name": "Schlemmertour",
+      "tagline": "Sightseeing passt zwischen zwei Mahlzeiten",
+      "desc": "Auf deiner Karte sind nur Restaurants markiert. Gutes Essen mit guten Leuten ist der ganze Grund für die Reise. Such dir Städte mit lebhaften Märkten aus.",
+      "traits": [
+        "Jeonju: Hanok-Dorf und Bibimbap",
+        "Busan: Schweinefleischsuppe mit Reis, Jagalchi-Markt",
+        "Mokpo: Oktopus und Meeresfrüchte",
+        "Sokcho: Snacks auf dem Zentralmarkt"
+      ],
+      "tip": "Iss dich nicht gleich am ersten Stand satt. Überall ein bisschen gewinnt."
+    }
+  },
+  "basis": "Eine Interviewstudie von 1979 dazu, warum Menschen Urlaub machen, fand neun Motive, darunter Neues erleben, Bildung, Entspannung und soziales Miteinander. Diese vier haben uns auf die Idee für unsere Typen gebracht. Essen mit sozialem Miteinander zu verbinden ist unsere eigene Idee. Die Routen mischen Orte aus den Korea Tourism 100, einer Liste des koreanischen Kulturministeriums und der Korea Tourism Organization, mit unseren eigenen Tipps. Dieses Quiz ist zum Spaß da und kein validierter psychologischer Test.",
+  "guide": [
+    {
+      "h": "Erst der Grund, dann der Ort",
+      "p": [
+        "Wer Lichter bei Nacht sucht, erlebt ein anderes Busan als jemand auf der Suche nach Suppe. Wenn du Ruhe brauchst, aber an einen überfüllten Ort fährst, nur weil er berühmt ist, kommst du bloß müde nach Hause. Überleg dir, warum du wegwillst, dann wird die Liste schnell kurz."
+      ]
+    },
+    {
+      "h": "Zu zweit, aber mit anderem Geschmack",
+      "p": [
+        "Teilt euch den Tag auf. Der Vormittag gehört dir, der Nachmittag deiner Begleitung. Schon wenn ihr euch auf je ein Muss einigt, reicht das, um die meisten Streitereien zu vermeiden."
+      ]
+    },
+    {
+      "h": "Bevor du losfährst",
+      "p": [
+        "Ruhetage, Öffnungszeiten und Buchungsregeln ändern sich. Schau vor der Abreise in die offiziellen Infos. Viele dieser Städte liegen weit auseinander, also such dir für eine kurze Reise eine oder zwei aus."
+      ]
+    }
+  ]
+}

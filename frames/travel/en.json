@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "q": "First morning of the trip. What's the first thing you do?",
+      "a": [
+        "Head to the café everyone's talking about",
+        "Open the window and stare at the view",
+        "Read up on the history of today's stops",
+        "Track down the best breakfast"
+      ]
+    },
+    {
+      "q": "What matters most in a place to stay?",
+      "a": [
+        "Downtown, with nightlife nearby",
+        "Quiet, with a beautiful view",
+        "A building with old charm",
+        "Close to a market or food street"
+      ]
+    },
+    {
+      "q": "What fills your camera roll?",
+      "a": [
+        "Cool shops and streets",
+        "Sea, mountains, sky",
+        "Old buildings and alleys",
+        "Food, food, food"
+      ]
+    },
+    {
+      "q": "When do you get the urge to travel?",
+      "a": [
+        "When every day feels the same",
+        "When I'm worn out and want to do nothing",
+        "When a book or show makes me curious about a place",
+        "When I want to share good food with someone"
+      ]
+    },
+    {
+      "q": "It suddenly starts raining!",
+      "a": [
+        "Off to a mall or an exhibition",
+        "I rest and listen to the rain",
+        "Museum time",
+        "Somewhere with hot soup"
+      ]
+    },
+    {
+      "q": "What's the biggest waste of money?",
+      "a": [
+        "Souvenirs you can buy anywhere",
+        "A packed tour with no time to breathe",
+        "A ticket for photos, with no story behind it",
+        "One bad meal"
+      ]
+    },
+    {
+      "q": "What do you brag about when you get home?",
+      "a": [
+        "The spot I found before everyone else",
+        "How rested I look",
+        "The stories I learned",
+        "My list of all-time best meals"
+      ]
+    }
+  ]
+}

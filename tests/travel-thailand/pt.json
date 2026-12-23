@@ -1,0 +1,77 @@
+{
+  "title": "Qual viagem pela Tailândia é a sua cara?",
+  "desc": "Quem só vê Bangkok viu metade. 7 perguntas para achar o seu próprio roteiro na Tailândia.",
+  "cite": "Motivos de viagem (1979), listas da UNESCO",
+  "traitsTitle": "Seu roteiro",
+  "results": {
+    "city": {
+      "name": "Explora Bangkok",
+      "tagline": "A viagem que não acaba quando anoitece",
+      "desc": "Você ama novidade, então Bangkok é a sua cidade. Cafés e mercados de dia, rio e rooftops à noite. Um dia só não vai dar.",
+      "traits": [
+        "Mercado Chatuchak: vá no fim de semana",
+        "Ari: um bairro cheio de cafés",
+        "Song Wat Road: lojas novas num bairro antigo",
+        "Rio Chao Phraya: passeio de barco ao pôr do sol"
+      ],
+      "tip": "O calor do meio-dia não é brincadeira. Fique em lugar fechado à tarde e saia à noite."
+    },
+    "heal": {
+      "name": "Recarga na Praia",
+      "tagline": "Mais ondas, menos notificações",
+      "desc": "Você viaja para descansar, então vá para o mar ou para a floresta. Em vez de sair riscando ilhas da lista, fique um tempo num lugar só.",
+      "traits": [
+        "Railay, Krabi: praias ao pé dos paredões",
+        "Koh Lanta: uma ilha para desacelerar",
+        "Khao Sok: um lago e floresta tropical",
+        "Parque Nacional Khao Yai: floresta acessível a partir de Bangkok"
+      ],
+      "tip": "O mar na região de Krabi costuma ficar mais claro de novembro a abril. Na época de chuvas, pode não haver barco."
+    },
+    "past": {
+      "name": "Entre Ruínas e Templos",
+      "tagline": "Todo templo tem uma história",
+      "desc": "Você ama histórias, então vá aonde ficavam os antigos reinos. Ayutthaya e Sukhothai são Patrimônio Mundial da UNESCO. Conhecendo o passado delas, até um tijolo muda de figura.",
+      "traits": [
+        "Ayutthaya: um bate-volta de Bangkok",
+        "Sukhothai: ruínas de bicicleta",
+        "Bangkok: Wat Pho e Wat Arun",
+        "Cidade antiga de Chiang Mai: caminhada pelos templos"
+      ],
+      "tip": "Cubra os ombros e os joelhos nos templos. Uma calça comprida e leve resolve."
+    },
+    "food": {
+      "name": "Rota da Comilança",
+      "tagline": "Cinco refeições por dia? Claro",
+      "desc": "Você viaja para comer, e a Tailândia é o paraíso. Os sabores mudam de região para região, então cada cidade nova é um recomeço.",
+      "traits": [
+        "Yaowarat, Bangkok: comida de rua à noite em Chinatown",
+        "Chiang Mai: uma tigela de khao soi",
+        "Phuket Old Town: café da manhã à moda do sul",
+        "Phetchaburi: doces de açúcar de palma"
+      ],
+      "tip": "Medo de pimenta? Diga \"mai phet\" (sem pimenta). Pode vir ardido mesmo assim."
+    }
+  },
+  "basis": "Um estudo de 1979, feito com entrevistas sobre por que as pessoas tiram férias, encontrou nove motivos, entre eles novidade, aprendizado, descanso e convívio social. Esses quatro nos deram a ideia dos tipos. Ligar comida a convívio social é ideia nossa. Ayutthaya, Sukhothai e o complexo florestal que inclui Khao Yai são Patrimônio Mundial da UNESCO. Os outros lugares são escolhas nossas. Este quiz é por diversão e não é um teste psicológico validado.",
+  "guide": [
+    {
+      "h": "Não tente ver tudo",
+      "p": [
+        "Bangkok, Chiang Mai e Krabi ficam longe umas das outras. Para uma viagem de cinco dias, Bangkok e mais um lugar já está ótimo. Tempo de deslocamento também é tempo de viagem."
+      ]
+    },
+    {
+      "h": "O clima muda o roteiro",
+      "p": [
+        "Cada costa da Tailândia tem sua temporada de chuva forte em uma época diferente do ano. Se você vai para uma ilha, veja antes o clima daquela região."
+      ]
+    },
+    {
+      "h": "Antes de ir",
+      "p": [
+        "Regras de entrada, fechamento de parques nacionais e horários de funcionamento mudam. Confira as informações oficiais antes de sair."
+      ]
+    }
+  ]
+}

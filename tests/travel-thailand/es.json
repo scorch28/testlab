@@ -1,0 +1,77 @@
+{
+  "title": "¿Qué viaje a Tailandia va contigo?",
+  "desc": "Si solo ves Bangkok, te quedas a la mitad. 7 preguntas para encontrar tu propia ruta por Tailandia.",
+  "cite": "Motivos de viaje (1979) y listas de la UNESCO",
+  "traitsTitle": "Tu ruta",
+  "results": {
+    "city": {
+      "name": "Explora Bangkok",
+      "tagline": "El viaje que no termina de noche",
+      "desc": "Te encanta lo nuevo, así que Bangkok es tu ciudad. De día, cafés y mercados. De noche, el río y las azoteas. Un día no te va a alcanzar.",
+      "traits": [
+        "Mercado de Chatuchak: ve en fin de semana",
+        "Ari: un barrio lleno de cafés",
+        "Song Wat Road: tiendas nuevas en un barrio antiguo",
+        "Río Chao Phraya: un paseo en barco al atardecer"
+      ],
+      "tip": "El calor del mediodía va en serio. Quédate bajo techo por la tarde y sal al anochecer."
+    },
+    "heal": {
+      "name": "Recarga en la playa",
+      "tagline": "Más olas y menos notificaciones",
+      "desc": "Tú viajas para descansar, así que ve hacia el mar o la selva. En vez de ir tachando islas de una lista, quédate un tiempo en un solo lugar.",
+      "traits": [
+        "Railay, Krabi: playas al pie de los acantilados",
+        "Ko Lanta: una isla para bajar el ritmo",
+        "Khao Sok: un lago y selva tropical",
+        "Parque Nacional Khao Yai: bosque al alcance de Bangkok"
+      ],
+      "tip": "El mar cerca de Krabi suele estar más claro de noviembre a abril. En temporada de lluvias, puede que los barcos no salgan."
+    },
+    "past": {
+      "name": "Entre ruinas y templos",
+      "tagline": "Cada templo tiene su historia",
+      "desc": "Te encantan las historias, así que ve a donde hubo antiguos reinos. Ayutthaya y Sukhothai son Patrimonio Mundial de la UNESCO. Cuando conoces su pasado, hasta un ladrillo se ve distinto.",
+      "traits": [
+        "Ayutthaya: una excursión de un día desde Bangkok",
+        "Sukhothai: ruinas en bicicleta",
+        "Bangkok: Wat Pho y Wat Arun",
+        "Casco antiguo de Chiang Mai: un paseo entre templos"
+      ],
+      "tip": "Cúbrete los hombros y las rodillas en los templos. Un pantalón largo y ligero te saca del apuro."
+    },
+    "food": {
+      "name": "Ruta del buen comer",
+      "tagline": "¿Cinco comidas al día? Claro",
+      "desc": "Tú viajas para comer, y Tailandia es el paraíso. Los sabores cambian de una región a otra, así que cada ciudad nueva es volver a empezar.",
+      "traits": [
+        "Yaowarat, Bangkok: comida callejera nocturna en el barrio chino",
+        "Chiang Mai: un tazón de khao soi",
+        "Casco antiguo de Phuket: un desayuno al estilo del sur",
+        "Phetchaburi: postres de azúcar de palma"
+      ],
+      "tip": "¿Te preocupa el picante? Di “mai phet” (sin picante). Puede que pique igual."
+    }
+  },
+  "basis": "Un estudio de 1979 basado en entrevistas sobre por qué la gente se va de vacaciones encontró nueve motivos, entre ellos la novedad, el aprendizaje, el descanso y la interacción social. Esos cuatro nos dieron la idea para los tipos. Relacionar la comida con la interacción social es idea nuestra. Ayutthaya, Sukhothai y el complejo forestal que incluye Khao Yai son Patrimonio Mundial de la UNESCO. Los demás lugares los elegimos nosotros. Este test es por diversión y no es una prueba psicológica validada.",
+  "guide": [
+    {
+      "h": "No intentes verlo todo",
+      "p": [
+        "Bangkok, Chiang Mai y Krabi están lejos entre sí. Para un viaje de cinco días, con Bangkok y un lugar más tienes de sobra. El tiempo de traslado también es tiempo de viaje."
+      ]
+    },
+    {
+      "h": "El clima cambia la ruta",
+      "p": [
+        "En las costas de Tailandia, las lluvias fuertes llegan en distintas épocas del año. Si vas a una isla, consulta primero el clima de esa zona."
+      ]
+    },
+    {
+      "h": "Antes de salir",
+      "p": [
+        "Los requisitos de entrada, los cierres de parques nacionales y los horarios cambian. Consulta la información oficial antes de salir."
+      ]
+    }
+  ]
+}
