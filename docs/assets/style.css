@@ -93,3 +93,8 @@ html[lang=ja] body{word-break:normal;word-break:auto-phrase;line-break:strict}
 footer a{text-decoration:underline;margin:0 5px}
 .wrap{overflow-wrap:anywhere}
 .pair a{min-width:0}
+.cite{text-align:center;margin-top:12px;font-size:13px;line-height:1.5}
+.cite a{display:inline-block;color:var(--c);background:var(--bg);font-weight:700;border-radius:12px;padding:7px 13px}
+.list small{display:block;font-size:12px;color:var(--sub);margin-top:6px;line-height:1.4;font-weight:600}
+html{scroll-behavior:smooth}
+.src{scroll-margin-top:16px}

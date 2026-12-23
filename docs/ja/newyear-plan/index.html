@@ -34,6 +34,7 @@
 <div class="big">🌅</div>
 <h1>新年の目標タイプ診断</h1>
 <p class="lead">1月1日のあなたはどんな人?10問でわかる、あなたの新年の目標タイプ</p>
+<p class="cite"><a href="#src">※ ロンドン大学(UCL)の習慣研究(2010)を参考にしました</a></p>
 <button class="btn" id="start" type="button" style="margin-top:28px">診断スタート</button>
 <p class="meta">10問・約1分</p>
 <h2>結果は4タイプ</h2>
@@ -41,7 +42,7 @@
 </div>
 <div class="card" id="app" hidden></div>
 <div class="card read"><h2>どのタイプにも効く方法</h2><p>上の研究では、新しい習慣が自然になるまでの期間は中央値で66日、人によって18日から254日までの差がありました。3日で疲れるのも、静かにやりとげるのも、おかしなことではありません。</p><p>1日抜けても、習慣づくりに大きな影響はありませんでした。1月4日に休んだら、2月1日ではなく1月5日にまた始めましょう。</p><h2>タイプ別の始め方</h2><p>勢いよく始めるタイプは目標をひとつだけに。計画好きなタイプは、表が完成する前に最初の1行をやってみましょう。こつこつタイプは今の習慣にひとつだけ足し、来年におまかせタイプは布団の中でもできることから始めれば大丈夫です。</p>
-<div class="src"><b>📚 参考にした資料</b><p>4つのタイプは当サイトが楽しみとして分けたものです。下の習慣の話は、ロンドン大学(UCL)の習慣形成の研究を参考にしました。性格検査や診断ではありません。</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.</a></div></div>
+<div class="src" id="src"><b>📚 参考にした資料</b><p>4つのタイプは当サイトが楽しみとして分けたものです。下の習慣の話は、ロンドン大学(UCL)の習慣形成の研究を参考にしました。性格検査や診断ではありません。</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.</a></div></div>
 <div class="langs"><a href="/newyear-plan/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/newyear-plan/" data-lang="en" hreflang="en">English</a><a href="/ja/newyear-plan/" data-lang="ja" hreflang="ja" class="on">日本語</a></div>
 <footer>楽しみと参考のためのコンテンツで、専門的な診断ではありません。<br><a href="/ja/about/">サイトについて</a><a href="/ja/privacy/">プライバシー</a><br>© ジャンボックス</footer>
 </div>
@@ -102,6 +103,8 @@
       var sum = picks.reduce(function (a, b) { return a + b; }, 0);
       return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
     }
+    // strict: the first (most cautious) result in the order wins if it was picked even once.
+    if (T.strict) return go(T.order.filter(function (k) { return picks.indexOf(k) >= 0; })[0]);
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];

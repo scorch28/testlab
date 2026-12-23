@@ -34,6 +34,7 @@
 <div class="big">💬</div>
 <h1>What's Your Texting Style?</h1>
 <p class="lead">Does one little period say it all? 8 questions to find your texting personality.</p>
+<p class="cite"><a href="#src">※ Inspired by a Binghamton University study (2016)</a></p>
 <button class="btn" id="start" type="button" style="margin-top:28px">Start the quiz</button>
 <p class="meta">8 questions · about 1 min</p>
 <h2>4 possible results</h2>
@@ -41,7 +42,7 @@
 </div>
 <div class="card" id="app" hidden></div>
 <div class="card read"><h2>Why a period can feel cold</h2><p>Face to face, your expression and voice fill in the meaning. Texts carry none of that, so readers look for mood in punctuation and emojis.</p><p>In a short chat, simply sending the message already shows the sentence is over. A period you didn't need can look like it means something more.</p><h2>Getting along with a different style</h2><p>Check whether the person always writes that way. A period from someone who always uses one means nothing special. Paying attention only when the style changes clears up most misunderstandings.</p><p>If you're unsure, asking or calling is faster than guessing.</p>
-<div class="src"><b>📚 What this is based on</b><p>Researchers at Binghamton University reported that text messages ending in a period were rated as less sincere than the same messages without one. Handwritten notes did not show that effect. This quiz was inspired by that study and made for fun. The four types are our own.</p><a href="https://doi.org/10.1016/j.chb.2015.11.003" target="_blank" rel="noopener">Gunraj et al. (2016). Texting insincerely: The role of the period in text messaging. Computers in Human Behavior, 55, 1067–1075.</a></div></div>
+<div class="src" id="src"><b>📚 What this is based on</b><p>Researchers at Binghamton University reported that text messages ending in a period were rated as less sincere than the same messages without one. Handwritten notes did not show that effect. This quiz was inspired by that study and made for fun. The four types are our own.</p><a href="https://doi.org/10.1016/j.chb.2015.11.003" target="_blank" rel="noopener">Gunraj et al. (2016). Texting insincerely: The role of the period in text messaging. Computers in Human Behavior, 55, 1067–1075.</a></div></div>
 <div class="langs"><a href="/chat-style/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/chat-style/" data-lang="en" hreflang="en" class="on">English</a><a href="/ja/chat-style/" data-lang="ja" hreflang="ja">日本語</a></div>
 <footer>For fun and general information, not professional advice.<br><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><br>© JJANBOX</footer>
 </div>
@@ -102,6 +103,8 @@
       var sum = picks.reduce(function (a, b) { return a + b; }, 0);
       return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
     }
+    // strict: the first (most cautious) result in the order wins if it was picked even once.
+    if (T.strict) return go(T.order.filter(function (k) { return picks.indexOf(k) >= 0; })[0]);
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];

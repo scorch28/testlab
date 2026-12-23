@@ -26,5 +26,5 @@
 
 - 테스트: `tests/<slug>/meta.json` + 언어별 `ko.json`, `en.json`, `ja.json`
 - 계산기: `tools/<slug>/meta.json` + 언어별 JSON + `app.js` (공용 도구는 `src/tool.js`)
-- 모든 콘텐츠에 `sources`(출처), `basis`(근거 설명), `guide`(해설)가 있어야 빌드됩니다. 실제로 반영한 자료만 적습니다.
+- 모든 콘텐츠에 `sources`(출처), `cite`(첫 화면 ※ 한 줄), `basis`(근거 설명), `guide`(해설)가 있어야 빌드됩니다. 실제로 반영한 자료만 적습니다.
 - `rank` 는 첫 화면 순서입니다. `site.config.json` 에 `contact` 메일을 넣으면 문의 페이지가 생깁니다.

@@ -1,0 +1,27 @@
+{
+  "title": "My Knee Hurts. Can I Still Run?",
+  "desc": "7 questions to find a starting point that suits your body right now.",
+  "cite": "Based on 3 running studies and NHS advice",
+  "questions": [
+    { "q": "How are your knees these days?", "a": ["No pain", "A little stiff sometimes, but it passes", "They hurt on the stairs", "Badly swollen, or too painful to put weight on"] },
+    { "q": "Has your knee ever locked or given way?", "a": ["No", "In the past, but it was checked and it's fine now", "Now and then lately", "Often"] },
+    { "q": "Have you had chest pain or bad dizziness during exercise?", "a": ["No", "Yes, at least once", "Not sure, maybe"] },
+    { "q": "Any diagnosis or surgery for your heart, blood pressure or joints?", "a": ["No", "Yes, and I was told exercise is fine", "Yes, but I never asked about exercise"] },
+    { "q": "How active were you over the last three months?", "a": ["Hardly at all", "Walking or light exercise", "Running two or three times a week"] },
+    { "q": "The day after a brisk 30-minute walk…", "a": ["I feel fine", "My muscles are a bit sore", "My knee hurts, or 30 minutes is too much"] },
+    { "q": "How fast do you run?", "a": ["I can chat while running", "I can barely get a word out", "It's been far too long since I ran"] }
+  ],
+  "results": {
+    "check": { "name": "Check-Up First", "tagline": "Book an appointment before you buy shoes", "desc": "Some of your answers are worth checking before you start. That doesn't mean you can never run. Once you know the cause, you'll know how to run safely. Hold off on running until you've been seen.", "traits": ["Ask a doctor or physiotherapist first", "Note when and how it hurts", "Ask directly: \"Is running okay for me?\"", "Chest pain right now? Call emergency services"], "tip": "If your knee is very swollen, can't take your weight, or is red and hot and you have a fever, get medical help right away." },
+    "walk": { "name": "Walk First", "tagline": "Today's run is a brisk walk", "desc": "For now, prepare your body with brisk walking. It counts toward the activity WHO recommends. Once your knees feel fine the day after a 30-minute walk, you can start adding a little running.", "traits": ["Walk fast enough to breathe harder", "First goal: 30 comfortable minutes", "Add thigh and hip strength work", "See someone if the pain continues"], "tip": "Your knee the next day is your traffic light. If it's fine, carry on. If it hurts, do less." },
+    "mix": { "name": "Run-Walk Intervals", "tagline": "Walking in the middle isn't cheating", "desc": "Short runs with plenty of walking suit you right now. One analysis found that novice runners get injured more than twice as often per hour as regular recreational runners. People who build up slowly keep running longer.", "traits": ["Run 1 minute, walk 2, and repeat", "Run at a pace where you can talk", "Rest or walk the day after", "If it hurts, switch to walking"], "tip": "Add running time slowly. Your knees may need longer to adapt than your lungs do." },
+    "easy": { "name": "Chatty Running", "tagline": "If you can talk, you're doing it right", "desc": "Nothing in your answers suggests you should hold back. Run regularly at a pace where you could chat with a friend. If you worry about your knees, keep your speed and take slightly more steps.", "traits": ["Keep a talking pace", "Shorter strides, a few more steps", "Build distance slowly", "Treat rest days as training"], "tip": "If you take 160 steps a minute, try 168. In one experiment, just 5% more steps reduced the load on the knee." }
+  },
+  "basis": "We drew on a 2017 review of running and hip and knee osteoarthritis, a 2011 experiment on step rate and knee load, a 2015 analysis of injury rates, and the UK National Health Service (NHS) page on knee pain. If any answer calls for caution, you get the safer result. The questions and the four results are our own. This is not a validated medical test and does not replace a diagnosis or treatment.",
+  "guide": [
+    { "h": "Does running ruin your knees?", "p": ["In a review of 25 studies with about 125,000 people, those who had run for less than 15 years were less likely to have hip or knee osteoarthritis than people who didn't run.", "That doesn't mean more is always better. The same review linked osteoarthritis both to a sedentary lifestyle and to many years of high-volume or high-intensity running. This is an association. It doesn't prove that running protects your joints, and it may not apply to knees that already hurt."] },
+    { "h": "Steps that are kinder to your knees", "p": ["When runners kept the same speed but took 5% more steps per minute, their knees absorbed less energy. In practice that means slightly shorter strides and quicker feet. Change it gradually."] },
+    { "h": "Beginners get hurt more", "p": ["Per 1,000 hours of running, novices had about 17.8 injuries and recreational runners about 7.7. For the first few months, staying uninjured matters more than your pace."] },
+    { "h": "When to see someone instead", "p": ["Get medical advice if your knee is badly swollen or has changed shape, if you can't move it or put weight on it, or if it locks, gives way or clicks painfully. If it's red and hot and you have a fever, don't wait."] }
+  ]
+}

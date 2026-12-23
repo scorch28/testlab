@@ -1,25 +1,146 @@
 {
   "title": "What's Your Texting Style?",
   "desc": "Does one little period say it all? 8 questions to find your texting personality.",
+  "cite": "Inspired by a Binghamton University study (2016)",
   "questions": [
-    { "q": "A friend texts: \"Dinner at 7 tonight?\"", "a": ["Yes. See you at 7.", "sounds good lol", "One dancing sticker. Nothing else.", "ooh / yes / 7? / where"] },
-    { "q": "You have a long story to tell", "a": ["Send it in pieces as it comes to you", "Write it all out and send one tidy message", "Open with \"ok so this is a long one haha\"", "Skip the words and find the right GIF"] },
-    { "q": "You need to turn down a favor", "a": ["Crying emoji first, explanation later", "ah / that day / is kinda hard / sorry", "I can't make it that day. Sorry.", "omg sorry haha I can't that day lol"] },
-    { "q": "Someone replies \"Sure.\" with a period", "a": ["Are they mad? I add extra haha to be safe", "I send something cute to lighten the mood", "what / what is it / are you mad? I just ask", "What's wrong with ending a sentence properly?"] },
-    { "q": "What shows up most in your chats?", "a": ["Correct spelling and capital letters", "Five of my messages in a row", "lol, haha, lmao", "Emojis and stickers"] },
-    { "q": "You're sending a birthday message", "a": ["Three different cake emojis back to back", "happy birthday haha how has it been a year", "Happy birthday. Have a great day.", "wait / it's your birthday / happy birthday!! / what's the plan"] },
-    { "q": "Big news drops in the group chat", "a": ["I send every thought as I have it", "I just react with an emoji", "I read it all, then answer in one sentence", "I type \"LOL\" before anything else"] },
-    { "q": "You made a typo", "a": ["\"lol look at that typo\" and move on", "Delete it and send it again", "No time, already typing the next one", "Add an embarrassed emoji"] }
+    {
+      "q": "A friend texts: \"Dinner at 7 tonight?\"",
+      "a": [
+        "Yes. See you at 7.",
+        "sounds good lol",
+        "One dancing sticker. Nothing else.",
+        "ooh / yes / 7? / where"
+      ]
+    },
+    {
+      "q": "You have a long story to tell",
+      "a": [
+        "Send it in pieces as it comes to you",
+        "Write it all out and send one tidy message",
+        "Open with \"ok so this is a long one haha\"",
+        "Skip the words and find the right GIF"
+      ]
+    },
+    {
+      "q": "You need to turn down a favor",
+      "a": [
+        "Crying emoji first, explanation later",
+        "ah / that day / is kinda hard / sorry",
+        "I can't make it that day. Sorry.",
+        "omg sorry haha I can't that day lol"
+      ]
+    },
+    {
+      "q": "Someone replies \"Sure.\" with a period",
+      "a": [
+        "Are they mad? I add extra haha to be safe",
+        "I send something cute to lighten the mood",
+        "what / what is it / are you mad? I just ask",
+        "What's wrong with ending a sentence properly?"
+      ]
+    },
+    {
+      "q": "What shows up most in your chats?",
+      "a": [
+        "Correct spelling and capital letters",
+        "Five of my messages in a row",
+        "lol, haha, lmao",
+        "Emojis and stickers"
+      ]
+    },
+    {
+      "q": "You're sending a birthday message",
+      "a": [
+        "Three different cake emojis back to back",
+        "happy birthday haha how has it been a year",
+        "Happy birthday. Have a great day.",
+        "wait / it's your birthday / happy birthday!! / what's the plan"
+      ]
+    },
+    {
+      "q": "Big news drops in the group chat",
+      "a": [
+        "I send every thought as I have it",
+        "I just react with an emoji",
+        "I read it all, then answer in one sentence",
+        "I type \"LOL\" before anything else"
+      ]
+    },
+    {
+      "q": "You made a typo",
+      "a": [
+        "\"lol look at that typo\" and move on",
+        "Delete it and send it again",
+        "No time, already typing the next one",
+        "Add an embarrassed emoji"
+      ]
+    }
   ],
   "results": {
-    "dot": { "name": "The Full Stop", "tagline": "Not angry. This is just how I write.", "desc": "Your texts are actual sentences, with every space and period in place. You are the clearest person in any chat, and yet people keep asking if you're upset. It isn't fair, but research did find that texts ending in a period come across as less sincere.", "traits": ["Sends one complete message", "Resends it if there's a typo", "Often asked \"are you mad?\"", "Always clear on time and place"], "tip": "With close friends, try dropping just the last period. Same words, warmer temperature." },
-    "lol": { "name": "The LOL Shield", "tagline": "Every lol has a job to do", "desc": "For you, lol isn't laughter. It's padding. It softens favors, refusals and awkward silences. Conversations with you never turn stiff. The secret is that you type it with a completely straight face.", "traits": ["Adjusts the haha to fit the mood", "Gets nervous at a plain \"ha\"", "Says no gently", "Straight face in real life"], "tip": "When you truly mean a thank-you, leave the lol out. It lands much harder." },
-    "emoji": { "name": "The Emoji Actor", "tagline": "The bear sticker speaks first", "desc": "Your stickers do the acting for you. You have a character ready for every situation and never miss a new set. Things that feel awkward in words turn cute, though serious talks slow your fingers down a little.", "traits": ["Has a go-to emoji for everything", "Will pay for a good sticker set", "Great at lifting the mood", "Finds long texts a bit much"], "tip": "Put important plans into words too. The bear can't tell people when and where." },
-    "burst": { "name": "The Rapid-Fire Texter", "tagline": "Five bubbles, one sentence", "desc": "Your thoughts and your send button move together. Chatting with you feels like sitting side by side, while the other person's phone never stops buzzing. You're quick and honest, which makes you the best one to text in a hurry.", "traits": ["Splits one sentence into many", "Replies fast", "Asks right away when curious", "Sets off a chain of notifications"], "tip": "Late at night or at work, save it up and send it once. Their notifications will thank you." }
+    "dot": {
+      "name": "The Full Stop",
+      "tagline": "Not angry. This is just how I write.",
+      "desc": "Your texts are actual sentences, with every space and period in place. You are the clearest person in any chat, and yet people keep asking if you're upset. It isn't fair, but research did find that texts ending in a period come across as less sincere.",
+      "traits": [
+        "Sends one complete message",
+        "Resends it if there's a typo",
+        "Often asked \"are you mad?\"",
+        "Always clear on time and place"
+      ],
+      "tip": "With close friends, try dropping just the last period. Same words, warmer temperature."
+    },
+    "lol": {
+      "name": "The LOL Shield",
+      "tagline": "Every lol has a job to do",
+      "desc": "For you, lol isn't laughter. It's padding. It softens favors, refusals and awkward silences. Conversations with you never turn stiff. The secret is that you type it with a completely straight face.",
+      "traits": [
+        "Adjusts the haha to fit the mood",
+        "Gets nervous at a plain \"ha\"",
+        "Says no gently",
+        "Straight face in real life"
+      ],
+      "tip": "When you truly mean a thank-you, leave the lol out. It lands much harder."
+    },
+    "emoji": {
+      "name": "The Emoji Actor",
+      "tagline": "The bear sticker speaks first",
+      "desc": "Your stickers do the acting for you. You have a character ready for every situation and never miss a new set. Things that feel awkward in words turn cute, though serious talks slow your fingers down a little.",
+      "traits": [
+        "Has a go-to emoji for everything",
+        "Will pay for a good sticker set",
+        "Great at lifting the mood",
+        "Finds long texts a bit much"
+      ],
+      "tip": "Put important plans into words too. The bear can't tell people when and where."
+    },
+    "burst": {
+      "name": "The Rapid-Fire Texter",
+      "tagline": "Five bubbles, one sentence",
+      "desc": "Your thoughts and your send button move together. Chatting with you feels like sitting side by side, while the other person's phone never stops buzzing. You're quick and honest, which makes you the best one to text in a hurry.",
+      "traits": [
+        "Splits one sentence into many",
+        "Replies fast",
+        "Asks right away when curious",
+        "Sets off a chain of notifications"
+      ],
+      "tip": "Late at night or at work, save it up and send it once. Their notifications will thank you."
+    }
   },
   "basis": "Researchers at Binghamton University reported that text messages ending in a period were rated as less sincere than the same messages without one. Handwritten notes did not show that effect. This quiz was inspired by that study and made for fun. The four types are our own.",
   "guide": [
-    { "h": "Why a period can feel cold", "p": ["Face to face, your expression and voice fill in the meaning. Texts carry none of that, so readers look for mood in punctuation and emojis.", "In a short chat, simply sending the message already shows the sentence is over. A period you didn't need can look like it means something more."] },
-    { "h": "Getting along with a different style", "p": ["Check whether the person always writes that way. A period from someone who always uses one means nothing special. Paying attention only when the style changes clears up most misunderstandings.", "If you're unsure, asking or calling is faster than guessing."] }
+    {
+      "h": "Why a period can feel cold",
+      "p": [
+        "Face to face, your expression and voice fill in the meaning. Texts carry none of that, so readers look for mood in punctuation and emojis.",
+        "In a short chat, simply sending the message already shows the sentence is over. A period you didn't need can look like it means something more."
+      ]
+    },
+    {
+      "h": "Getting along with a different style",
+      "p": [
+        "Check whether the person always writes that way. A period from someone who always uses one means nothing special. Paying attention only when the style changes clears up most misunderstandings.",
+        "If you're unsure, asking or calling is faster than guessing."
+      ]
+    }
   ]
 }

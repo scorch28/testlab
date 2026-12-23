@@ -1,6 +1,6 @@
 // Renders the promo kit (vertical videos + carousel cover) for one test.
 //   FFMPEG=/path/to/ffmpeg node promo.mjs <slug> [lang] [outDir]
-// Reads tests/<slug>/promo.<lang>.json. Videos have a silent audio track: add music in the app when posting.
+// Reads tests|tools/<slug>/promo.<lang>.json. Videos have a silent audio track: add music in the app when posting.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -15,9 +15,10 @@ if (!slug) { console.error('usage: node promo.mjs <slug> [lang] [outDir]'); proc
 const OUT = path.resolve(outArg || path.join(ROOT, 'promo-out', slug, lang));
 const FPS = 30;
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const meta = read(`tests/${slug}/meta.json`);
-const text = read(`tests/${slug}/${lang}.json`);
-const promo = read(`tests/${slug}/promo.${lang}.json`);
+const dir = fs.existsSync(path.join(ROOT, 'tests', slug)) ? 'tests' : 'tools';
+const meta = read(`${dir}/${slug}/meta.json`);
+const text = read(`${dir}/${slug}/${lang}.json`);
+const promo = read(`${dir}/${slug}/promo.${lang}.json`);
 const site = read('site.config.json');
 const host = site.url.replace(/^https?:\/\//, '');
 
@@ -27,7 +28,7 @@ const font = (pkg, file) => pathToFileURL(path.join(ROOT, 'node_modules', pkg, '
 // Every .a element pops in at data-t seconds after its scene starts.
 const a = (t, cls, html) => `<div class="a ${cls}" data-t="${t}">${html}</div>`;
 const scene = {
-  hook: (s) => a(0, 'emoji', s.emoji) + a(0.1, 'h', esc(s.text)) + (s.sub ? a(0.9, 'sub', esc(s.sub)) : ''),
+  hook: (s) => a(0, 'emoji', s.emoji) + a(0.1, 'h', esc(s.text)) + (s.sub ? a(0.9, 'sub', esc(s.sub)) : '') + (s.note ? a(1.3, 'note', `※ ${esc(s.note)}`) : ''),
   options: (s) => {
     const q = text.questions[s.question];
     return a(0, 'q', esc(q.q)) + q.a.map((o, i) => a(0.7 + i * 0.9, 'opt', `<b>${i + 1}</b><span>${esc(o)}</span>`)).join('');
@@ -51,6 +52,7 @@ body{background:${meta.bg};font-family:${lang === 'ja' ? 'PJ,P' : 'P'},sans-seri
 .name{font-size:92px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin-top:20px;text-wrap:balance}
 .sub{font-size:50px;font-weight:600;color:#6b6b70;margin-top:26px;line-height:1.4;text-wrap:balance}
 .trait{font-size:44px;font-weight:600;background:#f5f5f7;border-radius:28px;padding:30px 36px;margin-top:26px}
+.note{font-size:36px;font-weight:700;color:${meta.color};background:#fff;border-radius:24px;padding:22px 34px;margin-top:56px;line-height:1.45;text-wrap:balance}
 .q{font-size:76px;font-weight:900;letter-spacing:-.03em;line-height:1.3;margin-bottom:28px;text-wrap:balance}
 .opt{width:100%;display:flex;gap:28px;align-items:center;text-align:left;background:#fff;border-radius:36px;padding:38px 40px;margin-top:26px;font-size:46px;font-weight:700;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 .opt b{flex:none;width:72px;height:72px;border-radius:50%;background:${meta.color};color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px}

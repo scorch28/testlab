@@ -1,11 +1,50 @@
 {
   "title": "Do I Move Enough for the WHO?",
   "desc": "Enter your weekly exercise and compare it with World Health Organization guidelines.",
-  "t": { "mod": "Moderate activity (brisk walking, etc.)", "vig": "Vigorous activity (running, etc.)", "str": "Strength training", "min": "{n} min a week", "days": "{n} days a week", "go": "See my score", "score": "{n} points", "l0": "One with the couch", "l1": "Warming up", "l2": "Almost there", "l3": "WHO level reached", "l4": "Way past the goal", "aero": "Aerobic (as moderate minutes)", "aeroV": "{n} of 150+ min", "strV": "{n} of 2+ days", "gap": "To fill the gap by brisk walking", "gapV": "{n} min a day, 5 days a week", "sgap": "Strength training", "sgapV": "{n} more per week", "ok": "Aerobic and strength are both covered. Keep going!", "some": "As the WHO puts it, doing some activity is better than doing none.", "share": "I scored {n} on the WHO exercise check: \"{l}\". How about you?" },
+  "cite": "Based on WHO guidelines (2020)",
+  "t": {
+    "mod": "Moderate activity (brisk walking, etc.)",
+    "vig": "Vigorous activity (running, etc.)",
+    "str": "Strength training",
+    "min": "{n} min a week",
+    "days": "{n} days a week",
+    "go": "See my score",
+    "score": "{n} points",
+    "l0": "One with the couch",
+    "l1": "Warming up",
+    "l2": "Almost there",
+    "l3": "WHO level reached",
+    "l4": "Way past the goal",
+    "aero": "Aerobic (as moderate minutes)",
+    "aeroV": "{n} of 150+ min",
+    "strV": "{n} of 2+ days",
+    "gap": "To fill the gap by brisk walking",
+    "gapV": "{n} min a day, 5 days a week",
+    "sgap": "Strength training",
+    "sgapV": "{n} more per week",
+    "ok": "Aerobic and strength are both covered. Keep going!",
+    "some": "As the WHO puts it, doing some activity is better than doing none.",
+    "share": "I scored {n} on the WHO exercise check: \"{l}\". How about you?"
+  },
   "basis": "The World Health Organization's 2020 guidelines recommend that adults aged 18–64 do 150–300 minutes of moderate aerobic activity a week, or 75–150 minutes of vigorous activity, or an equivalent mix, plus muscle-strengthening work for all major muscle groups on 2 or more days. We count one vigorous minute as two moderate minutes. The 100-point score (70 for aerobic, 30 for strength) and the level names are ours, not a WHO rating.",
   "guide": [
-    { "h": "Moderate or vigorous?", "p": ["If you can talk but not sing while doing it, it is usually moderate. If you can only get out a few words, it's vigorous. Brisk walking and easy cycling tend to be moderate. Running and skipping rope are closer to vigorous."] },
-    { "h": "150 minutes is closer than it sounds", "p": ["Thirty minutes on five days gets you there. Walking one stop of your commute at a brisk pace counts too. You don't have to do it all at once."] },
-    { "h": "Before you start", "p": ["This calculator does not diagnose anything. If you have a health condition, are pregnant or haven't exercised for a long time, talk to a medical professional before turning up the intensity. Recommendations differ for children and for people aged 65 and over."] }
+    {
+      "h": "Moderate or vigorous?",
+      "p": [
+        "If you can talk but not sing while doing it, it is usually moderate. If you can only get out a few words, it's vigorous. Brisk walking and easy cycling tend to be moderate. Running and skipping rope are closer to vigorous."
+      ]
+    },
+    {
+      "h": "150 minutes is closer than it sounds",
+      "p": [
+        "Thirty minutes on five days gets you there. Walking one stop of your commute at a brisk pace counts too. You don't have to do it all at once."
+      ]
+    },
+    {
+      "h": "Before you start",
+      "p": [
+        "This calculator does not diagnose anything. If you have a health condition, are pregnant or haven't exercised for a long time, talk to a medical professional before turning up the intensity. Recommendations differ for children and for people aged 65 and over."
+      ]
+    }
   ]
 }

@@ -59,7 +59,7 @@ for (const c of contents) {
   if (contents.filter((o) => o.slug === c.slug).length > 1) fail('duplicate slug');
   if (!c.text[DEF]) fail(`missing ${DEF}.json`);
   if (!c.sources || !c.sources.length) fail('sources are required');
-  for (const l of c.langs) if (!c.text[l].basis || !c.text[l].guide) fail(`${l}: basis and guide are required`);
+  for (const l of c.langs) if (!c.text[l].cite || !c.text[l].basis || !c.text[l].guide) fail(`${l}: cite, basis and guide are required`);
 }
 for (const t of tests) validate(t);
 
@@ -71,7 +71,7 @@ function validate(t) {
     if (t.bands.some(([, k]) => !t.results[k]) || t.bands.at(-1)[0] > 0) fail('bands must name known results and end at 0');
     if (t.answers.flat().some((n) => !Number.isFinite(n))) fail('answers must be numbers when bands are used');
   } else t.answers.forEach((row, i) => row.forEach((r) => { if (!t.results[r]) fail(`answers[${i}] points to unknown result "${r}"`); }));
-  keys.forEach((k) => ['good', 'bad'].forEach((f) => { if (!t.results[t.results[k][f]]) fail(`result ${k}.${f} is unknown`); }));
+  if (keys.some((k) => t.results[k].good)) keys.forEach((k) => ['good', 'bad'].forEach((f) => { if (!t.results[t.results[k][f]]) fail(`result ${k}.${f} is unknown`); }));
   for (const l of t.langs) {
     const x = t.text[l];
     if (x.questions.length !== t.answers.length) fail(`${l}: ${x.questions.length} questions, expected ${t.answers.length}`);
@@ -140,7 +140,8 @@ ${scripts}
 }
 
 // ---------- shared blocks ----------
-const sourceBox = (c, lang) => `<div class="src"><b>${UI[lang].src}</b><p>${esc(c.text[lang].basis)}</p>${c.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div>`;
+const citeLine = (c, lang) => `<p class="cite"><a href="#src">※ ${esc(c.text[lang].cite)}</a></p>`;
+const sourceBox = (c, lang) => `<div class="src" id="src"><b>${UI[lang].src}</b><p>${esc(c.text[lang].basis)}</p>${c.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div>`;
 const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
 ${sourceBox(c, lang)}</div>`;
 function othersList(slug, lang) {
@@ -157,7 +158,7 @@ function hub(lang) {
   const mine = contents.filter((t) => t.text[lang]);
   const items = mine.map((t) => `<a href="${href(lang, `${t.slug}/`)}">
 <div class="e" style="background:${t.bg}">${t.emoji}</div>
-<div><b>${esc(t.text[lang].title)}</b><p>${esc(t.text[lang].desc)}</p></div></a>`).join('\n');
+<div><b>${esc(t.text[lang].title)}</b><p>${esc(t.text[lang].desc)}</p><small>※ ${esc(t.text[lang].cite)}</small></div></a>`).join('\n');
   write(`${pre(lang)}index.html`, page({
     lang, langs: LANGS, rel: '',
     title: `${s.name} | ${s.tagline}`,
@@ -184,6 +185,7 @@ function testPage(t, lang) {
 <div class="big">${t.emoji}</div>
 <h1>${esc(x.title)}</h1>
 <p class="lead">${esc(x.desc)}</p>
+${citeLine(t, lang)}
 <button class="btn" id="start" type="button" style="margin-top:28px">${u.start}</button>
 <p class="meta">${fill(u.meta, { n: x.questions.length })}</p>
 <h2>${fill(u.types, { n: t.order.length })}</h2>
@@ -191,7 +193,7 @@ function testPage(t, lang) {
 </div>
 <div class="card" id="app" hidden></div>
 ${readCard(t, lang)}`,
-    scripts: `<script>window.TEST=${json({ questions: x.questions, answers: t.answers, bands: t.bands, order: t.order, back: u.back })}</script>
+    scripts: `<script>window.TEST=${json({ questions: x.questions, answers: t.answers, bands: t.bands, strict: t.strict, order: t.order, back: u.back })}</script>
 <script>${inline('app.js')}</script>`,
   }));
 }
@@ -227,8 +229,8 @@ function resultPage(t, lang, key) {
 <ul class="traits">${r.traits.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
 <h2>${u.tip}</h2>
 <div class="tip">${esc(r.tip)}</div>
-<h2>${u.match}</h2>
-<div class="pair">${pair(u.good, r.good)}${pair(u.bad, r.bad)}</div>
+${r.good ? `<h2>${u.match}</h2>
+<div class="pair">${pair(u.good, r.good)}${pair(u.bad, r.bad)}</div>` : ''}
 <div class="share">
 <button class="btn" id="share" type="button">${u.share}</button>
 <button class="btn line" id="copy" type="button">${u.copy}</button>
@@ -262,6 +264,7 @@ function toolPage(c, lang) {
 <div class="big">${c.emoji}</div>
 <h1>${esc(x.title)}</h1>
 <p class="lead">${esc(x.desc)}</p>
+${citeLine(c, lang)}
 <div id="tool"></div>
 <div id="out" aria-live="polite" hidden></div>
 <div class="share" id="sharebox" hidden>
@@ -350,7 +353,7 @@ async function images() {
     const x = t.text[lang];
     const common = { lang, bg: t.bg, color: t.color };
     const dir = `${pre(lang)}${t.slug}/img`;
-    await shot(`${dir}/cover-og.png`, { ...common, w: 1200, h: 630, kicker: fill(UI[lang].meta, { n: x.questions.length }), emoji: t.emoji, name: x.title, tagline: x.desc, foot: host });
+    await shot(`${dir}/cover-og.png`, { ...common, w: 1200, h: 630, kicker: `※ ${x.cite}`, emoji: t.emoji, name: x.title, tagline: x.desc, foot: host });
     for (const key of t.order) {
       const r = x.results[key];
       for (const [kind, [w, h]] of Object.entries(sizes)) {
@@ -360,7 +363,7 @@ async function images() {
   }
   for (const c of tools) for (const lang of c.langs) {
     const x = c.text[lang];
-    await shot(`${pre(lang)}${c.slug}/img/cover-og.png`, { lang, bg: c.bg, color: c.color, w: 1200, h: 630, kicker: site.langs[lang].name, emoji: c.emoji, name: x.title, tagline: x.desc, foot: host });
+    await shot(`${pre(lang)}${c.slug}/img/cover-og.png`, { lang, bg: c.bg, color: c.color, w: 1200, h: 630, kicker: `※ ${x.cite}`, emoji: c.emoji, name: x.title, tagline: x.desc, foot: host });
   }
   await browser.close();
   fs.rmSync(tmp, { force: true });

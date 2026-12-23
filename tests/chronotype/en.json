@@ -1,25 +1,147 @@
 {
   "title": "Early Bird or Night Owl?",
   "desc": "Lark or owl? 8 questions to find the rhythm of your day.",
+  "cite": "Inspired by a classic sleep study (1976)",
   "questions": [
-    { "q": "With nothing planned, when do you wake up on your own?", "a": ["Before 7 a.m.", "Between 7 and 9", "Between 9 and 11", "Not before 11"] },
-    { "q": "When the alarm goes off, you…", "a": ["Are already awake", "Get up right away", "Snooze it two or three times", "Don't remember turning it off"] },
-    { "q": "When is your brain at its best?", "a": ["After 10 p.m.", "From sunset into the evening", "Around lunchtime", "In the morning"] },
-    { "q": "Breakfast, 30 minutes after waking up?", "a": ["Yes please, all of it", "Something light", "Just coffee", "Even the smell is too much"] },
-    { "q": "You at 11 p.m.", "a": ["The day is just getting started", "Still wide awake", "Starting to yawn", "Already dreaming"] },
-    { "q": "If you had to exercise, when would feel easiest?", "a": ["Early morning, before work", "Around noon", "In the evening, after work", "Late at night when everyone's asleep"] },
-    { "q": "On days off, how much later do you get up?", "a": ["More than three hours", "Two or three hours", "About an hour", "Pretty much the same"] },
-    { "q": "Someone books an 8 a.m. meeting", "a": ["Perfect. Let's get it done", "A little early, but fine", "I'll need two coffees", "Only my body will attend"] }
+    {
+      "q": "With nothing planned, when do you wake up on your own?",
+      "a": [
+        "Before 7 a.m.",
+        "Between 7 and 9",
+        "Between 9 and 11",
+        "Not before 11"
+      ]
+    },
+    {
+      "q": "When the alarm goes off, you…",
+      "a": [
+        "Are already awake",
+        "Get up right away",
+        "Snooze it two or three times",
+        "Don't remember turning it off"
+      ]
+    },
+    {
+      "q": "When is your brain at its best?",
+      "a": [
+        "After 10 p.m.",
+        "From sunset into the evening",
+        "Around lunchtime",
+        "In the morning"
+      ]
+    },
+    {
+      "q": "Breakfast, 30 minutes after waking up?",
+      "a": [
+        "Yes please, all of it",
+        "Something light",
+        "Just coffee",
+        "Even the smell is too much"
+      ]
+    },
+    {
+      "q": "You at 11 p.m.",
+      "a": [
+        "The day is just getting started",
+        "Still wide awake",
+        "Starting to yawn",
+        "Already dreaming"
+      ]
+    },
+    {
+      "q": "If you had to exercise, when would feel easiest?",
+      "a": [
+        "Early morning, before work",
+        "Around noon",
+        "In the evening, after work",
+        "Late at night when everyone's asleep"
+      ]
+    },
+    {
+      "q": "On days off, how much later do you get up?",
+      "a": [
+        "More than three hours",
+        "Two or three hours",
+        "About an hour",
+        "Pretty much the same"
+      ]
+    },
+    {
+      "q": "Someone books an 8 a.m. meeting",
+      "a": [
+        "Perfect. Let's get it done",
+        "A little early, but fine",
+        "I'll need two coffees",
+        "Only my body will attend"
+      ]
+    }
   ],
   "results": {
-    "lark": { "name": "The Dawn Lark", "tagline": "Up before the sun", "desc": "Your day is well underway while everyone else is under the covers. You're sharpest in the morning and finish what matters before lunch. The price is being the first to nod off at any late party.", "traits": ["Awake before the alarm", "Focuses best in the morning", "Actually enjoys breakfast", "Powers down by 11 p.m."], "tip": "Pack the important work into your mornings and keep the evenings light." },
-    "noon": { "name": "The Midday Sunflower", "tagline": "Fine as long as the sun is up", "desc": "Not too early, not too late: you shine in the middle of the day. You're one of the rare people who can match schedules with both larks and owls. When your balance slips, a weekend lie-in is usually to blame.", "traits": ["Adapts to most schedules", "Most active around lunchtime", "Eats a light breakfast", "Needs days to recover from an all-nighter"], "tip": "On weekends, try to get up within an hour of your weekday time." },
-    "dusk": { "name": "The Sunset Cat", "tagline": "Eyes open as the sun goes down", "desc": "You take the morning slowly and pick up speed late in the afternoon. Unfairly, you feel your best just as work ends. Your evening focus is hard to beat.", "traits": ["Snoozes two or three times", "Survives mornings on coffee", "Gets ideas in the evening", "Sleeps in on days off"], "tip": "Do simple tasks in the morning and save deep work for late afternoon." },
-    "owl": { "name": "The Midnight Owl", "tagline": "I start when the world goes quiet", "desc": "Your mind is clearest when everyone else is asleep. Ideas and focus both arrive at night. The trouble is that the world runs on mornings. You're not lazy. Your clock is just set differently.", "traits": ["Clear-headed at night", "Attends morning meetings in body only", "Big gap between workdays and days off", "Can't face the smell of breakfast"], "tip": "If you need earlier mornings, move your alarm just 15 minutes a day. It's easier than one big jump." }
+    "lark": {
+      "name": "The Dawn Lark",
+      "tagline": "Up before the sun",
+      "desc": "Your day is well underway while everyone else is under the covers. You're sharpest in the morning and finish what matters before lunch. The price is being the first to nod off at any late party.",
+      "traits": [
+        "Awake before the alarm",
+        "Focuses best in the morning",
+        "Actually enjoys breakfast",
+        "Powers down by 11 p.m."
+      ],
+      "tip": "Pack the important work into your mornings and keep the evenings light."
+    },
+    "noon": {
+      "name": "The Midday Sunflower",
+      "tagline": "Fine as long as the sun is up",
+      "desc": "Not too early, not too late: you shine in the middle of the day. You're one of the rare people who can match schedules with both larks and owls. When your balance slips, a weekend lie-in is usually to blame.",
+      "traits": [
+        "Adapts to most schedules",
+        "Most active around lunchtime",
+        "Eats a light breakfast",
+        "Needs days to recover from an all-nighter"
+      ],
+      "tip": "On weekends, try to get up within an hour of your weekday time."
+    },
+    "dusk": {
+      "name": "The Sunset Cat",
+      "tagline": "Eyes open as the sun goes down",
+      "desc": "You take the morning slowly and pick up speed late in the afternoon. Unfairly, you feel your best just as work ends. Your evening focus is hard to beat.",
+      "traits": [
+        "Snoozes two or three times",
+        "Survives mornings on coffee",
+        "Gets ideas in the evening",
+        "Sleeps in on days off"
+      ],
+      "tip": "Do simple tasks in the morning and save deep work for late afternoon."
+    },
+    "owl": {
+      "name": "The Midnight Owl",
+      "tagline": "I start when the world goes quiet",
+      "desc": "Your mind is clearest when everyone else is asleep. Ideas and focus both arrive at night. The trouble is that the world runs on mornings. You're not lazy. Your clock is just set differently.",
+      "traits": [
+        "Clear-headed at night",
+        "Attends morning meetings in body only",
+        "Big gap between workdays and days off",
+        "Can't face the smell of breakfast"
+      ],
+      "tip": "If you need earlier mornings, move your alarm just 15 minutes a day. It's easier than one big jump."
+    }
   },
   "basis": "In 1976 Horne and Östberg published a self-report questionnaire that sorts people into morning, intermediate and evening types, and compared it with participants' body temperature. Morning types reached their daily temperature peak significantly earlier than evening types. This quiz borrows the idea, but the questions and the four types are our own and made for fun. It does not replace the original questionnaire or a medical assessment.",
   "guide": [
-    { "h": "Is it just willpower?", "p": ["In the study above, morning and evening types did not differ significantly in how long they slept. What differed was when they went to bed and got up. Getting up late does not have to mean sleeping more.", "Age and daily life can shift your rhythm too, so treat the result as a snapshot of you right now."] },
-    { "h": "Putting your rhythm to work", "p": ["For one week, note the time of day when you focused best. That record will tell you more than any quiz.", "Do hard things at that time and leave simple jobs, like sorting email, for the rest. The same day will feel less tiring.", "If sleep is making daily life difficult, talk to a medical professional rather than relying on a quiz."] }
+    {
+      "h": "Is it just willpower?",
+      "p": [
+        "In the study above, morning and evening types did not differ significantly in how long they slept. What differed was when they went to bed and got up. Getting up late does not have to mean sleeping more.",
+        "Age and daily life can shift your rhythm too, so treat the result as a snapshot of you right now."
+      ]
+    },
+    {
+      "h": "Putting your rhythm to work",
+      "p": [
+        "For one week, note the time of day when you focused best. That record will tell you more than any quiz.",
+        "Do hard things at that time and leave simple jobs, like sorting email, for the rest. The same day will feel less tiring.",
+        "If sleep is making daily life difficult, talk to a medical professional rather than relying on a quiz."
+      ]
+    }
   ]
 }

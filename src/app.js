@@ -53,6 +53,8 @@
       var sum = picks.reduce(function (a, b) { return a + b; }, 0);
       return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
     }
+    // strict: the first (most cautious) result in the order wins if it was picked even once.
+    if (T.strict) return go(T.order.filter(function (k) { return picks.indexOf(k) >= 0; })[0]);
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];

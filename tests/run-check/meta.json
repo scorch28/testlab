@@ -1,0 +1,21 @@
+{
+  "slug": "run-check", "emoji": "👟", "color": "#c2410c", "bg": "#fff3ea", "published": "2026-12-24", "rank": 0.5,
+  "strict": true,
+  "order": ["check", "walk", "mix", "easy"],
+  "answers": [
+    ["easy", "mix", "walk", "check"],
+    ["easy", "mix", "check", "check"],
+    ["easy", "check", "check"],
+    ["easy", "mix", "check"],
+    ["walk", "mix", "easy"],
+    ["easy", "mix", "walk"],
+    ["easy", "mix", "mix"]
+  ],
+  "results": { "check": { "emoji": "🩺" }, "walk": { "emoji": "🚶" }, "mix": { "emoji": "⏱️" }, "easy": { "emoji": "🏃" } },
+  "sources": [
+    { "label": "Alentorn-Geli et al. (2017). The Association of Recreational and Competitive Running With Hip and Knee Osteoarthritis. Journal of Orthopaedic & Sports Physical Therapy, 47(6), 373–390.", "url": "https://doi.org/10.2519/jospt.2017.7137" },
+    { "label": "Heiderscheit et al. (2011). Effects of step rate manipulation on joint mechanics during running. Medicine & Science in Sports & Exercise, 43(2), 296–302.", "url": "https://pubmed.ncbi.nlm.nih.gov/20581720/" },
+    { "label": "Videbæk et al. (2015). Incidence of Running-Related Injuries Per 1000 h of running in Different Types of Runners. Sports Medicine, 45(7), 1017–1026.", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4473093/" },
+    { "label": "NHS (UK). Knee pain.", "url": "https://www.nhs.uk/symptoms/knee-pain/" }
+  ]
+}

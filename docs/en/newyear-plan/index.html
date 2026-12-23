@@ -34,6 +34,7 @@
 <div class="big">🌅</div>
 <h1>What's Your New Year's Resolution Type?</h1>
 <p class="lead">Who will you be on January 1st? 10 questions to find your resolution personality.</p>
+<p class="cite"><a href="#src">※ With notes from a UCL habit study (2010)</a></p>
 <button class="btn" id="start" type="button" style="margin-top:28px">Start the quiz</button>
 <p class="meta">10 questions · about 1 min</p>
 <h2>4 possible results</h2>
@@ -41,7 +42,7 @@
 </div>
 <div class="card" id="app" hidden></div>
 <div class="card read"><h2>What works for every type</h2><p>In that study, the median time for a new habit to feel natural was 66 days, with a range from 18 to 254. Burning out on day three or quietly getting it all done are both perfectly normal.</p><p>Missing one day did not seriously affect how a habit formed. If you skip January 4, start again on January 5, not February 1.</p><h2>How to begin, by type</h2><p>If you start with a blaze, keep only one goal. If you love planning, do the first line before the spreadsheet is finished. If you're already steady, add just one thing. If you leave it to next year's you, pick something you can do from under the blanket.</p>
-<div class="src"><b>📚 What this is based on</b><p>We made up the four types for fun. The notes on habits below draw on a habit-formation study from University College London. This is not a personality test or a diagnosis.</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.</a></div></div>
+<div class="src" id="src"><b>📚 What this is based on</b><p>We made up the four types for fun. The notes on habits below draw on a habit-formation study from University College London. This is not a personality test or a diagnosis.</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.</a></div></div>
 <div class="langs"><a href="/newyear-plan/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/newyear-plan/" data-lang="en" hreflang="en" class="on">English</a><a href="/ja/newyear-plan/" data-lang="ja" hreflang="ja">日本語</a></div>
 <footer>For fun and general information, not professional advice.<br><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><br>© JJANBOX</footer>
 </div>
@@ -102,6 +103,8 @@
       var sum = picks.reduce(function (a, b) { return a + b; }, 0);
       return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
     }
+    // strict: the first (most cautious) result in the order wins if it was picked even once.
+    if (T.strict) return go(T.order.filter(function (k) { return picks.indexOf(k) >= 0; })[0]);
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];

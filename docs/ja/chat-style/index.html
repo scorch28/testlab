@@ -34,6 +34,7 @@
 <div class="big">💬</div>
 <h1>あなたのLINEの話し方タイプ診断</h1>
 <p class="lead">「。」ひとつにも性格が出る?8問でわかる、あなたのメッセージの話し方</p>
+<p class="cite"><a href="#src">※ 米ビンガムトン大学の研究(2016)を参考にしました</a></p>
 <button class="btn" id="start" type="button" style="margin-top:28px">診断スタート</button>
 <p class="meta">8問・約1分</p>
 <h2>結果は4タイプ</h2>
@@ -41,7 +42,7 @@
 </div>
 <div class="card" id="app" hidden></div>
 <div class="card read"><h2>「。」が冷たく見えるのはなぜ?</h2><p>顔を合わせて話すときは、表情や声が意味をおぎないます。文字にはそれがないので、読む人は記号やスタンプから気持ちを読み取ろうとします。</p><p>短いやりとりでは、送信するだけで文が終わったとわかります。わざわざつけた「。」には、別の意味があるように見えることがあります。</p><h2>話し方がちがう人とうまくやるには</h2><p>まず、その人がいつもそう書くのかを見てみましょう。いつも「。」をつける人の「。」に深い意味はありません。ふだんと変わったときだけ気にすれば、誤解はかなり減ります。</p><p>迷ったら、想像するより聞くか電話するほうが早いです。</p>
-<div class="src"><b>📚 参考にした資料</b><p>米ビンガムトン大学の研究チームは、英語のテキストメッセージがピリオドで終わると、ない場合より誠実さが低く感じられると報告しました。手書きのメモではその差は見られませんでした。この診断はその研究をヒントに楽しみとして作ったもので、4つのタイプは当サイトが分けたものです。</p><a href="https://doi.org/10.1016/j.chb.2015.11.003" target="_blank" rel="noopener">Gunraj et al. (2016). Texting insincerely: The role of the period in text messaging. Computers in Human Behavior, 55, 1067–1075.</a></div></div>
+<div class="src" id="src"><b>📚 参考にした資料</b><p>米ビンガムトン大学の研究チームは、英語のテキストメッセージがピリオドで終わると、ない場合より誠実さが低く感じられると報告しました。手書きのメモではその差は見られませんでした。この診断はその研究をヒントに楽しみとして作ったもので、4つのタイプは当サイトが分けたものです。</p><a href="https://doi.org/10.1016/j.chb.2015.11.003" target="_blank" rel="noopener">Gunraj et al. (2016). Texting insincerely: The role of the period in text messaging. Computers in Human Behavior, 55, 1067–1075.</a></div></div>
 <div class="langs"><a href="/chat-style/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/chat-style/" data-lang="en" hreflang="en">English</a><a href="/ja/chat-style/" data-lang="ja" hreflang="ja" class="on">日本語</a></div>
 <footer>楽しみと参考のためのコンテンツで、専門的な診断ではありません。<br><a href="/ja/about/">サイトについて</a><a href="/ja/privacy/">プライバシー</a><br>© ジャンボックス</footer>
 </div>
@@ -102,6 +103,8 @@
       var sum = picks.reduce(function (a, b) { return a + b; }, 0);
       return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
     }
+    // strict: the first (most cautious) result in the order wins if it was picked even once.
+    if (T.strict) return go(T.order.filter(function (k) { return picks.indexOf(k) >= 0; })[0]);
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];

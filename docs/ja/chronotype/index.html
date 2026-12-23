@@ -34,6 +34,7 @@
 <div class="big">🦉</div>
 <h1>朝型?夜型?体内時計診断</h1>
 <p class="lead">あなたはヒバリ?それともフクロウ?8問でわかる一日のリズム</p>
+<p class="cite"><a href="#src">※ 朝型・夜型の睡眠研究(1976)を参考にしました</a></p>
 <button class="btn" id="start" type="button" style="margin-top:28px">診断スタート</button>
 <p class="meta">8問・約1分</p>
 <h2>結果は4タイプ</h2>
@@ -41,7 +42,7 @@
 </div>
 <div class="card" id="app" hidden></div>
 <div class="card read"><h2>朝型と夜型は意志の差?</h2><p>上の研究では、朝型と夜型で眠る長さにはっきりした差はありませんでした。ちがったのは、いつ寝ていつ起きるかです。遅く起きるからといって、長く寝ているとは限りません。</p><p>年齢や生活環境によってもリズムは変わることがあります。結果は、いまの自分を知る目安として使ってください。</p><h2>自分のリズムの活かし方</h2><p>1週間だけ、いちばん集中できた時間をメモしてみましょう。診断より正確な自分の記録になります。</p><p>その時間に難しいことをして、ほかの時間にはメール整理のような単純な作業を置くと、同じ一日でも疲れにくくなります。</p><p>眠りのことで日常生活がつらいときは、診断ではなく医療の専門家に相談してください。</p>
-<div class="src"><b>📚 参考にした資料</b><p>1976年、ホーンとオストバーグは人を朝型・中間型・夜型に分ける自己記入式の質問紙を発表し、参加者の体温の変化と比べました。朝型は一日の体温がいちばん高くなる時刻が、夜型よりはっきり早いという結果でした。この診断はその考え方を参考に、質問と4つのタイプを新しく作った楽しみ用のもので、元の質問紙や医学的な検査の代わりにはなりません。</p><a href="https://pubmed.ncbi.nlm.nih.gov/1027738/" target="_blank" rel="noopener">Horne &amp; Östberg (1976). A self-assessment questionnaire to determine morningness-eveningness in human circadian rhythms. International Journal of Chronobiology, 4(2), 97–110.</a></div></div>
+<div class="src" id="src"><b>📚 参考にした資料</b><p>1976年、ホーンとオストバーグは人を朝型・中間型・夜型に分ける自己記入式の質問紙を発表し、参加者の体温の変化と比べました。朝型は一日の体温がいちばん高くなる時刻が、夜型よりはっきり早いという結果でした。この診断はその考え方を参考に、質問と4つのタイプを新しく作った楽しみ用のもので、元の質問紙や医学的な検査の代わりにはなりません。</p><a href="https://pubmed.ncbi.nlm.nih.gov/1027738/" target="_blank" rel="noopener">Horne &amp; Östberg (1976). A self-assessment questionnaire to determine morningness-eveningness in human circadian rhythms. International Journal of Chronobiology, 4(2), 97–110.</a></div></div>
 <div class="langs"><a href="/chronotype/" data-lang="ko" hreflang="ko">한국어</a><a href="/en/chronotype/" data-lang="en" hreflang="en">English</a><a href="/ja/chronotype/" data-lang="ja" hreflang="ja" class="on">日本語</a></div>
 <footer>楽しみと参考のためのコンテンツで、専門的な診断ではありません。<br><a href="/ja/about/">サイトについて</a><a href="/ja/privacy/">プライバシー</a><br>© ジャンボックス</footer>
 </div>
@@ -102,6 +103,8 @@
       var sum = picks.reduce(function (a, b) { return a + b; }, 0);
       return go(T.bands.filter(function (b) { return sum >= b[0]; })[0][1]);
     }
+    // strict: the first (most cautious) result in the order wins if it was picked even once.
+    if (T.strict) return go(T.order.filter(function (k) { return picks.indexOf(k) >= 0; })[0]);
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];
