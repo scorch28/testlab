@@ -1,0 +1,62 @@
+{
+  "title": "Ponts 2027 : le bon calcul",
+  "desc": "Combien de jours posés pour combien de jours de repos ? Les meilleures combinaisons de 2027",
+  "cite": "D'après les jours fériés de Service-Public.fr",
+  "holidays": {
+    "2027-01-01": "Jour de l'An",
+    "2027-03-29": "Lundi de Pâques",
+    "2027-05-01": "Fête du Travail",
+    "2027-05-06": "Ascension",
+    "2027-05-08": "Victoire 1945",
+    "2027-05-17": "Lundi de Pentecôte",
+    "2027-07-14": "Fête nationale",
+    "2027-08-15": "Assomption",
+    "2027-11-01": "Toussaint",
+    "2027-11-11": "Armistice",
+    "2027-12-25": "Noël"
+  },
+  "sources": [
+    {
+      "label": "Service-Public.fr : Ponts, week-ends prolongés, jours fériés 2027",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19019"
+    }
+  ],
+  "t": {
+    "k": "Jours à poser d'affilée",
+    "days": "{n} j",
+    "when": "Quand partir ?",
+    "all": "Toute l'année",
+    "h1": "Janv.–juin",
+    "h2": "Juil.–déc.",
+    "go": "Voir les combinaisons",
+    "top": "{k} j posés = {n} jours de repos",
+    "use": "À poser",
+    "rest": "{n} jours de repos",
+    "none": "Aucune combinaison sur la période restante. Change le nombre de jours ou la période.",
+    "plain": "Week-ends seuls, sans jour férié",
+    "share": "En 2027, je pose {k} j et j'ai {n} jours de repos ({r}). Et toi ?"
+  },
+  "basis": "Calcul fait à partir des 11 jours fériés légaux de 2027 et des week-ends, pour une semaine du lundi au vendredi. L'Alsace-Moselle et l'outre-mer ont d'autres jours fériés, qui ne sont pas comptés ici.",
+  "guide": [
+    {
+      "h": "Les bons plans de 2027",
+      "p": [
+        "Mauvaise nouvelle : quatre jours fériés tombent un week-end. Il reste deux vrais ponts d'un jour. Pose le vendredi 7 mai pour l'Ascension ou le vendredi 12 novembre après l'Armistice : 4 jours de repos à chaque fois.",
+        "Le 14 juillet tombe un mercredi. Avec deux jours posés, avant ou après, tu obtiens 5 jours."
+      ]
+    },
+    {
+      "h": "Et les RTT ?",
+      "p": [
+        "Un jour de RTT compte comme un jour posé dans ce calcul. Certaines entreprises offrent un pont ou ferment ce jour-là : regarde ton accord d'entreprise avant de poser un congé.",
+        "Le lundi de Pentecôte peut être travaillé au titre de la journée de solidarité. Vérifie auprès de ton employeur."
+      ]
+    },
+    {
+      "h": "Comment on calcule",
+      "p": [
+        "On compte les samedis, dimanches et jours fériés comme jours de repos, puis on ajoute tes jours posés pour trouver la plus longue période. Les périodes qui se chevauchent n'apparaissent qu'une fois et les dates passées sont retirées. Les vacances scolaires ne sont pas prises en compte."
+      ]
+    }
+  ]
+}

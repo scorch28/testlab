@@ -1,0 +1,171 @@
+{
+  "title": "Brückentage 2027: Rechner",
+  "desc": "Wie viele Urlaubstage für wie viele freie Tage? Die besten Kombis für dein Bundesland",
+  "cite": "Basis: gesetzliche Feiertage 2027 (ADAC)",
+  "holidays": {
+    "2027-01-01": "Neujahr",
+    "2027-03-26": "Karfreitag",
+    "2027-03-29": "Ostermontag",
+    "2027-05-01": "Tag der Arbeit",
+    "2027-05-06": "Christi Himmelfahrt",
+    "2027-05-17": "Pfingstmontag",
+    "2027-10-03": "Tag der Deutschen Einheit",
+    "2027-12-25": "1. Weihnachtstag",
+    "2027-12-26": "2. Weihnachtstag"
+  },
+  "regions": {
+    "label": "Bundesland",
+    "none": "Nur bundesweite Feiertage",
+    "list": [
+      [
+        "BW",
+        "Baden-Württemberg"
+      ],
+      [
+        "BY",
+        "Bayern"
+      ],
+      [
+        "BE",
+        "Berlin"
+      ],
+      [
+        "BB",
+        "Brandenburg"
+      ],
+      [
+        "HB",
+        "Bremen"
+      ],
+      [
+        "HH",
+        "Hamburg"
+      ],
+      [
+        "HE",
+        "Hessen"
+      ],
+      [
+        "MV",
+        "Mecklenburg-Vorpommern"
+      ],
+      [
+        "NI",
+        "Niedersachsen"
+      ],
+      [
+        "NW",
+        "Nordrhein-Westfalen"
+      ],
+      [
+        "RP",
+        "Rheinland-Pfalz"
+      ],
+      [
+        "SL",
+        "Saarland"
+      ],
+      [
+        "SN",
+        "Sachsen"
+      ],
+      [
+        "ST",
+        "Sachsen-Anhalt"
+      ],
+      [
+        "SH",
+        "Schleswig-Holstein"
+      ],
+      [
+        "TH",
+        "Thüringen"
+      ]
+    ],
+    "days": {
+      "2027-01-06": [
+        "Heilige Drei Könige",
+        "BW BY ST"
+      ],
+      "2027-03-08": [
+        "Internationaler Frauentag",
+        "BE MV"
+      ],
+      "2027-03-28": [
+        "Ostersonntag",
+        "BB"
+      ],
+      "2027-05-16": [
+        "Pfingstsonntag",
+        "BB"
+      ],
+      "2027-05-27": [
+        "Fronleichnam",
+        "BW BY HE NW RP SL"
+      ],
+      "2027-08-15": [
+        "Mariä Himmelfahrt",
+        "SL"
+      ],
+      "2027-09-20": [
+        "Weltkindertag",
+        "TH"
+      ],
+      "2027-10-31": [
+        "Reformationstag",
+        "BB HB HH MV NI SN ST SH TH"
+      ],
+      "2027-11-01": [
+        "Allerheiligen",
+        "BW BY NW RP SL"
+      ],
+      "2027-11-17": [
+        "Buß- und Bettag",
+        "SN"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "ADAC: Feiertage und Brückentage 2027",
+      "url": "https://www.adac.de/news/reise-feiertage-brueckentage-2027/"
+    }
+  ],
+  "t": {
+    "k": "Urlaubstage am Stück",
+    "days": "{n}",
+    "when": "Wann?",
+    "all": "Ganzes Jahr",
+    "h1": "Jan.–Juni",
+    "h2": "Juli–Dez.",
+    "go": "Beste Kombis zeigen",
+    "top": "Urlaubstage: {k}, frei: {n} Tage",
+    "use": "Urlaub nehmen am",
+    "rest": "{n} Tage frei",
+    "none": "Im restlichen Zeitraum passt nichts. Probier eine andere Anzahl oder einen anderen Zeitraum.",
+    "plain": "Nur Wochenenden, kein Feiertag",
+    "share": "2027 bin ich {n} Tage am Stück weg, mit so vielen Urlaubstagen: {k} ({r}). Und du?"
+  },
+  "basis": "Gerechnet wird mit den bundesweiten Feiertagen 2027, den Feiertagen deines Bundeslands und einer Woche von Montag bis Freitag. Feiertage, die nur in einzelnen Gemeinden gelten, fehlen, zum Beispiel Fronleichnam in Teilen von Sachsen und Thüringen und Mariä Himmelfahrt in Teilen von Bayern.",
+  "guide": [
+    {
+      "h": "2027 lohnt sich das hier",
+      "p": [
+        "2027 fallen vier der neun bundesweiten Feiertage aufs Wochenende. Umso wichtiger ist Ostern: Nimmst du die vier Tage vor Karfreitag frei, hast du vom 20. bis 29. März zehn Tage am Stück.",
+        "Der klassische Brückentag ist der 7. Mai nach Christi Himmelfahrt: ein Urlaubstag, vier Tage frei. In Ländern mit Fronleichnam klappt das am 28. Mai noch einmal."
+      ]
+    },
+    {
+      "h": "Früh absprechen",
+      "p": [
+        "Brückentage wollen alle. Klär sie früh mit deinem Team und schau, ob dein Betrieb an manchen Tagen ohnehin zumacht. Heiligabend und Silvester sind keine gesetzlichen Feiertage. Beide fallen 2027 auf einen Freitag."
+      ]
+    },
+    {
+      "h": "So rechnen wir",
+      "p": [
+        "Samstage, Sonntage und Feiertage zählen als frei. Dazu kommen deine Urlaubstage, und wir suchen den längsten freien Zeitraum. Überschneidungen zeigen wir nur einmal, vergangene Tage fallen weg. Schulferien sind nicht berücksichtigt."
+      ]
+    }
+  ]
+}

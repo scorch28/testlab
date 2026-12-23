@@ -4,8 +4,55 @@
   "defaultLang": "ko",
   "fallbackLang": "en",
   "langs": {
-    "ko": { "label": "한국어", "name": "짠박스", "tagline": "짠! 하고 나오는 재밌는 것들" },
-    "en": { "label": "English", "name": "JJANBOX", "tagline": "Ta-da! Fun quizzes & more" },
-    "ja": { "label": "日本語", "name": "ジャンボックス", "tagline": "ジャジャーン!と楽しい診断" }
+    "ko": {
+      "label": "한국어",
+      "name": "짠박스",
+      "tagline": "짠! 하고 나오는 재밌는 것들"
+    },
+    "en": {
+      "label": "English",
+      "name": "JJANBOX",
+      "tagline": "Ta-da! Fun quizzes & more"
+    },
+    "ja": {
+      "label": "日本語",
+      "name": "ジャンボックス",
+      "tagline": "ジャジャーン!と楽しい診断"
+    },
+    "zh": {
+      "label": "简体中文",
+      "name": "JJANBOX",
+      "tagline": "锵锵！好玩的测试都在这"
+    },
+    "zh-tw": {
+      "label": "繁體中文",
+      "name": "JJANBOX",
+      "tagline": "登登！好玩的測驗和小工具"
+    },
+    "es": {
+      "label": "Español",
+      "name": "JJANBOX",
+      "tagline": "¡Tachán! Tests divertidos y más"
+    },
+    "pt": {
+      "label": "Português",
+      "name": "JJANBOX",
+      "tagline": "Tcharam! Quizzes e outras diversões"
+    },
+    "fr": {
+      "label": "Français",
+      "name": "JJANBOX",
+      "tagline": "Tadam ! Des quiz et des trucs fun"
+    },
+    "de": {
+      "label": "Deutsch",
+      "name": "JJANBOX",
+      "tagline": "Tadaa! Lustige Quizze & mehr"
+    },
+    "hi": {
+      "label": "हिन्दी",
+      "name": "JJANBOX",
+      "tagline": "टा-डा! मज़ेदार क्विज़ और बहुत कुछ"
+    }
   }
 }

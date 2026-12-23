@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.LANGS={"cur":"ko","fallback":"en","alt":{"ko":"/leave-2027/"}}</script>
+<script>window.LANGS={"cur":"ko","fallback":"en","alt":{"ko":"/leave-2027/","en":"/en/leave-2027/","ja":"/ja/leave-2027/","zh":"/zh/leave-2027/","zh-tw":"/zh-tw/leave-2027/","fr":"/fr/leave-2027/","de":"/de/leave-2027/"}}</script>
 <script src="/assets/lang.js"></script>
 <title>2027 연차 황금 조합 계산기 | 짠박스</title>
 <meta name="description" content="연차 며칠이면 며칠을 쉴 수 있을까? 2027년 공휴일로 계산한 최고의 조합">
 <link rel="canonical" href="https://jjanbox.com/leave-2027/">
 <link rel="alternate" hreflang="ko" href="https://jjanbox.com/leave-2027/">
-<link rel="alternate" hreflang="x-default" href="https://jjanbox.com/leave-2027/">
+<link rel="alternate" hreflang="en" href="https://jjanbox.com/en/leave-2027/">
+<link rel="alternate" hreflang="ja" href="https://jjanbox.com/ja/leave-2027/">
+<link rel="alternate" hreflang="zh" href="https://jjanbox.com/zh/leave-2027/">
+<link rel="alternate" hreflang="zh-tw" href="https://jjanbox.com/zh-tw/leave-2027/">
+<link rel="alternate" hreflang="fr" href="https://jjanbox.com/fr/leave-2027/">
+<link rel="alternate" hreflang="de" href="https://jjanbox.com/de/leave-2027/">
+<link rel="alternate" hreflang="x-default" href="https://jjanbox.com/en/leave-2027/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="짠박스">
 <meta property="og:locale" content="ko">
@@ -43,7 +49,7 @@
 </div>
 <div class="card read"><h2>2027년 연차, 여기부터 보세요</h2><p>가장 큰 기회는 추석입니다. 추석 연휴가 9월 14일 화요일부터 16일 목요일까지라, 월요일 13일과 금요일 17일에 연차를 쓰면 9월 11일부터 19일까지 9일을 이어서 쉽니다.</p><p>5월도 좋습니다. 노동절 대체공휴일이 월요일 3일이고 어린이날이 수요일 5일이라, 화요일 4일 하루만 쓰면 5월 1일부터 5일까지 5일을 쉽니다.</p><p>설 연휴는 2월 6일 토요일부터 9일 화요일까지입니다. 앞 금요일이나 뒤 수요일에 하루를 붙이면 5일이 됩니다.</p><h2>계산 방법</h2><p>토요일과 일요일, 관공서 공휴일을 쉬는 날로 보고, 고른 만큼의 연차를 이어 붙여 가장 길게 쉬는 기간을 찾습니다. 서로 겹치는 기간은 하나만 보여드리고, 이미 지난 날짜는 뺍니다.</p><h2>회사마다 다를 수 있어요</h2><p>교대 근무를 하거나 주말에 일하면 결과가 맞지 않습니다. 회사 규모나 근로 계약에 따라 공휴일에 쉬는지도 다를 수 있으니, 연차를 내기 전에 회사 일정을 확인하세요.</p>
 <div class="src" id="src"><b>📚 이 콘텐츠의 근거</b><p>우주항공청이 2026년 6월 29일 발표한 2027년 월력요항의 관공서 공휴일을 기준으로 합니다. 발표에 따르면 2027년 관공서 공휴일은 72일이고, 주 5일제로 일하면 토요일을 더해 모두 119일을 쉽니다. 발표 뒤에 임시공휴일이 생기면 결과가 달라질 수 있습니다.</p><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474" target="_blank" rel="noopener">우주항공청 「2027년 월력요항」 발표 (2026년 6월 29일)</a></div></div>
-
+<div class="langs"><a href="/leave-2027/" data-lang="ko" hreflang="ko" class="on">한국어</a><a href="/en/leave-2027/" data-lang="en" hreflang="en">English</a><a href="/ja/leave-2027/" data-lang="ja" hreflang="ja">日本語</a><a href="/zh/leave-2027/" data-lang="zh" hreflang="zh">简体中文</a><a href="/zh-tw/leave-2027/" data-lang="zh-tw" hreflang="zh-tw">繁體中文</a><a href="/fr/leave-2027/" data-lang="fr" hreflang="fr">Français</a><a href="/de/leave-2027/" data-lang="de" hreflang="de">Deutsch</a></div>
 <footer>재미와 참고를 위한 콘텐츠이며 전문적인 진단이 아닙니다.<br><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><br>© 짠박스</footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -74,7 +80,7 @@ function tool(run) {
     parse: function (s) { return /^\d{4}-\d\d-\d\d$/.test(s) ? Date.parse(s + 'T00:00:00Z') : null; },
     date: function (ms) {
       var other = new Date(ms).getUTCFullYear() !== 2027;
-      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: T.lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short' });
+      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: /^(ko|ja|zh)/.test(T.lang) ? 'long' : 'short', day: 'numeric', weekday: 'short' });
       return f.format(ms);
     },
     slider: function (label, min, max, step, value, unit) {
@@ -119,10 +125,16 @@ function tool(run) {
 }
 </script>
 <script>tool(function (h) {
-  var t = h.t, DAY = 864e5, HOL = h.data.holidays;
+  var t = h.t, DAY = 864e5, HOL = h.data.holidays, WORK = h.data.workdays || [], REG = h.data.regions;
+  // Each language file carries its own country's holidays. WORK: weekends worked to make up for a long holiday (China).
+  function pickRegion(code) {
+    HOL = {};
+    for (var d in h.data.holidays) HOL[d] = h.data.holidays[d];
+    for (var r in REG.days) if (REG.days[r][1].split(' ').indexOf(code) >= 0) HOL[r] = REG.days[r][0];
+  }
   var FIRST = Date.UTC(2027, 0, 1), LAST = Date.UTC(2027, 11, 31);
   // Weekends just outside 2027 still extend a break, so look a few days past both ends.
-  function off(d) { var w = new Date(d).getUTCDay(); return w === 0 || w === 6 || !!HOL[h.iso(d)]; }
+  function off(d) { var w = new Date(d).getUTCDay(); if (WORK.indexOf(h.iso(d)) >= 0) return false; return w === 0 || w === 6 || !!HOL[h.iso(d)]; }
   function find(k, from, to) {
     var all = [];
     for (var d = from; d <= to; d += DAY) {
@@ -145,9 +157,16 @@ function tool(run) {
     return pick;
   }
   var k = h.slider(t.k, 1, 10, 1, 2, t.days);
+  var region = null;
+  if (REG) {
+    region = h.field(REG.label, h.el('select'));
+    region.appendChild(h.el('option', { value: '' }, REG.none));
+    REG.list.forEach(function (r) { region.appendChild(h.el('option', { value: r[0] }, r[1])); });
+  }
   var when = h.choice(t.when, [['all', t.all], ['h1', t.h1], ['h2', t.h2]]);
   h.button(t.go, function () {
     var n = +k.value;
+    if (region) pickRegion(region.value);
     var from = Math.max(h.today(), when() === 'h2' ? Date.UTC(2027, 6, 1) : FIRST);
     var to = when() === 'h1' ? Date.UTC(2027, 5, 30) : LAST;
     var list = find(n, from, to);

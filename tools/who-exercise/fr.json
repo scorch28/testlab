@@ -1,0 +1,50 @@
+{
+  "title": "Je bouge assez pour l'OMS ?",
+  "desc": "Entre ton activité physique de la semaine et compare-la aux recommandations de l'Organisation mondiale de la santé.",
+  "cite": "D'après les recommandations de l'OMS (2020)",
+  "t": {
+    "mod": "Activité modérée (marche rapide, etc.)",
+    "vig": "Activité intense (course, etc.)",
+    "str": "Renforcement musculaire",
+    "min": "{n} min par semaine",
+    "days": "{n} j par semaine",
+    "go": "Voir mon score",
+    "score": "{n} points",
+    "l0": "En fusion avec le canapé",
+    "l1": "Ça chauffe doucement",
+    "l2": "Presque !",
+    "l3": "Niveau OMS atteint",
+    "l4": "Objectif pulvérisé",
+    "aero": "Cardio (en minutes modérées)",
+    "aeroV": "{n} sur 150 min ou plus",
+    "strV": "{n} sur 2 j ou plus",
+    "gap": "Pour combler l'écart en marche rapide",
+    "gapV": "{n} min par jour, 5 jours par semaine",
+    "sgap": "Renforcement musculaire",
+    "sgapV": "{n} j de plus par semaine",
+    "ok": "Cardio et muscu : les deux sont validés. Continue !",
+    "some": "Comme le dit l'OMS, un peu d'activité vaut mieux que pas du tout.",
+    "share": "J'ai eu {n} au test d'activité physique OMS : « {l} ». Et toi ?"
+  },
+  "basis": "Les recommandations 2020 de l'Organisation mondiale de la santé conseillent aux adultes de 18 à 64 ans 150 à 300 minutes d'activité d'endurance modérée par semaine, ou 75 à 150 minutes d'activité intense, ou une combinaison équivalente, plus du renforcement de tous les grands groupes musculaires au moins 2 jours par semaine. On compte une minute intense comme deux minutes modérées. Le score sur 100 (70 pour le cardio, 30 pour le renforcement) et les noms des niveaux sont de nous, ce n'est pas une note de l'OMS.",
+  "guide": [
+    {
+      "h": "Modéré ou intense ?",
+      "p": [
+        "Si tu peux parler mais pas chanter pendant l'effort, c'est en général modéré. Si tu n'arrives à sortir que quelques mots, c'est intense. La marche rapide et le vélo tranquille sont plutôt modérés. La course et la corde à sauter sont plus proches de l'intense."
+      ]
+    },
+    {
+      "h": "150 minutes, c'est moins loin qu'on croit",
+      "p": [
+        "Trente minutes, cinq jours par semaine, et tu y es. Faire un arrêt de ton trajet à pied, d'un bon pas, ça compte aussi. Pas besoin de tout faire d'un coup."
+      ]
+    },
+    {
+      "h": "Avant de te lancer",
+      "p": [
+        "Ce calculateur ne pose aucun diagnostic. En cas de problème de santé, de grossesse ou de long arrêt du sport, parles-en à un professionnel de santé avant d'augmenter l'intensité. Les recommandations sont différentes pour les enfants et pour les personnes de 65 ans et plus."
+      ]
+    }
+  ]
+}

@@ -55,6 +55,9 @@
     }
     // strict: the first (most cautious) result in the order wins if it was picked even once.
     if (T.strict) return go(T.order.filter(function (k) { return picks.indexOf(k) >= 0; })[0]);
+    // "key!" decides the result by itself, whatever the other answers say.
+    var must = picks.filter(function (r) { return /!$/.test(r); })[0];
+    if (must) return go(must.slice(0, -1));
     var score = {};
     picks.forEach(function (r) { score[r] = (score[r] || 0) + 1; });
     var best = T.order[0];

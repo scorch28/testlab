@@ -1,0 +1,147 @@
+{
+  "title": "Você é do dia ou da noite?",
+  "desc": "Passarinho ou coruja? 8 perguntas para descobrir o ritmo do seu dia.",
+  "cite": "Inspirado em estudo clássico de sono (1976)",
+  "questions": [
+    {
+      "q": "Sem nada marcado, a que horas você acorda naturalmente?",
+      "a": [
+        "Antes das 7h",
+        "Entre 7h e 9h",
+        "Entre 9h e 11h",
+        "Antes das 11h, nem pensar"
+      ]
+    },
+    {
+      "q": "Quando o despertador toca, você…",
+      "a": [
+        "Já acordou faz tempo",
+        "Levanta na hora",
+        "Aperta o soneca duas ou três vezes",
+        "Nem lembra de ter desligado"
+      ]
+    },
+    {
+      "q": "Quando seu cérebro rende mais?",
+      "a": [
+        "Depois das 22h",
+        "Do pôr do sol até a noite",
+        "Perto da hora do almoço",
+        "De manhã"
+      ]
+    },
+    {
+      "q": "Café da manhã, 30 minutos depois de acordar?",
+      "a": [
+        "Quero, e quero tudo",
+        "Alguma coisa leve",
+        "Só o cafezinho",
+        "Até o cheiro já é demais"
+      ]
+    },
+    {
+      "q": "Você às 23h",
+      "a": [
+        "O dia está só começando",
+        "Ainda com os olhos bem abertos",
+        "Os bocejos já começaram",
+        "Já no meio de um sonho"
+      ]
+    },
+    {
+      "q": "Se tivesse que se exercitar, qual horário seria mais fácil?",
+      "a": [
+        "De manhã cedo, antes do trabalho",
+        "Perto do meio-dia",
+        "No começo da noite, depois do trabalho",
+        "Tarde da noite, com todo mundo dormindo"
+      ]
+    },
+    {
+      "q": "Nos dias de folga, quanto mais tarde você levanta?",
+      "a": [
+        "Mais de três horas",
+        "Duas ou três horas",
+        "Cerca de uma hora",
+        "Praticamente no mesmo horário"
+      ]
+    },
+    {
+      "q": "Marcaram uma reunião às 8h da manhã",
+      "a": [
+        "Perfeito. Bora resolver",
+        "Meio cedo, mas tudo bem",
+        "Vou precisar de dois cafés",
+        "Só meu corpo vai comparecer"
+      ]
+    }
+  ],
+  "results": {
+    "lark": {
+      "name": "Passarinho Madrugador",
+      "tagline": "De pé antes do sol",
+      "desc": "Seu dia já está a todo vapor enquanto o resto do mundo está debaixo da coberta. Sua cabeça funciona melhor de manhã, e o que importa fica pronto antes do almoço. O preço é ser a primeira pessoa a cochilar em qualquer festa que vá até tarde.",
+      "traits": [
+        "Acorda antes do despertador",
+        "Se concentra melhor de manhã",
+        "Gosta mesmo de tomar café da manhã",
+        "Desliga até as 23h"
+      ],
+      "tip": "Concentre o trabalho importante nas manhãs e deixe as noites mais leves."
+    },
+    "noon": {
+      "name": "Girassol do Meio-Dia",
+      "tagline": "Tendo sol, está tudo certo",
+      "desc": "Nem cedo demais, nem tarde demais: você brilha no meio do dia. É uma das raras pessoas que conseguem combinar horário tanto com passarinhos quanto com corujas. Quando o equilíbrio desanda, a culpa costuma ser daquela dormida até mais tarde no fim de semana.",
+      "traits": [
+        "Se adapta à maioria dos horários",
+        "Mais pique perto da hora do almoço",
+        "Toma um café da manhã leve",
+        "Leva dias para se recuperar de uma noite em claro"
+      ],
+      "tip": "No fim de semana, tente levantar com no máximo uma hora de diferença do seu horário de dia útil."
+    },
+    "dusk": {
+      "name": "Gato do Pôr do Sol",
+      "tagline": "O sol se põe, o olho abre",
+      "desc": "Você leva a manhã com calma e pega velocidade no fim da tarde. A injustiça é que o seu melhor momento chega bem na hora em que o expediente acaba. À noite, sua concentração é difícil de bater.",
+      "traits": [
+        "Aperta o soneca duas ou três vezes",
+        "Sobrevive às manhãs à base de café",
+        "Tem ideias à noite",
+        "Dorme até mais tarde nas folgas"
+      ],
+      "tip": "Faça as tarefas simples de manhã e guarde o que exige concentração para o fim da tarde."
+    },
+    "owl": {
+      "name": "Coruja da Meia-Noite",
+      "tagline": "Eu começo quando o mundo silencia",
+      "desc": "Sua mente fica mais clara quando todo mundo está dormindo. As ideias e o foco chegam à noite. O problema é que o mundo funciona de manhã. Não é preguiça. Seu relógio só está ajustado de outro jeito.",
+      "traits": [
+        "Cabeça clara à noite",
+        "Vai só de corpo às reuniões da manhã",
+        "Grande diferença entre dia útil e folga",
+        "Não encara nem o cheiro do café da manhã"
+      ],
+      "tip": "Se precisar acordar mais cedo, adiante o despertador só 15 minutos por dia. É mais fácil do que um salto grande."
+    }
+  },
+  "basis": "Em 1976, Horne e Östberg publicaram um questionário de autoavaliação que separa as pessoas em tipos matutino, intermediário e vespertino, e o compararam com a temperatura corporal dos participantes. Os matutinos atingiam o pico diário de temperatura significativamente mais cedo que os vespertinos. Este quiz pega a ideia emprestada, mas as perguntas e os quatro tipos são nossos e feitos por diversão. Ele não substitui o questionário original nem uma avaliação médica.",
+  "guide": [
+    {
+      "h": "É só força de vontade?",
+      "p": [
+        "No estudo acima, matutinos e vespertinos não apresentaram diferença significativa no tempo de sono. O que mudava era a hora de deitar e de levantar. Levantar tarde não significa, necessariamente, dormir mais.",
+        "A idade e a rotina também podem mudar o seu ritmo, então encare o resultado como um retrato de você neste momento."
+      ]
+    },
+    {
+      "h": "Seu ritmo a seu favor",
+      "p": [
+        "Durante uma semana, anote em que hora do dia você se concentrou melhor. Esse registro vai dizer mais do que qualquer quiz.",
+        "Faça o que é difícil nesse horário e deixe as tarefas simples, como organizar e-mails, para o resto do dia. O mesmo dia vai cansar menos.",
+        "Se o sono estiver atrapalhando sua vida diária, converse com um profissional de saúde em vez de confiar num quiz."
+      ]
+    }
+  ]
+}

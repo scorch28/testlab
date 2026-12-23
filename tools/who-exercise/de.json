@@ -1,0 +1,50 @@
+{
+  "title": "Genug Bewegung für die WHO?",
+  "desc": "Gib ein, wie viel du dich pro Woche bewegst, und vergleiche es mit den Leitlinien der Weltgesundheitsorganisation.",
+  "cite": "Nach den WHO-Leitlinien (2020)",
+  "t": {
+    "mod": "Moderate Bewegung (zügiges Gehen usw.)",
+    "vig": "Intensive Bewegung (Joggen usw.)",
+    "str": "Krafttraining",
+    "min": "{n} Min. pro Woche",
+    "days": "Tage pro Woche: {n}",
+    "go": "Punkte anzeigen",
+    "score": "{n} Punkte",
+    "l0": "Eins mit dem Sofa",
+    "l1": "Wird langsam warm",
+    "l2": "Fast geschafft",
+    "l3": "WHO-Niveau erreicht",
+    "l4": "Ziel locker übertroffen",
+    "aero": "Ausdauer (in moderaten Minuten)",
+    "aeroV": "{n} von 150+ Min.",
+    "strV": "{n} von 2+ Tagen",
+    "gap": "So schließt du die Lücke mit zügigem Gehen",
+    "gapV": "{n} Min. am Tag, 5 Tage pro Woche",
+    "sgap": "Krafttraining",
+    "sgapV": "noch {n}× pro Woche",
+    "ok": "Ausdauer und Kraft sind beide abgedeckt. Weiter so!",
+    "some": "Wie die WHO sagt: Etwas Bewegung ist besser als gar keine.",
+    "share": "Mein Ergebnis im WHO-Bewegungscheck: {n} Punkte, „{l}“. Und du?"
+  },
+  "basis": "Die Leitlinien der Weltgesundheitsorganisation von 2020 empfehlen Erwachsenen von 18 bis 64 Jahren pro Woche 150 bis 300 Minuten moderate oder 75 bis 150 Minuten intensive Ausdaueraktivität oder eine gleichwertige Mischung. Dazu kommt an 2 oder mehr Tagen muskelkräftigendes Training für alle großen Muskelgruppen. Eine intensive Minute zählen wir wie zwei moderate. Die 100-Punkte-Wertung (70 für Ausdauer, 30 für Kraft) und die Namen der Stufen stammen von uns und sind keine Bewertung der WHO.",
+  "guide": [
+    {
+      "h": "Moderat oder intensiv?",
+      "p": [
+        "Wenn du dabei reden, aber nicht singen kannst, ist es meist moderat. Bringst du nur ein paar Wörter heraus, ist es intensiv. Zügiges Gehen und lockeres Radfahren sind eher moderat. Joggen und Seilspringen gehen eher in Richtung intensiv."
+      ]
+    },
+    {
+      "h": "150 Minuten sind näher, als du denkst",
+      "p": [
+        "Mit dreißig Minuten an fünf Tagen bist du da. Auch wenn du auf dem Arbeitsweg eine Station zügig zu Fuß gehst, zählt das. Du musst nicht alles auf einmal schaffen."
+      ]
+    },
+    {
+      "h": "Bevor du loslegst",
+      "p": [
+        "Dieser Rechner stellt keine Diagnose. Wenn du eine Erkrankung hast, schwanger bist oder lange keinen Sport gemacht hast, hol dir medizinischen Rat, bevor du die Intensität steigerst. Für Kinder und für Menschen ab 65 gelten andere Empfehlungen."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "title": "¿Cómo son tus propósitos de Año Nuevo?",
+  "desc": "¿Quién serás el 1 de enero? 10 preguntas para descubrir tu estilo de propósitos.",
+  "cite": "Notas de un estudio de hábitos (UCL, 2010)",
+  "questions": [
+    {
+      "q": "31 de diciembre, 11:50 de la noche. Tú estás…",
+      "a": [
+        "Anotando 10 metas en la primera página de una agenda nuevecita",
+        "Dando el último repaso a mi Excel de metas trimestrales",
+        "En lo de siempre, y miro la cuenta regresiva de reojo",
+        "Durmiendo. El año nuevo seguirá ahí por la mañana"
+      ]
+    },
+    {
+      "q": "Ves una oferta de enero en el gimnasio",
+      "a": [
+        "¿De verdad conviene el año entero? Primero calculo cuánto sale al mes",
+        "No me aplica. Yo ya iba en diciembre",
+        "Es el destino. Doce meses, pago completo",
+        "Lo pienso en marzo, cuando haya menos gente"
+      ]
+    },
+    {
+      "q": "Alguien te pregunta: “¿Y qué metas tienes este año?”",
+      "a": [
+        "“Eh… ¿tener salud?” Y cambio de tema",
+        "Idiomas, ejercicio, lectura, un curso, ahorrar… y ya llevo diez minutos",
+        "Digo que nada en especial. En realidad ya elegí una",
+        "Saco mi lista de metas, perfectamente ordenada"
+      ]
+    },
+    {
+      "q": "Te compraste una agenda nueva. ¿Cómo está ahora?",
+      "a": [
+        "Enero, repleto. De febrero en adelante, impecable",
+        "Con pestañas de colores y mi propio código de símbolos",
+        "Una línea al día. Nada del otro mundo, pero sin faltar",
+        "Todavía en su plástico"
+      ]
+    },
+    {
+      "q": "4 de enero. Ayer te saltaste el ejercicio",
+      "a": [
+        "Lo hago hoy y ya. No pasa nada",
+        "Se arruinó todo. Vuelvo a empezar el 1 de febrero",
+        "Ajusto la meta semanal en mi plan",
+        "Espera, ¿tenía que hacer ejercicio…?"
+      ]
+    },
+    {
+      "q": "Decides aprender algo nuevo. ¿Primer paso?",
+      "a": [
+        "Hacer una tabla comparativa de cursos y reseñas",
+        "Comprar el equipo completo",
+        "Poner un video gratis y probar",
+        "Añadirlo a mi lista de “algún día”"
+      ]
+    },
+    {
+      "q": "Si piensas en las metas del año pasado…",
+      "a": [
+        "No recuerdo cuáles eran",
+        "Te digo mi porcentaje de cumplimiento exacto",
+        "Mi yo de enero era pura grandeza",
+        "No se las conté a nadie, pero cumplí casi todas"
+      ]
+    },
+    {
+      "q": "Te invitan a un reto: despertarse a las 6 de la mañana",
+      "a": [
+        "Ya tengo pensado el ángulo de la foto de prueba. Empiezo mañana",
+        "Si yo ya me levanto a esa hora. No sabía que era un reto",
+        "Primero reviso si cuadra con mis horas de sueño",
+        "Silencio el grupo y me salgo sin hacer ruido"
+      ]
+    },
+    {
+      "q": "Para mí, un “plan” es…",
+      "a": [
+        "Algo que se disfruta sobre todo al armarlo",
+        "Lo que me enciende",
+        "Algo que hago y ya, sin anunciarlo",
+        "Algo sin lo que vivo muy bien"
+      ]
+    },
+    {
+      "q": "Si tu yo de diciembre pudiera decirle algo a tu yo de enero",
+      "a": [
+        "“Tú sigue haciendo lo mismo de siempre”",
+        "“Eso te va a durar tres días”",
+        "“Con calma. Igual todo salió bien”",
+        "“Deja de hacer tablas y empieza ya”"
+      ]
+    }
+  ],
+  "results": {
+    "fire": {
+      "name": "Fuego de tres días",
+      "tagline": "Nadie arranca con más ganas que yo",
+      "desc": "El 1 de enero nadie arde más que tú. Diez metas, equipo completo y fotos de prueba listas para subir. El único detalle es que la llama se apaga calladita hacia el 4 de enero. No importa. Haz un propósito de tres días cien veces al año y ya cubriste 300 días.",
+      "traits": [
+        "Le das a “pagar” sin pensarlo mucho",
+        "Vives por la emoción de empezar",
+        "Tu frase: “El mes que viene empiezo otra vez”",
+        "Abandonas rápido y vuelves igual de rápido"
+      ],
+      "tip": "Prueba a pasar de diez metas a una sola. El mismo fuego, pero con toda la leña en un solo sitio."
+    },
+    "excel": {
+      "name": "Genio del Excel",
+      "tagline": "Con el plan listo, ya llevo el 90 %",
+      "desc": "Tu año nuevo empieza en una tabla. Metas trimestrales, conteo semanal, código de colores, ni un hueco. El problema es que la tabla queda tan perfecta que ya no sobra mucho tiempo para cumplirla. Para ti, planear es casi un pasatiempo en sí mismo.",
+      "traits": [
+        "No pagas nada sin tabla comparativa",
+        "Cuentas tus avances en porcentajes",
+        "Si el plan falla, arreglas el plan",
+        "Tienes más marcadores que ropa de deporte"
+      ],
+      "tip": "Empieza por la primera fila antes de terminar la tabla. Un plan a medias también rueda."
+    },
+    "turtle": {
+      "name": "Tortuga imparable",
+      "tagline": "No dije nada. Lo hice todo",
+      "desc": "El Año Nuevo no te cambia gran cosa, porque simplemente sigues con lo que ya hacías. Sin grandes anuncios ni fotos de prueba, pero en diciembre eres quien terminó todo sin hacer ruido. A tu gente a veces le da un poquito de miedo.",
+      "traits": [
+        "No le cuentas tus metas a nadie",
+        "Si fallas un día, sigues al siguiente",
+        "Haces el reto sin saber que es un reto",
+        "Te desespera el gimnasio lleno de enero"
+      ],
+      "tip": "De vez en cuando está bien presumir. Nadie puede felicitarte si nadie se entera."
+    },
+    "sofa": {
+      "name": "Que lo haga mi yo futuro",
+      "tagline": "No tener plan es el plan",
+      "desc": "Tu único propósito de Año Nuevo es no hacer propósitos. Mientras otros llenan agendas, tú te acomodas la manta. Como no hay nada que incumplir, vives en paz todo el año. Lo curioso es que muchas veces llegas a diciembre con menos cansancio que nadie.",
+      "traits": [
+        "Tu agenda sigue a salvo en su plástico",
+        "“Lo pienso en marzo”",
+        "Sales de los grupos de retos sin ruido",
+        "Bajo nivel de estrés"
+      ],
+      "tip": "Elige una sola cosa, y que sea diminuta. Algo que puedas hacer sin salir de la manta."
+    }
+  },
+  "basis": "Los cuatro tipos los inventamos por diversión. Las notas sobre hábitos de abajo se apoyan en un estudio sobre formación de hábitos del University College London. Esto no es un test de personalidad ni un diagnóstico.",
+  "guide": [
+    {
+      "h": "Lo que sirve para todos los tipos",
+      "p": [
+        "En ese estudio, la mediana del tiempo para que un hábito nuevo se sintiera natural fue de 66 días, con un rango de 18 a 254. Apagarse al tercer día o cumplir con todo en silencio es igual de normal.",
+        "Faltar un día no afectó de forma seria a la formación del hábito. Si fallas el 4 de enero, retoma el 5 de enero, no el 1 de febrero."
+      ]
+    },
+    {
+      "h": "Cómo empezar, según tu tipo",
+      "p": [
+        "Si arrancas a puro fuego, quédate con una sola meta. Si te encanta planear, haz la primera línea antes de terminar la tabla. Si ya tienes constancia, suma solo una cosa. Si se lo dejas a tu yo del año que viene, elige algo que puedas hacer sin salir de la manta."
+      ]
+    }
+  ]
+}

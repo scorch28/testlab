@@ -1,0 +1,147 @@
+{
+  "title": "Lerche oder Nachteule?",
+  "desc": "Früh munter oder spät in Form? 8 Fragen zu deinem Tagesrhythmus.",
+  "cite": "Frei nach einem Schlafstudien-Klassiker (1976)",
+  "questions": [
+    {
+      "q": "Nichts geplant: Wann wachst du von allein auf?",
+      "a": [
+        "Vor 7 Uhr",
+        "Zwischen 7 und 9 Uhr",
+        "Zwischen 9 und 11 Uhr",
+        "Nicht vor 11 Uhr"
+      ]
+    },
+    {
+      "q": "Der Wecker klingelt. Und du?",
+      "a": [
+        "Bin längst wach",
+        "Stehe sofort auf",
+        "Drücke zwei- bis dreimal auf Snooze",
+        "Weiß nicht mehr, dass ich ihn ausgemacht habe"
+      ]
+    },
+    {
+      "q": "Wann läuft dein Kopf auf Hochtouren?",
+      "a": [
+        "Nach 22 Uhr",
+        "Vom Sonnenuntergang bis in den Abend",
+        "Um die Mittagszeit",
+        "Am Vormittag"
+      ]
+    },
+    {
+      "q": "Frühstück, 30 Minuten nach dem Aufwachen?",
+      "a": [
+        "Ja bitte, das volle Programm",
+        "Etwas Leichtes",
+        "Nur Kaffee",
+        "Schon der Geruch ist mir zu viel"
+      ]
+    },
+    {
+      "q": "Du um 23 Uhr",
+      "a": [
+        "Jetzt geht der Tag erst los",
+        "Noch hellwach",
+        "Das erste Gähnen",
+        "Schon im Traumland"
+      ]
+    },
+    {
+      "q": "Wenn du Sport machen müsstest: Wann fiele es dir am leichtesten?",
+      "a": [
+        "Frühmorgens vor der Arbeit",
+        "Gegen Mittag",
+        "Abends nach der Arbeit",
+        "Spätnachts, wenn alle schlafen"
+      ]
+    },
+    {
+      "q": "Wie viel später stehst du an freien Tagen auf?",
+      "a": [
+        "Mehr als drei Stunden",
+        "Zwei bis drei Stunden",
+        "Etwa eine Stunde",
+        "Ziemlich genau wie sonst"
+      ]
+    },
+    {
+      "q": "Jemand setzt ein Meeting um 8 Uhr an",
+      "a": [
+        "Perfekt, dann haben wir's hinter uns",
+        "Etwas früh, aber okay",
+        "Dafür brauche ich zwei Kaffee",
+        "Anwesend ist dann nur mein Körper"
+      ]
+    }
+  ],
+  "results": {
+    "lark": {
+      "name": "Morgenlerche",
+      "tagline": "Schneller wach als die Sonne",
+      "desc": "Während alle anderen noch unter der Decke stecken, ist dein Tag schon voll im Gang. Morgens bist du am schärfsten und erledigst das Wichtige vor dem Mittagessen. Der Preis: Auf langen Partys nickst du als Erstes ein.",
+      "traits": [
+        "Wach, bevor der Wecker klingelt",
+        "Vormittags am konzentriertesten",
+        "Freut sich wirklich aufs Frühstück",
+        "Fährt bis 23 Uhr herunter"
+      ],
+      "tip": "Leg das Wichtige auf den Vormittag und lass es abends ruhig angehen."
+    },
+    "noon": {
+      "name": "Sonnenblume",
+      "tagline": "Läuft, solange die Sonne scheint",
+      "desc": "Nicht zu früh, nicht zu spät: Du blühst mitten am Tag auf. Du gehörst zu den seltenen Menschen, die sich mit Lerchen und Eulen verabreden können. Gerät dein Rhythmus durcheinander, ist meist das Ausschlafen am Wochenende schuld.",
+      "traits": [
+        "Kommt mit fast jedem Zeitplan klar",
+        "Um die Mittagszeit am aktivsten",
+        "Frühstückt leicht",
+        "Braucht nach einer durchgemachten Nacht Tage zur Erholung"
+      ],
+      "tip": "Versuch am Wochenende, höchstens eine Stunde später aufzustehen als unter der Woche."
+    },
+    "dusk": {
+      "name": "Dämmerkatze",
+      "tagline": "Sonne runter, Augen auf",
+      "desc": "Den Morgen gehst du langsam an, am späten Nachmittag kommst du in Fahrt. Gemein: Am besten fühlst du dich genau dann, wenn Feierabend ist. Deine Konzentration am Abend ist schwer zu schlagen.",
+      "traits": [
+        "Drückt zwei- bis dreimal auf Snooze",
+        "Übersteht den Morgen dank Kaffee",
+        "Hat abends die besten Einfälle",
+        "Schläft an freien Tagen aus"
+      ],
+      "tip": "Erledige morgens Einfaches und heb dir Kniffliges für den späten Nachmittag auf."
+    },
+    "owl": {
+      "name": "Nachteule",
+      "tagline": "Wenn's still wird, leg ich los",
+      "desc": "Dein Kopf ist am klarsten, wenn alle anderen schlafen. Ideen und Konzentration kommen beide nachts. Dumm nur, dass die Welt morgens anfängt. Du bist nicht faul. Deine Uhr ist nur anders gestellt.",
+      "traits": [
+        "Nachts glasklar im Kopf",
+        "Bei Frühmeetings nur körperlich anwesend",
+        "Arbeitstage und freie Tage: Welten dazwischen",
+        "Erträgt keinen Frühstücksgeruch"
+      ],
+      "tip": "Musst du früher raus, stell den Wecker pro Tag nur 15 Minuten vor. Das ist leichter als ein großer Sprung."
+    }
+  },
+  "basis": "1976 veröffentlichten Horne und Östberg einen Selbstauskunfts-Fragebogen, der Menschen in Morgen-, Zwischen- und Abendtypen einteilt, und verglichen ihn mit der Körpertemperatur der Teilnehmenden. Morgentypen erreichten ihr tägliches Temperaturmaximum signifikant früher als Abendtypen. Dieses Quiz greift die Idee auf, aber die Fragen und die vier Typen stammen von uns und sind zum Spaß gemacht. Es ersetzt weder den Originalfragebogen noch eine medizinische Untersuchung.",
+  "guide": [
+    {
+      "h": "Alles nur Willenskraft?",
+      "p": [
+        "In der genannten Studie unterschieden sich Morgen- und Abendtypen nicht signifikant darin, wie lange sie schliefen. Unterschiedlich war, wann sie ins Bett gingen und aufstanden. Spät aufstehen heißt also nicht unbedingt mehr schlafen.",
+        "Auch Alter und Alltag können deinen Rhythmus verschieben. Sieh das Ergebnis also als Momentaufnahme."
+      ]
+    },
+    {
+      "h": "So nutzt du deinen Rhythmus",
+      "p": [
+        "Schreib dir eine Woche lang auf, zu welcher Tageszeit du dich am besten konzentrieren konntest. Das verrät dir mehr als jedes Quiz.",
+        "Leg Schwieriges in diese Zeit und Einfaches, zum Beispiel E-Mails sortieren, in den Rest. Derselbe Tag fühlt sich dann weniger anstrengend an.",
+        "Wenn dir der Schlaf den Alltag schwer macht, verlass dich nicht auf ein Quiz, sondern hol dir medizinischen Rat."
+      ]
+    }
+  ]
+}

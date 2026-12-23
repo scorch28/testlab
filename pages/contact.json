@@ -34,5 +34,89 @@
         ]
       }
     ]
+  },
+  "zh": {
+    "title": "联系我们",
+    "desc": "给{name}提建议，或告诉我们哪里有错。",
+    "body": [
+      {
+        "p": [
+          "发现了错误或奇怪的翻译，或者有想让我们做的话题？给我们发封邮件吧。",
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "zh-tw": {
+    "title": "聯絡我們",
+    "desc": "給 {name} 意見，或回報錯誤。",
+    "body": [
+      {
+        "p": [
+          "發現錯誤或怪怪的翻譯，或有想看我們做的主題嗎？歡迎寄信給我們。",
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "es": {
+    "title": "Contacto",
+    "desc": "Envía comentarios a {name} o avisa de un error.",
+    "body": [
+      {
+        "p": [
+          "¿Encontraste un error o una traducción rara, o quieres proponernos un tema? Escríbenos un correo.",
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "title": "Contato",
+    "desc": "Mande sua opinião para o {name} ou avise sobre um erro.",
+    "body": [
+      {
+        "p": [
+          "Encontrou um erro ou uma tradução esquisita, ou tem um tema que gostaria de ver aqui? Mande um e-mail pra gente.",
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Contact",
+    "desc": "Envoie tes remarques à {name} ou signale une erreur.",
+    "body": [
+      {
+        "p": [
+          "Tu as repéré une erreur ou une traduction bizarre, ou tu as un sujet à nous proposer ? Envoie-nous un e-mail.",
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "de": {
+    "title": "Kontakt",
+    "desc": "Schick {name} Feedback oder melde einen Fehler.",
+    "body": [
+      {
+        "p": [
+          "Du hast einen Fehler oder eine komische Übersetzung entdeckt oder wünschst dir ein Thema? Schreib uns eine E-Mail.",
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "संपर्क",
+    "desc": "{name} को फ़ीडबैक भेजें या कोई गलती बताएँ।",
+    "body": [
+      {
+        "p": [
+          "कोई गलती या अजीब सा अनुवाद दिखा? या किसी टॉपिक पर कुछ बनवाना है? हमें ईमेल कीजिए।",
+          "{contact}"
+        ]
+      }
+    ]
   }
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.LANGS={"cur":"ko","fallback":"en","alt":{"ko":"/who-exercise/","en":"/en/who-exercise/","ja":"/ja/who-exercise/"}}</script>
+<script>window.LANGS={"cur":"ko","fallback":"en","alt":{"ko":"/who-exercise/","en":"/en/who-exercise/","ja":"/ja/who-exercise/","zh":"/zh/who-exercise/","zh-tw":"/zh-tw/who-exercise/","es":"/es/who-exercise/","pt":"/pt/who-exercise/","fr":"/fr/who-exercise/","de":"/de/who-exercise/","hi":"/hi/who-exercise/"}}</script>
 <script src="/assets/lang.js"></script>
 <title>내 운동량, WHO 기준 몇 점? | 짠박스</title>
 <meta name="description" content="일주일 운동 시간을 넣으면 세계보건기구 권장량과 비교해 드려요">
@@ -11,6 +11,13 @@
 <link rel="alternate" hreflang="ko" href="https://jjanbox.com/who-exercise/">
 <link rel="alternate" hreflang="en" href="https://jjanbox.com/en/who-exercise/">
 <link rel="alternate" hreflang="ja" href="https://jjanbox.com/ja/who-exercise/">
+<link rel="alternate" hreflang="zh" href="https://jjanbox.com/zh/who-exercise/">
+<link rel="alternate" hreflang="zh-tw" href="https://jjanbox.com/zh-tw/who-exercise/">
+<link rel="alternate" hreflang="es" href="https://jjanbox.com/es/who-exercise/">
+<link rel="alternate" hreflang="pt" href="https://jjanbox.com/pt/who-exercise/">
+<link rel="alternate" hreflang="fr" href="https://jjanbox.com/fr/who-exercise/">
+<link rel="alternate" hreflang="de" href="https://jjanbox.com/de/who-exercise/">
+<link rel="alternate" hreflang="hi" href="https://jjanbox.com/hi/who-exercise/">
 <link rel="alternate" hreflang="x-default" href="https://jjanbox.com/en/who-exercise/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="짠박스">
@@ -45,7 +52,7 @@
 </div>
 <div class="card read"><h2>중강도와 고강도, 어떻게 구분할까</h2><p>운동하면서 말은 할 수 있지만 노래는 부르기 어렵다면 보통 중강도로 봅니다. 몇 마디만 해도 숨이 차면 고강도입니다. 빠르게 걷기와 가벼운 자전거는 중강도, 달리기와 줄넘기는 고강도에 가깝습니다.</p><h2>150분은 생각보다 가깝습니다</h2><p>하루 30분씩 5일이면 150분입니다. 출퇴근길에 한 정거장을 빠르게 걷는 것도 들어갑니다. 한 번에 몰아서 할 필요는 없습니다.</p><h2>시작하기 전에</h2><p>이 계산기는 건강 상태를 진단하지 않습니다. 지병이 있거나 임신 중이거나 오랫동안 운동을 쉬었다면, 강도를 올리기 전에 의료 전문가와 상의하세요. 65세 이상과 어린이는 권장 내용이 다릅니다.</p>
 <div class="src" id="src"><b>📚 이 콘텐츠의 근거</b><p>세계보건기구(WHO)의 2020년 지침은 성인(18~64세)에게 일주일에 중강도 유산소 운동 150~300분, 또는 고강도 75~150분, 또는 둘을 섞은 만큼을 권합니다. 여기에 주요 근육을 모두 쓰는 근력 운동을 주 2일 이상 더하라고 합니다. 이 계산기는 고강도 1분을 중강도 2분으로 계산합니다. 100점 만점 점수(유산소 70점, 근력 30점)와 등급 이름은 짠박스가 정한 것이며 WHO의 평가가 아닙니다.</p><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7719906/" target="_blank" rel="noopener">World Health Organization 2020 guidelines on physical activity and sedentary behaviour (Bull et al., British Journal of Sports Medicine, 54, 1451–1462).</a></div></div>
-<div class="langs"><a href="/who-exercise/" data-lang="ko" hreflang="ko" class="on">한국어</a><a href="/en/who-exercise/" data-lang="en" hreflang="en">English</a><a href="/ja/who-exercise/" data-lang="ja" hreflang="ja">日本語</a></div>
+<div class="langs"><a href="/who-exercise/" data-lang="ko" hreflang="ko" class="on">한국어</a><a href="/en/who-exercise/" data-lang="en" hreflang="en">English</a><a href="/ja/who-exercise/" data-lang="ja" hreflang="ja">日本語</a><a href="/zh/who-exercise/" data-lang="zh" hreflang="zh">简体中文</a><a href="/zh-tw/who-exercise/" data-lang="zh-tw" hreflang="zh-tw">繁體中文</a><a href="/es/who-exercise/" data-lang="es" hreflang="es">Español</a><a href="/pt/who-exercise/" data-lang="pt" hreflang="pt">Português</a><a href="/fr/who-exercise/" data-lang="fr" hreflang="fr">Français</a><a href="/de/who-exercise/" data-lang="de" hreflang="de">Deutsch</a><a href="/hi/who-exercise/" data-lang="hi" hreflang="hi">हिन्दी</a></div>
 <footer>재미와 참고를 위한 콘텐츠이며 전문적인 진단이 아닙니다.<br><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><br>© 짠박스</footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -76,7 +83,7 @@ function tool(run) {
     parse: function (s) { return /^\d{4}-\d\d-\d\d$/.test(s) ? Date.parse(s + 'T00:00:00Z') : null; },
     date: function (ms) {
       var other = new Date(ms).getUTCFullYear() !== 2027;
-      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: T.lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short' });
+      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: /^(ko|ja|zh)/.test(T.lang) ? 'long' : 'short', day: 'numeric', weekday: 'short' });
       return f.format(ms);
     },
     slider: function (label, min, max, step, value, unit) {

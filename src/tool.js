@@ -24,7 +24,7 @@ function tool(run) {
     parse: function (s) { return /^\d{4}-\d\d-\d\d$/.test(s) ? Date.parse(s + 'T00:00:00Z') : null; },
     date: function (ms) {
       var other = new Date(ms).getUTCFullYear() !== 2027;
-      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: T.lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short' });
+      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: /^(ko|ja|zh)/.test(T.lang) ? 'long' : 'short', day: 'numeric', weekday: 'short' });
       return f.format(ms);
     },
     slider: function (label, min, max, step, value, unit) {

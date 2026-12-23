@@ -76,5 +76,187 @@
         ]
       }
     ]
+  },
+  "zh": {
+    "title": "关于我们",
+    "desc": "{name}把大家最近好奇的事，做成轻松的小测试和计算器。",
+    "body": [
+      {
+        "p": [
+          "“Jjan！”是韩语里的“锵锵！”，{name}就是一个会蹦出好玩东西的盒子。我们挑选大家好奇的话题，做成测试和计算器。",
+          "不用注册，不用下载App，打开链接就能玩。"
+        ]
+      },
+      {
+        "h": "我们会写明出处",
+        "p": [
+          "这里的每个内容都会写明参考了哪项研究或官方公告，并附上链接。我们只列出真正用到的资料。",
+          "研究结论和我们为了好玩加上的部分会分开写。类型名称或计分方式是我们自己定的，就会直接说明。"
+        ]
+      },
+      {
+        "h": "我们怎么做内容",
+        "p": [
+          "我们会借助AI工具来写文字和代码。发现错误就会改正。",
+          "健康相关内容属于一般信息，不能代替诊断或治疗。"
+        ]
+      }
+    ]
+  },
+  "zh-tw": {
+    "title": "關於我們",
+    "desc": "{name} 把大家現在好奇的事，做成輕鬆的測驗和計算機。",
+    "body": [
+      {
+        "p": [
+          "「Jjan！」是韓文的「登登！」，而 {name} 就是一個會蹦出好玩東西的盒子。我們挑大家好奇的主題，做成測驗和計算機。",
+          "不用註冊，不用裝 App，點開連結就能玩。"
+        ]
+      },
+      {
+        "h": "我們會附上出處",
+        "p": [
+          "這裡的每個內容，都會寫出參考的研究或官方公告，並附上連結。我們只列出真正用到的來源。",
+          "研究結果和我們為了好玩加上的部分，會分開寫清楚。如果類型名稱或計分方式是我們自己想的，也會直接說明。"
+        ]
+      },
+      {
+        "h": "我們怎麼製作",
+        "p": [
+          "我們會用 AI 工具協助寫文字和程式。發現錯誤就會修正。",
+          "健康相關內容屬於一般資訊，不能取代診斷或治療。"
+        ]
+      }
+    ]
+  },
+  "es": {
+    "title": "Acerca de",
+    "desc": "{name} hace tests y calculadoras ligeras sobre lo que a la gente le da curiosidad ahora mismo.",
+    "body": [
+      {
+        "p": [
+          "“¡Jjan!” es “¡tachán!” en coreano, y {name} es una caja de la que salen cosas divertidas. Elegimos temas que dan curiosidad y los convertimos en tests y calculadoras.",
+          "Sin registro y sin app. Abre el enlace y empieza."
+        ]
+      },
+      {
+        "h": "Mostramos nuestras fuentes",
+        "p": [
+          "Todo lo que hay aquí nombra el estudio o comunicado oficial en que se apoya y lo enlaza. Solo citamos fuentes que de verdad usamos.",
+          "Separamos los hallazgos de las investigaciones de lo que añadimos por diversión. Cuando el nombre de un tipo o una fórmula de puntuación es cosa nuestra, lo decimos."
+        ]
+      },
+      {
+        "h": "Cómo lo hacemos",
+        "p": [
+          "Usamos herramientas de IA como ayuda para escribir textos y código. Cuando encontramos un error, lo corregimos.",
+          "El contenido sobre salud es información general y no sustituye un diagnóstico ni un tratamiento."
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "title": "Sobre",
+    "desc": "O {name} faz quizzes e calculadoras leves sobre o que está despertando curiosidade agora.",
+    "body": [
+      {
+        "p": [
+          "\"Jjan!\" é \"tcharam!\" em coreano, e o {name} é uma caixa de onde saltam coisas divertidas. A gente escolhe assuntos que despertam curiosidade e transforma em quizzes e calculadoras.",
+          "Sem cadastro, sem aplicativo. É abrir o link e começar."
+        ]
+      },
+      {
+        "h": "Mostramos nossas fontes",
+        "p": [
+          "Tudo aqui cita o estudo ou o comunicado oficial em que se baseia e traz o link. Só listamos fontes que realmente usamos.",
+          "Separamos os resultados de pesquisa das partes que incluímos por diversão. Quando o nome de um tipo ou a fórmula de uma pontuação é nossa criação, avisamos."
+        ]
+      },
+      {
+        "h": "Como fazemos",
+        "p": [
+          "Usamos ferramentas de IA para ajudar a escrever textos e código. Quando encontramos um erro, corrigimos.",
+          "O conteúdo relacionado à saúde é informação geral e não substitui diagnóstico nem tratamento."
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "À propos",
+    "desc": "{name} crée des quiz et des calculateurs légers sur ce qui intrigue les gens en ce moment.",
+    "body": [
+      {
+        "p": [
+          "« Jjan ! », c'est « tadam ! » en coréen, et {name} est une boîte d'où sortent des trucs amusants. On choisit des sujets qui intriguent les gens et on en fait des quiz et des calculateurs.",
+          "Pas d'inscription, pas d'appli. Ouvre le lien et c'est parti."
+        ]
+      },
+      {
+        "h": "On montre nos sources",
+        "p": [
+          "Chaque contenu cite l'étude ou l'annonce officielle sur laquelle il s'appuie, avec le lien. On ne liste que les sources qu'on a vraiment utilisées.",
+          "On sépare les résultats de recherche de ce qu'on a ajouté pour s'amuser. Quand un nom de profil ou une formule de score vient de nous, on le dit."
+        ]
+      },
+      {
+        "h": "Comment on travaille",
+        "p": [
+          "On utilise des outils d'IA pour aider à écrire les textes et le code. Quand on trouve une erreur, on la corrige.",
+          "Les contenus liés à la santé sont des informations générales et ne remplacent ni un diagnostic ni un traitement."
+        ]
+      }
+    ]
+  },
+  "de": {
+    "title": "Über uns",
+    "desc": "{name} macht unterhaltsame Quizze und Rechner zu Themen, die gerade viele neugierig machen.",
+    "body": [
+      {
+        "p": [
+          "„Jjan!“ ist Koreanisch für „Tadaa!“, und {name} ist eine Box, aus der lustige Sachen springen. Wir schnappen uns Themen, die Leute neugierig machen, und basteln daraus Quizze und Rechner.",
+          "Keine Anmeldung, keine App. Link öffnen und los."
+        ]
+      },
+      {
+        "h": "Wir zeigen unsere Quellen",
+        "p": [
+          "Überall hier steht, auf welche Studie oder offizielle Mitteilung wir uns stützen, samt Link. Wir nennen nur Quellen, die wir wirklich genutzt haben.",
+          "Forschungsergebnisse trennen wir von dem, was wir zum Spaß dazugedichtet haben. Wenn ein Typname oder eine Punkteformel von uns stammt, sagen wir das."
+        ]
+      },
+      {
+        "h": "So arbeiten wir",
+        "p": [
+          "Beim Schreiben von Texten und Code helfen uns KI-Tools. Wenn wir einen Fehler finden, korrigieren wir ihn.",
+          "Inhalte zu Gesundheitsthemen sind allgemeine Informationen und ersetzen weder Diagnose noch Behandlung."
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "हमारे बारे में",
+    "desc": "{name} उन चीज़ों पर हल्के-फुल्के क्विज़ और कैलकुलेटर बनाता है जिनके बारे में लोग अभी जानना चाहते हैं।",
+    "body": [
+      {
+        "p": [
+          "“Jjan!” कोरियन में “टा-डा!” को कहते हैं, और {name} वो डिब्बा है जिसमें से मज़ेदार चीज़ें निकलती हैं। जिन टॉपिक के बारे में लोग जानना चाहते हैं, हम उन्हें चुनकर क्विज़ और कैलकुलेटर बना देते हैं।",
+          "न साइन-अप, न ऐप। लिंक खोलिए और शुरू हो जाइए।"
+        ]
+      },
+      {
+        "h": "हम अपने सोर्स बताते हैं",
+        "p": [
+          "यहाँ हर चीज़ में उस स्टडी या आधिकारिक घोषणा का नाम और लिंक होता है जिससे वो ली गई है। हम सिर्फ़ वही सोर्स लिखते हैं जो सच में इस्तेमाल किए हैं।",
+          "रिसर्च के नतीजे और मज़े के लिए जोड़ी गई बातें हम अलग-अलग रखते हैं। टाइप का नाम या स्कोर का फ़ॉर्मूला हमारा अपना हो, तो हम साफ़ बता देते हैं।"
+        ]
+      },
+      {
+        "h": "हम ये सब कैसे बनाते हैं",
+        "p": [
+          "टेक्स्ट और कोड लिखने में हम AI टूल्स की मदद लेते हैं। कोई गलती मिलती है तो उसे ठीक करते हैं।",
+          "हेल्थ से जुड़ी चीज़ें आम जानकारी हैं और डायग्नोसिस या इलाज की जगह नहीं लेतीं।"
+        ]
+      }
+    ]
   }
 }

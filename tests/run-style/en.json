@@ -1,0 +1,26 @@
+{
+  "title": "Slow Jogging or Regular Running?",
+  "desc": "Running too fast may just wear you out. 7 questions to find the run that fits your goal.",
+  "cite": "Based on 3 studies of running and intensity",
+  "questions": [
+    { "q": "What's your main reason to run?", "a": ["To keep moving without burning out", "To build stamina", "To lose weight and get fitter", "To beat my best time"] },
+    { "q": "How well do you run right now?", "a": ["I've hardly ever run", "I can run 20 to 30 minutes nonstop", "I run sometimes but never improve", "I run three or more times a week"] },
+    { "q": "The day after a run, you are…", "a": ["Wiped out all day", "Pleasantly sore", "Different every time", "Ready to go again"] },
+    { "q": "How are your knees and ankles?", "a": ["They hurt these days", "No pain, but I worry", "A bit stiff sometimes, then fine", "No problems at all"] },
+    { "q": "How much time do you have?", "a": ["A little every day", "30 to 40 minutes, three times a week", "Short on weekdays, long on weekends", "Hardly any. Keep it short and hard"] },
+    { "q": "When you're gasping for air…", "a": ["I want to stop right now", "I slow down a little and keep going", "It's fine once in a while", "This is why I run"] },
+    { "q": "What do you want to hear from a running buddy?", "a": ["Let's jog slowly and chat", "Let's get our 5K in", "Easy today, hard on the weekend!", "Race you to that tree!"] }
+  ],
+  "results": {
+    "slow": { "name": "Slow Jogger", "tagline": "The right pace is one you can smile at", "desc": "Slow jogging suits you: tiny steps at about walking speed. It may look too easy to count, but in a 12-week study of people averaging 71 years old, endurance and leg strength scores improved. It beats sprinting out the door and quitting a week later.", "traits": ["Short, light steps", "A pace where you can smile and chat", "Start with 1 minute jogging, 1 walking", "If something hurts, check it first"], "tip": "If your knees or ankles hurt now, hold off on slow jogging too and take our quiz \"My Knee Hurts. Can I Still Run?\" first." },
+    "steady": { "name": "Steady Runner", "tagline": "You build stamina one run at a time", "desc": "Running about 30 minutes at a comfortable pace suits you. It's a great way to build a base. In an analysis of 28 studies, continuous endurance training like this greatly improved cardio fitness.", "traits": ["A pace where short sentences are easy", "30 minutes, three times a week", "Add distance little by little", "Rest or go easy the day after"], "tip": "If every run feels hard, you're going too fast. Slow down and run for the full time instead." },
+    "both": { "name": "Mix-It-Up Runner", "tagline": "Slow days, fast days, your call", "desc": "You want a bit of everything. Run easy most of the time and fast one day a week. Going kind of hard every single day can wear you down, so keep easy days easy and hard days hard.", "traits": ["Mostly at a talking pace", "One fast day a week", "Always rest after the fast day", "For weight loss, watch your food too"], "tip": "Feeling rough? Postpone the fast day. Your body outranks your plan." },
+    "fast": { "name": "Interval Runner", "tagline": "Short, hard and seriously sweaty", "desc": "Your body is already used to running, so alternating fast running and recovery suits you. In pooled studies, intervals improved cardio fitness slightly more than steady training, and cut body fat by a similar amount in about 40% less time.", "traits": ["1 minute fast, 2 minutes slow", "Once or twice a week is enough", "Never skip a 10-minute warm-up", "Run easy on the other days"], "tip": "If you have heart or blood pressure problems, or haven't exercised in a long time, talk to a doctor before doing intervals." }
+  },
+  "basis": "We drew on a 2017 trial of 12 weeks of slow jogging, a 2017 analysis comparing body fat changes from high-intensity intervals and moderate exercise, and a 2015 analysis comparing their effects on cardio fitness. None of them directly compared slow jogging with regular running. The questions, the four types and the suggested times and frequencies are our own. This is not a validated test.",
+  "guide": [
+    { "h": "Do you have to run fast to lose weight?", "p": ["In pooled studies of overweight and obese adults aged 18 to 45, high-intensity intervals and moderate exercise reduced body fat and waist size by similar amounts. The difference was time: intervals took about 40% less.", "So there's no need to push yourself because you think faster always burns more fat. Short on time? Try intervals. Have more time? Run easy."] },
+    { "h": "Does slow jogging even count?", "p": ["People averaging 71 years old alternated 1 minute of jogging at walking speed with 1 minute of walking for 12 weeks. Their endurance and sit-to-stand scores improved more than those of people who didn't, and they lost some thigh fat. That doesn't mean younger people will see the same results."] },
+    { "h": "The real wrong choice", "p": ["It isn't slow or fast. It's picking something too hard for your body right now and quitting in a few days. The right run is the one you can keep doing."] }
+  ]
+}

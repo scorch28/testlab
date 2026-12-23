@@ -28,3 +28,7 @@
 - 계산기: `tools/<slug>/meta.json` + 언어별 JSON + `app.js` (공용 도구는 `src/tool.js`)
 - 모든 콘텐츠에 `sources`(출처), `cite`(첫 화면 ※ 한 줄), `basis`(근거 설명), `guide`(해설)가 있어야 빌드됩니다. 실제로 반영한 자료만 적습니다.
 - `rank` 는 첫 화면 순서입니다. `site.config.json` 에 `contact` 메일을 넣으면 문의 페이지가 생깁니다.
+- 언어: `site.config.json` 의 `langs`, `src/ui.json`, `pages/*.json` 에 같은 언어 코드를 넣고 콘텐츠 폴더에 `<언어>.json` 을 추가합니다. 파일이 없는 언어에는 그 콘텐츠가 나오지 않습니다.
+- 나라마다 내용이 달라지는 계산기(`tools/leave-2027`)는 언어 파일 안에 그 나라의 `holidays`, `sources` 를 따로 둡니다. 중국은 `workdays`(대체 근무일), 독일은 `regions`(주별 공휴일)도 씁니다.
+- 추천 준비물: `tests/<slug>/gear.<언어>.json`. 상품에 제휴 `link` 를 넣으려면 `ad`(대가성 안내 문구)도 있어야 빌드됩니다.
+- 답에 `"slow!"` 처럼 느낌표를 붙이면 그 답 하나로 결과가 정해집니다. `"strict": true` 는 가장 조심스러운 결과를 우선합니다.

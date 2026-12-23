@@ -1,0 +1,19 @@
+{
+  "slug": "run-style", "emoji": "🐢", "color": "#0f766e", "bg": "#e8f7f4", "published": "2026-12-24", "rank": 0.4,
+  "order": ["slow", "steady", "both", "fast"],
+  "answers": [
+    ["slow", "steady", "both", "fast"],
+    ["slow!", "steady", "both", "fast"],
+    ["slow", "steady", "both", "fast"],
+    ["slow!", "slow", "both", "fast"],
+    ["slow", "steady", "both", "fast"],
+    ["slow", "steady", "both", "fast"],
+    ["slow", "steady", "both", "fast"]
+  ],
+  "results": { "slow": { "emoji": "🐢" }, "steady": { "emoji": "🏃" }, "both": { "emoji": "🎛️" }, "fast": { "emoji": "⚡" } },
+  "sources": [
+    { "label": "Ikenaga et al. (2017). Effects of a 12-week, short-interval, intermittent, low-intensity, slow-jogging program in older adults: randomized controlled trial. European Journal of Applied Physiology, 117(1), 7–15.", "url": "https://doi.org/10.1007/s00421-016-3493-9" },
+    { "label": "Wewege et al. (2017). The effects of high-intensity interval training vs. moderate-intensity continuous training on body composition in overweight and obese adults. Obesity Reviews.", "url": "https://pubmed.ncbi.nlm.nih.gov/28401638/" },
+    { "label": "Milanović et al. (2015). Effectiveness of High-Intensity Interval Training (HIT) and Continuous Endurance Training for VO2max Improvements. Sports Medicine.", "url": "https://doi.org/10.1007/s40279-015-0365-0" }
+  ]
+}

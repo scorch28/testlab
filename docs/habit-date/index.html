@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.LANGS={"cur":"ko","fallback":"en","alt":{"ko":"/habit-date/","en":"/en/habit-date/","ja":"/ja/habit-date/"}}</script>
+<script>window.LANGS={"cur":"ko","fallback":"en","alt":{"ko":"/habit-date/","en":"/en/habit-date/","ja":"/ja/habit-date/","zh":"/zh/habit-date/","zh-tw":"/zh-tw/habit-date/","es":"/es/habit-date/","pt":"/pt/habit-date/","fr":"/fr/habit-date/","de":"/de/habit-date/","hi":"/hi/habit-date/"}}</script>
 <script src="/assets/lang.js"></script>
 <title>작심삼일 탈출일 계산기 | 짠박스</title>
 <meta name="description" content="시작한 날을 넣으면 습관이 몸에 붙는 예상 날짜를 알려드려요">
@@ -11,6 +11,13 @@
 <link rel="alternate" hreflang="ko" href="https://jjanbox.com/habit-date/">
 <link rel="alternate" hreflang="en" href="https://jjanbox.com/en/habit-date/">
 <link rel="alternate" hreflang="ja" href="https://jjanbox.com/ja/habit-date/">
+<link rel="alternate" hreflang="zh" href="https://jjanbox.com/zh/habit-date/">
+<link rel="alternate" hreflang="zh-tw" href="https://jjanbox.com/zh-tw/habit-date/">
+<link rel="alternate" hreflang="es" href="https://jjanbox.com/es/habit-date/">
+<link rel="alternate" hreflang="pt" href="https://jjanbox.com/pt/habit-date/">
+<link rel="alternate" hreflang="fr" href="https://jjanbox.com/fr/habit-date/">
+<link rel="alternate" hreflang="de" href="https://jjanbox.com/de/habit-date/">
+<link rel="alternate" hreflang="hi" href="https://jjanbox.com/hi/habit-date/">
 <link rel="alternate" hreflang="x-default" href="https://jjanbox.com/en/habit-date/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="짠박스">
@@ -45,7 +52,7 @@
 </div>
 <div class="card read"><h2>하루 빠졌다고 끝난 게 아니에요</h2><p>같은 연구에서 하루를 빠뜨린 것은 습관이 만들어지는 과정에 큰 영향을 주지 않았습니다. 1월 4일에 운동을 못 했다면 1월 5일에 하면 됩니다. 다만 자주 빠뜨린 사람은 습관을 만들지 못했습니다.</p><h2>습관이 빨리 붙게 하려면</h2><p>이미 매일 하는 일 뒤에 붙이세요. 연구 참가자들도 &quot;점심 먹고 나서&quot;처럼 하루 한 번 있는 상황에 새 행동을 연결했습니다.</p><p>처음에는 우스울 만큼 작게 시작하세요. 물 한 잔, 팔굽혀펴기 하나면 충분합니다. 매일 하는 게 크게 하는 것보다 먼저입니다.</p><h2>21일이면 된다는 말은?</h2><p>&quot;습관은 21일&quot;이라는 말이 널리 퍼져 있지만, 위 연구의 숫자와는 다릅니다. 3주가 지나도 아직 힘들다면 의지가 약한 게 아니라 자연스러운 과정입니다.</p>
 <div class="src" id="src"><b>📚 이 콘텐츠의 근거</b><p>런던대(UCL) 연구팀은 96명에게 새로운 건강 습관을 하나씩 정해 12주 동안 매일 하게 했습니다. 행동이 자동으로 나올 만큼 익숙해지는 데 걸린 기간은 가운데 값이 66일이었고, 사람에 따라 18일에서 254일까지 크게 달랐습니다. 254일은 관찰 기간이 끝난 뒤를 계산으로 추정한 값입니다. 이 계산기는 그 숫자를 날짜로 바꿔 보여주는 것으로, 내 결과를 보장하지는 않습니다.</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40, 998–1009.</a></div></div>
-<div class="langs"><a href="/habit-date/" data-lang="ko" hreflang="ko" class="on">한국어</a><a href="/en/habit-date/" data-lang="en" hreflang="en">English</a><a href="/ja/habit-date/" data-lang="ja" hreflang="ja">日本語</a></div>
+<div class="langs"><a href="/habit-date/" data-lang="ko" hreflang="ko" class="on">한국어</a><a href="/en/habit-date/" data-lang="en" hreflang="en">English</a><a href="/ja/habit-date/" data-lang="ja" hreflang="ja">日本語</a><a href="/zh/habit-date/" data-lang="zh" hreflang="zh">简体中文</a><a href="/zh-tw/habit-date/" data-lang="zh-tw" hreflang="zh-tw">繁體中文</a><a href="/es/habit-date/" data-lang="es" hreflang="es">Español</a><a href="/pt/habit-date/" data-lang="pt" hreflang="pt">Português</a><a href="/fr/habit-date/" data-lang="fr" hreflang="fr">Français</a><a href="/de/habit-date/" data-lang="de" hreflang="de">Deutsch</a><a href="/hi/habit-date/" data-lang="hi" hreflang="hi">हिन्दी</a></div>
 <footer>재미와 참고를 위한 콘텐츠이며 전문적인 진단이 아닙니다.<br><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><br>© 짠박스</footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -76,7 +83,7 @@ function tool(run) {
     parse: function (s) { return /^\d{4}-\d\d-\d\d$/.test(s) ? Date.parse(s + 'T00:00:00Z') : null; },
     date: function (ms) {
       var other = new Date(ms).getUTCFullYear() !== 2027;
-      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: T.lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short' });
+      var f = fmt[other] = fmt[other] || new Intl.DateTimeFormat(T.lang, { timeZone: 'UTC', year: other ? 'numeric' : undefined, month: /^(ko|ja|zh)/.test(T.lang) ? 'long' : 'short', day: 'numeric', weekday: 'short' });
       return f.format(ms);
     },
     slider: function (label, min, max, step, value, unit) {

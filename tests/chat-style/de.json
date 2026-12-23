@@ -1,0 +1,146 @@
+{
+  "title": "Welcher Chat-Typ bist du?",
+  "desc": "Sagt ein kleiner Punkt schon alles? 8 Fragen zu deiner Persönlichkeit im Chat.",
+  "cite": "Frei nach einer Binghamton-Studie (2016)",
+  "questions": [
+    {
+      "q": "Im Chat ploppt auf: „Heute um 7 was essen?“",
+      "a": [
+        "Ja. Dann bis um 7.",
+        "klingt gut haha",
+        "Ein tanzender Sticker. Sonst nichts.",
+        "uhh / ja / um 7? / wo"
+      ]
+    },
+    {
+      "q": "Du hast eine lange Geschichte zu erzählen",
+      "a": [
+        "Häppchenweise, so wie's mir einfällt",
+        "Alles aufschreiben und als eine ordentliche Nachricht schicken",
+        "Erst mal „ok das wird jetzt länger haha“",
+        "Text ist überbewertet, ich such das passende GIF"
+      ]
+    },
+    {
+      "q": "Du musst jemandem einen Gefallen abschlagen",
+      "a": [
+        "Erst das Heul-Emoji, dann die Erklärung",
+        "ah / an dem Tag / ist's bisschen blöd / sorry",
+        "An dem Tag kann ich nicht. Tut mir leid.",
+        "omg sorry haha da kann ich nicht haha"
+      ]
+    },
+    {
+      "q": "Jemand antwortet „Ok.“ Mit Punkt",
+      "a": [
+        "Sauer? Ich häng sicherheitshalber ein paar Hahas dran",
+        "Ich schick was Süßes, um die Stimmung zu retten",
+        "was / was ist los / bist du sauer? Ich frag direkt",
+        "Was ist falsch daran, einen Satz ordentlich zu beenden?"
+      ]
+    },
+    {
+      "q": "Was sieht man in deinen Chats am häufigsten?",
+      "a": [
+        "Korrekte Rechtschreibung, sogar Großbuchstaben",
+        "Fünf Nachrichten von mir hintereinander",
+        "haha, hahaha, lol",
+        "Emojis und Sticker"
+      ]
+    },
+    {
+      "q": "Du gratulierst zum Geburtstag",
+      "a": [
+        "Drei verschiedene Torten-Emojis hintereinander",
+        "alles gute haha wie ist schon wieder ein jahr um",
+        "Alles Gute zum Geburtstag. Hab einen schönen Tag.",
+        "warte / du hast ja geburtstag / alles gute!! / was machst du heute"
+      ]
+    },
+    {
+      "q": "Große Neuigkeiten in der Gruppe",
+      "a": [
+        "Ich schicke jeden Gedanken, sobald er da ist",
+        "Ich reagiere nur mit einem Emoji",
+        "Ich lese alles und antworte dann in einem Satz",
+        "Ich tippe „HAHAHA“, noch vor allem anderen"
+      ]
+    },
+    {
+      "q": "Du hast dich vertippt",
+      "a": [
+        "„haha was hab ich da getippt“ und weiter geht's",
+        "Löschen und neu schicken",
+        "Keine Zeit, ich tippe schon die nächste",
+        "Ein peinlich berührtes Emoji hinterher"
+      ]
+    }
+  ],
+  "results": {
+    "dot": {
+      "name": "Team Punkt",
+      "tagline": "Nicht sauer. Ich schreibe einfach so.",
+      "desc": "Deine Nachrichten sind echte Sätze, jedes Leerzeichen und jeder Punkt sitzt. In jedem Chat drückst du dich am klarsten aus, und trotzdem wirst du ständig gefragt, ob du sauer bist. Unfair, aber laut Forschung wirken Nachrichten mit Punkt am Ende tatsächlich weniger aufrichtig.",
+      "traits": [
+        "Schickt eine Nachricht, und die ist komplett",
+        "Schickt sie bei Tippfehlern noch mal",
+        "Hört oft: „Bist du sauer?“",
+        "Immer klar bei Uhrzeit und Ort"
+      ],
+      "tip": "Lass bei engen Freundschaften mal nur den letzten Punkt weg. Gleiche Worte, ein paar Grad wärmer."
+    },
+    "lol": {
+      "name": "Haha-Airbag",
+      "tagline": "Jedes Haha hat seinen Job",
+      "desc": "Ein Haha ist bei dir kein Lachen, sondern Polsterung. Es federt Bitten, Absagen und peinliche Stille ab. Steif wird ein Chat mit dir nie. Das Geheimnis: Du tippst es mit komplett unbewegter Miene.",
+      "traits": [
+        "Passt die Haha-Länge der Stimmung an",
+        "Wird bei einem einzelnen „ha“ nervös",
+        "Sagt sanft Nein",
+        "In echt: Pokerface"
+      ],
+      "tip": "Wenn du ein Danke wirklich ernst meinst, lass das Haha weg. Dann kommt es viel stärker an."
+    },
+    "emoji": {
+      "name": "Sticker-Star",
+      "tagline": "Erst spricht der Bären-Sticker",
+      "desc": "Deine Sticker übernehmen das Schauspielern. Für jede Lage steht eine Figur bereit, und kein neues Set entgeht dir. Was in Worten peinlich wäre, wird bei dir niedlich. Nur bei ernsten Gesprächen werden deine Finger etwas langsamer.",
+      "traits": [
+        "Hat für alles ein Stamm-Emoji",
+        "Gibt für gute Sticker auch Geld aus",
+        "Hebt zuverlässig die Stimmung",
+        "Findet lange Texte etwas anstrengend"
+      ],
+      "tip": "Schreib wichtige Verabredungen auch in Worten. Der Bär kann nämlich nicht sagen, wann und wo."
+    },
+    "burst": {
+      "name": "Ping-Gewitter",
+      "tagline": "Fünf Nachrichten, ein Satz",
+      "desc": "Dein Kopf und dein Senden-Button arbeiten synchron. Mit dir zu chatten ist wie nebeneinander auf dem Sofa zu sitzen, nur dass das Handy gegenüber nie aufhört zu vibrieren. Du bist schnell und ehrlich, also genau die richtige Adresse, wenn's eilt.",
+      "traits": [
+        "Macht aus einem Satz viele",
+        "Antwortet schnell",
+        "Fragt bei Neugier sofort nach",
+        "Löst Benachrichtigungs-Lawinen aus"
+      ],
+      "tip": "Spätabends oder bei der Arbeit: erst sammeln, dann einmal senden. Das Handy am anderen Ende sagt danke."
+    }
+  },
+  "basis": "Forschende der Binghamton University berichteten, dass englische Textnachrichten mit Punkt am Ende als weniger aufrichtig bewertet wurden als dieselben Nachrichten ohne Punkt. Bei handgeschriebenen Zetteln zeigte sich dieser Effekt nicht. Dieses Quiz ist von der Studie inspiriert und zum Spaß gemacht. Die vier Typen stammen von uns.",
+  "guide": [
+    {
+      "h": "Warum ein Punkt kühl wirken kann",
+      "p": [
+        "Wenn man sich gegenübersitzt, liefern Mimik und Stimme die Bedeutung mit. In Nachrichten fehlt das alles, also suchen wir die Stimmung in Satzzeichen und Emojis.",
+        "In einem kurzen Chat zeigt schon das Abschicken, dass der Satz zu Ende ist. Ein Punkt, den es nicht gebraucht hätte, kann dann so aussehen, als stecke mehr dahinter."
+      ]
+    },
+    {
+      "h": "Wenn andere anders schreiben",
+      "p": [
+        "Schau, ob die Person immer so schreibt. Wer immer einen Punkt setzt, meint damit nichts Besonderes. Wenn du nur aufhorchst, sobald sich der Stil ändert, klären sich die meisten Missverständnisse von selbst.",
+        "Und wenn du unsicher bist: Fragen oder anrufen geht schneller als rätseln."
+      ]
+    }
+  ]
+}

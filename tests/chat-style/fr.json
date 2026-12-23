@@ -1,0 +1,146 @@
+{
+  "title": "Quel est ton style de textos ?",
+  "desc": "Un petit point peut-il tout dire ? 8 questions pour trouver ta personnalité par message.",
+  "cite": "Inspiré d'une étude de Binghamton (2016)",
+  "questions": [
+    {
+      "q": "Un pote t'écrit : « Resto à 19 h ce soir ? »",
+      "a": [
+        "Oui. À 19 h.",
+        "carrément mdr",
+        "Un sticker qui danse. Rien d'autre.",
+        "ohh / oui / 19 h ? / où ça"
+      ]
+    },
+    {
+      "q": "Tu as une longue histoire à raconter",
+      "a": [
+        "Je l'envoie par morceaux, comme ça me vient",
+        "J'écris tout et j'envoie un seul message bien propre",
+        "Je commence par « bon alors c'est long haha »",
+        "Pas de mots : je cherche le GIF parfait"
+      ]
+    },
+    {
+      "q": "Tu dois refuser un service",
+      "a": [
+        "L'emoji qui pleure d'abord, l'explication après",
+        "ah / ce jour-là / c'est chaud / sorry",
+        "Je ne peux pas ce jour-là. Pardon.",
+        "oh nooon sorry haha je peux pas ce jour-là mdr"
+      ]
+    },
+    {
+      "q": "On te répond « Ok. » avec un point",
+      "a": [
+        "C'est la guerre ? Je rajoute des haha, par sécurité",
+        "J'envoie un truc mignon pour détendre l'ambiance",
+        "quoi / y a quoi / tu fais la tête ? Je demande direct",
+        "Où est le problème ? Une phrase, ça finit par un point"
+      ]
+    },
+    {
+      "q": "Ce qu'on voit le plus dans tes messages ?",
+      "a": [
+        "Une orthographe correcte et des majuscules",
+        "Cinq messages de moi à la suite",
+        "mdr, haha, ptdr",
+        "Des emojis et des stickers"
+      ]
+    },
+    {
+      "q": "Tu souhaites un anniversaire",
+      "a": [
+        "Trois emojis gâteau différents à la suite",
+        "joyeux anniv haha déjà un an, c'est abusé",
+        "Joyeux anniversaire. Passe une belle journée.",
+        "attends / c'est ton anniv / joyeux anniv !! / tu fais quoi"
+      ]
+    },
+    {
+      "q": "Grosse nouvelle dans le groupe WhatsApp",
+      "a": [
+        "J'envoie chaque pensée au moment où elle arrive",
+        "Une réaction emoji et basta",
+        "Je lis tout, puis je réponds en une phrase",
+        "J'écris « MDR » avant toute chose"
+      ]
+    },
+    {
+      "q": "Tu as fait une faute de frappe",
+      "a": [
+        "« mdr la faute » et on passe à autre chose",
+        "Je supprime et je renvoie",
+        "Pas le temps, j'écris déjà la suite",
+        "J'ajoute un emoji gêné"
+      ]
+    }
+  ],
+  "results": {
+    "dot": {
+      "name": "Le Point Final",
+      "tagline": "Je ne fais pas la tête. J'écris comme ça",
+      "desc": "Tes textos sont de vraies phrases, avec chaque espace et chaque point à sa place. Tu es la personne la plus claire de toutes les conversations, et pourtant on te demande sans cesse si tu fais la tête. C'est injuste, mais une étude a bien montré que les textos terminés par un point paraissent moins sincères.",
+      "traits": [
+        "Envoie un seul message, complet",
+        "Le renvoie s'il y a une faute",
+        "Entend souvent « tu fais la tête ? »",
+        "L'heure et le lieu sont toujours clairs"
+      ],
+      "tip": "Avec tes proches, essaie d'enlever juste le dernier point. Mêmes mots, quelques degrés de plus."
+    },
+    "lol": {
+      "name": "Le Bouclier mdr",
+      "tagline": "Chaque mdr a une mission",
+      "desc": "Chez toi, mdr n'est pas un rire. C'est un coussin. Il amortit les services à demander, les refus et les blancs gênants. Avec toi, la conversation n'est jamais coincée. Le secret, c'est que tu l'écris sans bouger un sourcil.",
+      "traits": [
+        "Dose ses haha selon l'ambiance",
+        "Panique devant un simple « ha »",
+        "Dit non en douceur",
+        "Visage impassible dans la vraie vie"
+      ],
+      "tip": "Quand ton merci vient vraiment du cœur, enlève le mdr. Il touchera beaucoup plus."
+    },
+    "emoji": {
+      "name": "La Star du Sticker",
+      "tagline": "Le nounours parle avant moi",
+      "desc": "Tes stickers jouent la comédie à ta place. Tu as un personnage prêt pour chaque situation et tu ne rates jamais un nouveau pack. Ce qui serait gênant avec des mots devient mignon, même si les discussions sérieuses ralentissent un peu tes doigts.",
+      "traits": [
+        "A un emoji attitré pour tout",
+        "Paie volontiers pour un bon pack de stickers",
+        "Sait détendre l'ambiance",
+        "Trouve les longs messages un peu lourds"
+      ],
+      "tip": "Pour les rendez-vous importants, ajoute des mots. Le nounours ne sait dire ni où ni quand."
+    },
+    "burst": {
+      "name": "La Rafale",
+      "tagline": "Cinq bulles, une phrase",
+      "desc": "Chez toi, la pensée et le bouton Envoyer partent en même temps. Discuter avec toi, c'est comme papoter côte à côte, sauf que le téléphone d'en face n'arrête pas de vibrer. Rapidité et franchise : en cas d'urgence, c'est à toi qu'il faut écrire.",
+      "traits": [
+        "Découpe une phrase en plusieurs messages",
+        "Répond vite",
+        "Demande direct quand ça l'intrigue",
+        "Déclenche des notifs en chaîne"
+      ],
+      "tip": "Tard le soir ou au boulot, regroupe tout et envoie une seule fois. Les notifs d'en face te diront merci."
+    }
+  },
+  "basis": "Des chercheurs de l'université de Binghamton ont rapporté que des textos en anglais terminés par un point étaient jugés moins sincères que les mêmes messages sans point. Les mots écrits à la main ne montraient pas cet effet. Ce quiz s'inspire de cette étude et a été fait pour s'amuser. Les quatre profils sont de nous.",
+  "guide": [
+    {
+      "h": "Pourquoi un point peut jeter un froid",
+      "p": [
+        "En face à face, ton visage et ta voix complètent le sens. Un texto n'a rien de tout ça, alors on cherche l'humeur dans la ponctuation et les emojis.",
+        "Dans un échange court, le simple fait d'envoyer le message montre déjà que la phrase est finie. Un point dont on pouvait se passer peut donner l'impression de cacher autre chose."
+      ]
+    },
+    {
+      "h": "S'entendre avec un autre style",
+      "p": [
+        "Regarde si la personne écrit toujours comme ça. Le point de quelqu'un qui en met partout ne veut rien dire de spécial. Ne te pose des questions que quand le style change : ça évite la plupart des malentendus.",
+        "En cas de doute, demander ou appeler va plus vite que deviner."
+      ]
+    }
+  ]
+}

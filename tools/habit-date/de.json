@@ -1,0 +1,45 @@
+{
+  "title": "Wann sitzt meine Gewohnheit?",
+  "desc": "Gib dein Startdatum ein und sieh, wann eine neue Gewohnheit voraussichtlich von allein läuft.",
+  "cite": "Nach einer UCL-Studie zu Gewohnheiten (2010)",
+  "t": {
+    "habit": "Deine Wunsch-Gewohnheit",
+    "ph": "z. B. jeden Tag ein Glas Wasser",
+    "start": "Startdatum",
+    "go": "Datum anzeigen",
+    "need": "Bitte wähle ein Startdatum",
+    "main": "Deine Gewohnheit könnte sitzen bis",
+    "d3": "Das Tag-3-Tief",
+    "d18": "Die Schnellen",
+    "d66": "Typisch",
+    "d254": "Die Gemütlichen",
+    "dn": "Tag {n}",
+    "prog": "Heute ist Tag {n}, das sind {p} % von 66",
+    "before": "Tage bis zum Start: {n}",
+    "done": "Tag 66 liegt hinter dir. Läuft es schon von allein?",
+    "share": "{habit}: Das könnte bei mir bis {date} sitzen. Und bei dir?",
+    "def": "Meine neue Gewohnheit"
+  },
+  "basis": "Ein Team des University College London bat 96 Personen, sich eine neue gesunde Verhaltensweise auszusuchen und sie 12 Wochen lang täglich umzusetzen. Im Median dauerte es 66 Tage, bis sie automatisch ablief, mit einer großen Spanne von 18 bis 254 Tagen. Die 254 Tage sind eine Hochrechnung über das Studienende hinaus. Dieser Rechner macht aus den Zahlen Kalendertage. Wie es bei dir läuft, kann er nicht garantieren.",
+  "guide": [
+    {
+      "h": "Ein Tag Pause ist nicht das Ende",
+      "p": [
+        "In derselben Studie hat ein einzelner ausgelassener Tag die Gewohnheitsbildung nicht ernsthaft beeinträchtigt. Fällt das Training am 4. Januar aus, mach es am 5. Januar. Wer allerdings oft aussetzte, schaffte es nicht, die Gewohnheit aufzubauen."
+      ]
+    },
+    {
+      "h": "So bleibt sie leichter hängen",
+      "p": [
+        "Häng sie an etwas, das du ohnehin jeden Tag machst. Die Teilnehmenden verknüpften das neue Verhalten mit einem Auslöser, der einmal am Tag vorkommt, etwa „nach dem Mittagessen“.",
+        "Fang lächerlich klein an. Ein Glas Wasser oder ein Liegestütz reicht. Erst täglich, dann groß."
+      ]
+    },
+    {
+      "h": "Und was ist mit den 21 Tagen?",
+      "p": [
+        "„Es dauert 21 Tage“ hört man überall, aber es passt nicht zu den Zahlen dieser Studie. Wenn es nach drei Wochen noch schwerfällt, ist das normal und kein Mangel an Willenskraft."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "title": "Tu es du matin ou du soir ?",
+  "desc": "Alouette ou hibou ? 8 questions pour trouver le rythme de tes journées.",
+  "cite": "Inspiré d'une étude classique (1976)",
+  "questions": [
+    {
+      "q": "Rien de prévu : à quelle heure ouvres-tu l'œil ?",
+      "a": [
+        "Avant 7 h",
+        "Entre 7 h et 9 h",
+        "Entre 9 h et 11 h",
+        "Pas avant 11 h"
+      ]
+    },
+    {
+      "q": "Le réveil sonne…",
+      "a": [
+        "J'ai déjà les yeux ouverts",
+        "Je me lève tout de suite",
+        "Je le repousse deux ou trois fois",
+        "Je ne me souviens pas de l'avoir éteint"
+      ]
+    },
+    {
+      "q": "Ton cerveau est au top…",
+      "a": [
+        "Après 22 h",
+        "Du coucher du soleil jusqu'en soirée",
+        "Vers midi",
+        "Le matin"
+      ]
+    },
+    {
+      "q": "Un petit-déj, 30 minutes après le réveil ?",
+      "a": [
+        "Oh oui, la totale",
+        "Un truc léger",
+        "Juste un café",
+        "Rien que l'odeur, c'est trop"
+      ]
+    },
+    {
+      "q": "Toi, à 23 h",
+      "a": [
+        "La journée commence à peine",
+        "Encore en pleine forme",
+        "Les premiers bâillements",
+        "Déjà au pays des rêves"
+      ]
+    },
+    {
+      "q": "S'il fallait faire du sport, le plus facile serait…",
+      "a": [
+        "Tôt le matin, avant le boulot",
+        "Vers midi",
+        "Le soir, après le boulot",
+        "Tard la nuit, quand tout le monde dort"
+      ]
+    },
+    {
+      "q": "Les jours off, tu te lèves combien de temps plus tard ?",
+      "a": [
+        "Plus de trois heures",
+        "Deux ou trois heures",
+        "Environ une heure",
+        "À peu près pareil"
+      ]
+    },
+    {
+      "q": "On te cale une réunion à 8 h",
+      "a": [
+        "Parfait. Comme ça, c'est réglé",
+        "Un peu tôt, mais ça va",
+        "Il me faudra deux cafés",
+        "Seul mon corps sera présent"
+      ]
+    }
+  ],
+  "results": {
+    "lark": {
+      "name": "L'Alouette de l'Aube",
+      "tagline": "Debout avant le soleil",
+      "desc": "Ta journée est déjà bien lancée quand les autres sont encore sous la couette. Tu as l'esprit le plus vif le matin et tu boucles l'essentiel avant midi. Le prix à payer : à chaque soirée qui s'éternise, c'est toi qui piques du nez en premier.",
+      "traits": [
+        "Ouvre l'œil avant le réveil",
+        "Se concentre mieux le matin",
+        "Aime vraiment le petit-déj",
+        "S'éteint vers 23 h"
+      ],
+      "tip": "Mets le travail important le matin et garde des soirées légères."
+    },
+    "noon": {
+      "name": "Le Tournesol de Midi",
+      "tagline": "Tant qu'il fait jour, tout va bien",
+      "desc": "Ni trop tôt ni trop tard : tu brilles en pleine journée. Tu fais partie des rares personnes capables de s'accorder avec les alouettes comme avec les hiboux. Quand ton équilibre se dérègle, c'est en général la faute d'une grasse mat' du week-end.",
+      "traits": [
+        "S'adapte à presque tous les horaires",
+        "Pic d'activité vers midi",
+        "Prend un petit-déj léger",
+        "Met des jours à se remettre d'une nuit blanche"
+      ],
+      "tip": "Le week-end, essaie de te lever à une heure près comme en semaine."
+    },
+    "dusk": {
+      "name": "Le Chat du Crépuscule",
+      "tagline": "Le soleil se couche, mes yeux s'ouvrent",
+      "desc": "Tu prends le matin en douceur et tu accélères en fin d'après-midi. Injustice totale : tu es au mieux de ta forme pile quand le travail se termine. Le soir, ta concentration est dure à battre.",
+      "traits": [
+        "Repousse le réveil deux ou trois fois",
+        "Survit au matin grâce au café",
+        "A ses idées le soir",
+        "Fait la grasse mat' les jours off"
+      ],
+      "tip": "Le matin, fais les tâches simples et garde le travail de fond pour la fin d'après-midi."
+    },
+    "owl": {
+      "name": "Le Hibou de Minuit",
+      "tagline": "Je démarre quand le monde se tait",
+      "desc": "Tu as les idées les plus claires quand tout le monde dort. L'inspiration et la concentration arrivent toutes les deux la nuit. Le problème, c'est que le monde tourne à l'heure du matin. Ce n'est pas de la paresse. Ton horloge est juste réglée autrement.",
+      "traits": [
+        "Les idées claires la nuit",
+        "En réunion du matin, seul le corps est là",
+        "Gros écart entre jours de boulot et jours off",
+        "Ne supporte pas l'odeur du petit-déj"
+      ],
+      "tip": "Si tu dois te lever plus tôt, décale ton réveil de 15 minutes par jour seulement. C'est plus facile qu'un grand saut."
+    }
+  },
+  "basis": "En 1976, Horne et Östberg ont publié un auto-questionnaire qui classe les gens en types du matin, intermédiaire et du soir, et l'ont comparé à la température corporelle des participants. Les types du matin atteignaient leur pic quotidien de température significativement plus tôt que les types du soir. Ce quiz reprend l'idée, mais les questions et les quatre profils sont de nous, pour s'amuser. Il ne remplace ni le questionnaire original ni un avis médical.",
+  "guide": [
+    {
+      "h": "Juste une question de volonté ?",
+      "p": [
+        "Dans l'étude ci-dessus, la durée de sommeil ne différait pas significativement entre les types du matin et du soir. Ce qui changeait, c'était l'heure du coucher et du lever. Se lever tard ne veut pas forcément dire dormir plus.",
+        "L'âge et le quotidien peuvent aussi décaler ton rythme : prends donc ce résultat comme une photo de toi en ce moment."
+      ]
+    },
+    {
+      "h": "Mets ton rythme au boulot",
+      "p": [
+        "Pendant une semaine, note le moment de la journée où ta concentration était la meilleure. Ces notes t'en diront plus que n'importe quel quiz.",
+        "Fais les choses difficiles à ce moment-là et laisse les tâches simples, comme trier tes mails, pour le reste du temps. La même journée te fatiguera moins.",
+        "Si le sommeil te complique la vie au quotidien, parles-en à un professionnel de santé plutôt que de te fier à un quiz."
+      ]
+    }
+  ]
+}

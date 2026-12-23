@@ -1,0 +1,163 @@
+{
+  "title": "Bonnes résolutions : quel est ton profil ?",
+  "desc": "Qui seras-tu le 1er janvier ? 10 questions pour cerner ta personnalité face aux bonnes résolutions.",
+  "cite": "Avec les infos d'une étude de l'UCL (2010)",
+  "questions": [
+    {
+      "q": "31 décembre, 23 h 50. Que fais-tu ?",
+      "a": [
+        "J'écris 10 objectifs sur la première page d'un agenda tout neuf",
+        "Je relis une dernière fois mon tableau d'objectifs trimestriels",
+        "Comme d'habitude, avec un œil sur le compte à rebours",
+        "Je dors déjà. La nouvelle année sera encore là demain matin"
+      ]
+    },
+    {
+      "q": "La salle de sport casse les prix en janvier",
+      "a": [
+        "Un an, est-ce que ça vaut le coup ? Je calcule d'abord le prix par mois",
+        "Trop tard : j'y allais déjà en décembre",
+        "C'est un signe du destin. Douze mois, payés d'un coup",
+        "On verra en mars, quand il y aura moins de monde"
+      ]
+    },
+    {
+      "q": "« Et toi, tes objectifs pour cette année ? »",
+      "a": [
+        "« Euh… la santé ? » Et je change de sujet",
+        "Langues, sport, lecture, un diplôme, des économies… J'en parle depuis dix minutes",
+        "« Bof, rien de spécial. » En vrai, j'en ai un bien en tête",
+        "Je sors ma liste d'objectifs, bien rangée"
+      ]
+    },
+    {
+      "q": "Ton nouvel agenda, il en est où ?",
+      "a": [
+        "Janvier déborde. À partir de février, c'est immaculé",
+        "Onglets de couleur et légende maison, tout est prêt",
+        "Une ligne par jour. Rien de fou, mais jamais un oubli",
+        "Encore sous plastique"
+      ]
+    },
+    {
+      "q": "4 janvier. Hier, tu as séché le sport",
+      "a": [
+        "J'y vais aujourd'hui, et voilà",
+        "C'est fichu. Je reprends le 1er février",
+        "Je réajuste l'objectif de la semaine dans mon plan",
+        "Attends, il fallait faire du sport… ?"
+      ]
+    },
+    {
+      "q": "Tu veux apprendre un nouveau truc. Tu commences par…",
+      "a": [
+        "Un tableau comparatif des cours et des avis",
+        "Acheter tout l'équipement",
+        "Lancer une vidéo gratuite et essayer",
+        "L'ajouter à ma liste « un jour, peut-être »"
+      ]
+    },
+    {
+      "q": "Et tes objectifs de l'an dernier ?",
+      "a": [
+        "Aucun souvenir de ce que c'était",
+        "Je peux te donner mon taux de réussite en chiffres",
+        "Mon moi de janvier était vraiment grandiose",
+        "Je n'en ai parlé à personne, mais j'ai presque tout fait"
+      ]
+    },
+    {
+      "q": "On t'invite à un défi « debout à 6 h »",
+      "a": [
+        "J'ai déjà choisi l'angle de ma photo-preuve. Je commence demain",
+        "Je me lève déjà à cette heure-là. C'était un défi ?",
+        "Je vérifie d'abord si ça colle avec mon rythme de sommeil",
+        "Je coupe les notifs et je quitte le groupe en douce"
+      ]
+    },
+    {
+      "q": "Pour moi, un « plan », c'est…",
+      "a": [
+        "Surtout amusant au moment où je le fais",
+        "Ce qui me met le feu",
+        "Un truc que je fais, sans l'annoncer",
+        "Un truc dont je me passe très bien"
+      ]
+    },
+    {
+      "q": "Ton toi de décembre a un mot pour ton toi de janvier",
+      "a": [
+        "« Continue comme ça, c'est tout »",
+        "« Ça va durer trois jours, ton truc »",
+        "« Détends-toi. Tout s'est bien fini quand même »",
+        "« Lâche tes tableaux et commence »"
+      ]
+    }
+  ],
+  "results": {
+    "fire": {
+      "name": "Le Feu de Paille",
+      "tagline": "Personne ne démarre plus fort que moi",
+      "desc": "Le 1er janvier, personne ne brûle plus fort que toi. Dix objectifs, l'équipement complet, les photos-preuves déjà prévues. Seul hic : la flamme s'éteint discrètement vers le 4 janvier. Pas grave. Prends cent fois par an une résolution de trois jours, et tu en auras couvert 300.",
+      "traits": [
+        "Clique très vite sur « Payer »",
+        "Vit pour le frisson du départ",
+        "Sa phrase fétiche : « Je reprends le mois prochain »",
+        "Abandonne vite, revient aussi vite"
+      ],
+      "tip": "Passe de dix objectifs à un seul. Même feu, mais avec tout le bois au même endroit."
+    },
+    "excel": {
+      "name": "L'Architecte Excel",
+      "tagline": "Le plan est fini, donc c'est fait à 90 %",
+      "desc": "Ta nouvelle année commence dans un tableau. Objectifs par trimestre, quotas par semaine, code couleur : pas une case vide. Le souci, c'est que le tableau est si parfait qu'il ne reste plus beaucoup de temps pour passer à l'action. Chez toi, planifier est presque un loisir à part entière.",
+      "traits": [
+        "Ne paie jamais sans tableau comparatif",
+        "Donne ses progrès en pourcentage",
+        "Quand le plan déraille, corrige le plan",
+        "Plus de papeterie que de matériel de sport"
+      ],
+      "tip": "Attaque la première ligne avant d'avoir fini le tableau. Un plan inachevé, ça roule quand même."
+    },
+    "turtle": {
+      "name": "La Force Tranquille",
+      "tagline": "Je n'ai rien dit. J'ai tout fait",
+      "desc": "Le Nouvel An ne change pas grand-chose pour toi : tu continues simplement ce que tu faisais déjà. Pas de grande annonce, pas de photo-preuve, et pourtant, en décembre, c'est toi qui as tout bouclé sans bruit. Ton entourage trouve ça parfois un peu flippant.",
+      "traits": [
+        "Ne parle à personne de ses objectifs",
+        "Rate un jour, reprend le lendemain",
+        "Relève des défis sans savoir que c'en est",
+        "Peste contre la foule de janvier à la salle"
+      ],
+      "tip": "Tu as le droit de te vanter de temps en temps. Si personne ne sait, personne ne peut te féliciter."
+    },
+    "sofa": {
+      "name": "Demain, Promis",
+      "tagline": "Mon plan, c'est de ne pas en avoir",
+      "desc": "Ta seule bonne résolution : ne pas en prendre. Pendant que les autres remplissent leur agenda, tu remontes le plaid. Sans objectif à rater, tu restes zen toute l'année. Et, surprise, en décembre, c'est souvent toi la personne la moins épuisée.",
+      "traits": [
+        "Garde son agenda bien à l'abri sous plastique",
+        "« On verra en mars »",
+        "Quitte les groupes de défis en silence",
+        "Niveau de stress : bas"
+      ],
+      "tip": "Choisis une seule chose, et minuscule. Un truc faisable sans sortir du plaid."
+    }
+  },
+  "basis": "Les quatre profils, on les a inventés pour s'amuser. Les infos sur les habitudes ci-dessous s'appuient sur une étude de l'University College London sur la formation des habitudes. Ceci n'est ni un test de personnalité ni un diagnostic.",
+  "guide": [
+    {
+      "h": "Ce qui marche pour tout le monde",
+      "p": [
+        "Dans cette étude, il fallait 66 jours (valeur médiane) pour qu'une nouvelle habitude devienne naturelle, avec des écarts allant de 18 à 254 jours. Caler au bout de trois jours ou tout boucler sans bruit : les deux sont parfaitement normaux.",
+        "Rater un jour ne gênait pas sérieusement la formation de l'habitude. Si tu sautes le 4 janvier, reprends le 5 janvier, pas le 1er février."
+      ]
+    },
+    {
+      "h": "Par où commencer, selon ton profil",
+      "p": [
+        "Si tu démarres en flammes, garde un seul objectif. Si tu adores planifier, fais la première ligne avant de finir le tableau. Si tu tiens déjà le rythme, ajoute juste une chose. Si tu laisses ça à ton toi de l'an prochain, choisis un truc faisable sous le plaid."
+      ]
+    }
+  ]
+}

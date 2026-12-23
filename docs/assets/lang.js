@@ -11,7 +11,9 @@
   if (!want) {
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
     for (var i = 0; i < list.length && !want; i++) {
-      var code = String(list[i]).toLowerCase().slice(0, 2);
+      var tag = String(list[i]).toLowerCase();
+      // Taiwan, Hong Kong and Macau read Traditional Chinese; every other zh-* gets Simplified.
+      var code = /^zh-(tw|hk|mo|hant)/.test(tag) ? 'zh-tw' : tag.slice(0, 2);
       if (L.alt[code]) want = code;
     }
     if (!want) want = L.fallback;

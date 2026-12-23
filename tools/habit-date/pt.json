@@ -1,0 +1,45 @@
+{
+  "title": "Quando meu hábito vai pegar?",
+  "desc": "Coloque a data de início e veja quando um novo hábito deve começar a ficar automático.",
+  "cite": "Com base em estudo da UCL (2010)",
+  "t": {
+    "habit": "O hábito que você quer",
+    "ph": "ex.: um copo d'água por dia",
+    "start": "Data de início",
+    "go": "Ver minha data",
+    "need": "Escolha uma data de início",
+    "main": "Seu hábito pode pegar até",
+    "d3": "O desânimo do 3º dia",
+    "d18": "Quem pega rápido",
+    "d66": "O típico",
+    "d254": "Devagar e sempre",
+    "dn": "dia {n}",
+    "prog": "Hoje é o dia {n}: {p}% do caminho até o 66",
+    "before": "Dias até começar: {n}",
+    "done": "Você já passou do dia 66. Já ficou automático?",
+    "share": "{habit}: meu hábito pode pegar até {date}. E o seu?",
+    "def": "Meu novo hábito"
+  },
+  "basis": "Uma equipe da University College London pediu a 96 pessoas que escolhessem um novo comportamento saudável e o fizessem todos os dias por 12 semanas. A mediana de tempo para ele ficar automático foi de 66 dias, com uma variação ampla, de 18 a 254 dias. O número de 254 dias é uma projeção para além do fim do estudo. Esta calculadora transforma esses números em datas. Ela não garante o seu resultado.",
+  "guide": [
+    {
+      "h": "Falhar um dia não é o fim",
+      "p": [
+        "No mesmo estudo, perder um único dia não atrapalhou seriamente a formação do hábito. Se você faltar ao treino em 4 de janeiro, treine no dia 5. Já quem falhava com frequência não conseguiu criar o hábito."
+      ]
+    },
+    {
+      "h": "Como ajudar o hábito a pegar",
+      "p": [
+        "Grude o hábito em algo que você já faz todo dia. Os participantes ligaram o novo comportamento a um gatilho que acontece uma vez por dia, como \"depois do almoço\".",
+        "Comece com algo tão pequeno que dê até vontade de rir. Um copo d'água ou uma flexão já basta. Fazer todo dia vem antes de fazer muito."
+      ]
+    },
+    {
+      "h": "E os famosos 21 dias?",
+      "p": [
+        "\"Leva 21 dias\" é repetido por toda parte, mas não bate com os números deste estudo. Se depois de três semanas ainda estiver difícil, isso é normal, não é falta de força de vontade."
+      ]
+    }
+  ]
+}

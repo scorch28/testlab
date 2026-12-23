@@ -70,7 +70,7 @@ function validate(t) {
   if (t.bands) {
     if (t.bands.some(([, k]) => !t.results[k]) || t.bands.at(-1)[0] > 0) fail('bands must name known results and end at 0');
     if (t.answers.flat().some((n) => !Number.isFinite(n))) fail('answers must be numbers when bands are used');
-  } else t.answers.forEach((row, i) => row.forEach((r) => { if (!t.results[r]) fail(`answers[${i}] points to unknown result "${r}"`); }));
+  } else t.answers.forEach((row, i) => row.forEach((r) => { if (!t.results[r.replace(/!$/, '')]) fail(`answers[${i}] points to unknown result "${r}"`); }));
   if (keys.some((k) => t.results[k].good)) keys.forEach((k) => ['good', 'bad'].forEach((f) => { if (!t.results[t.results[k][f]]) fail(`result ${k}.${f} is unknown`); }));
   for (const l of t.langs) {
     const x = t.text[l];
@@ -141,7 +141,7 @@ ${scripts}
 
 // ---------- shared blocks ----------
 const citeLine = (c, lang) => `<p class="cite"><a href="#src">※ ${esc(c.text[lang].cite)}</a></p>`;
-const sourceBox = (c, lang) => `<div class="src" id="src"><b>${UI[lang].src}</b><p>${esc(c.text[lang].basis)}</p>${c.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div>`;
+const sourceBox = (c, lang) => `<div class="src" id="src"><b>${UI[lang].src}</b><p>${esc(c.text[lang].basis)}</p>${(c.text[lang].sources || c.sources).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div>`;
 const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
 ${sourceBox(c, lang)}</div>`;
 function othersList(slug, lang) {
@@ -198,6 +198,26 @@ ${readCard(t, lang)}`,
   }));
 }
 
+// ---------- gear ----------
+// Optional tests/<slug>/gear.<lang>.json: what to wear or buy, per result. An item may carry a `link`
+// (affiliate). As soon as one does, `ad` (the paid-link notice) is required and shown above the items.
+function gearBox(t, lang, key) {
+  const f = path.join(ROOT, 'tests', t.slug, `gear.${lang}.json`);
+  if (!fs.existsSync(f)) return '';
+  const g = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const set = g.sets[key];
+  if (!set) return '';
+  const paid = set.items.some((i) => i.link);
+  if (paid && !g.ad) throw new Error(`[${t.slug}] gear.${lang}.json has links but no "ad" notice`);
+  const item = (i) => {
+    const inner = `<span>${i.e}</span><div><b>${esc(i.name)}</b><small>${esc(i.why)}</small></div>`;
+    return i.link ? `<a href="${esc(i.link)}" target="_blank" rel="sponsored nofollow noopener">${inner}</a>` : `<div>${inner}</div>`;
+  };
+  return `<h2>${esc(g.title)}</h2>${paid ? `<p class="ad">${esc(g.ad)}</p>` : ''}
+<h3>${esc(set.h)}</h3><div class="gear">${set.items.map(item).join('')}</div>
+${g.seasons ? `<h3>${esc(g.seasonsTitle)}</h3><div class="gear">${g.seasons.map((s) => item({ e: s.e, name: s.h, why: s.t })).join('')}</div>` : ''}`;
+}
+
 // ---------- result pages ----------
 function resultPage(t, lang, key) {
   const x = t.text[lang];
@@ -231,6 +251,7 @@ function resultPage(t, lang, key) {
 <div class="tip">${esc(r.tip)}</div>
 ${r.good ? `<h2>${u.match}</h2>
 <div class="pair">${pair(u.good, r.good)}${pair(u.bad, r.bad)}</div>` : ''}
+${gearBox(t, lang, key)}
 <div class="share">
 <button class="btn" id="share" type="button">${u.share}</button>
 <button class="btn line" id="copy" type="button">${u.copy}</button>
@@ -274,7 +295,7 @@ ${citeLine(c, lang)}
 ${othersList(c.slug, lang)}
 </div>
 ${readCard(c, lang)}`,
-    scripts: `<script>window.TOOL=${json({ lang, t: x.t, data: { holidays: c.holidays } })};window.SHARE=${json({ url: abs(lang, rel), title: x.title, text: x.desc, copied: u.copied })}</script>
+    scripts: `<script>window.TOOL=${json({ lang, t: x.t, data: { holidays: x.holidays || c.holidays, workdays: x.workdays, regions: x.regions } })};window.SHARE=${json({ url: abs(lang, rel), title: x.title, text: x.desc, copied: u.copied })}</script>
 <script>${inline('tool.js')}</script>
 <script>${app}</script>
 <script>${inline('share.js')}</script>`,
@@ -298,22 +319,33 @@ function docPage(name, lang) {
 // ---------- images ----------
 const font = (pkg, file) => pathToFileURL(path.join(ROOT, 'node_modules', pkg, 'dist/web/variable/woff2', file)).href;
 
+// Fonts per language for rendered images. Pretendard covers Latin and Korean.
+const cssImport = (pkg) => `@import url("${pathToFileURL(path.join(ROOT, 'node_modules/@fontsource-variable', pkg, 'index.css')).href}");`;
+const FONTS = {
+  ja: { family: 'PJ,P' },
+  zh: { family: '"Noto Sans SC Variable",P', css: cssImport('noto-sans-sc') },
+  'zh-tw': { family: '"Noto Sans TC Variable",P', css: cssImport('noto-sans-tc') },
+  hi: { family: 'P,"Noto Sans Devanagari Variable"', css: cssImport('noto-sans-devanagari') },
+};
+const CJK = ['ko', 'ja', 'zh', 'zh-tw'];
+
 function cardHtml({ lang, w, h, bg, color, kicker, emoji, name, tagline, traits, foot }) {
   const tall = h > w * 1.4;
   const wide = w > h * 1.4;
   const u = wide ? h / 630 : w / 1080; // scale unit
   const px = (n) => `${Math.round(n * u)}px`;
-  const long = [...name].length > (lang === 'en' ? 18 : 9); // shrink long names so they fit two lines
+  const long = [...name].length > (CJK.includes(lang) ? 9 : 18); // shrink long names so they fit two lines
   const nameSize = (wide ? 64 : 88) * (long ? 0.82 : 1);
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
+${FONTS[lang]?.css || ''}
 @font-face{font-family:P;src:url("${font('pretendard', 'PretendardVariable.woff2')}") format("woff2");font-weight:100 900}
 @font-face{font-family:PJ;src:url("${font('pretendard-jp', 'PretendardJPVariable.woff2')}") format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:${w}px;height:${h}px;background:${bg};font-family:${lang === 'ja' ? 'PJ,P' : 'P'},sans-serif;color:#1c1c1e;display:flex;align-items:center;justify-content:center;${lang === 'ja' ? 'line-break:strict;word-break:auto-phrase' : 'word-break:keep-all'};overflow:hidden}
+body{width:${w}px;height:${h}px;background:${bg};font-family:${FONTS[lang]?.family || 'P'},sans-serif;color:#1c1c1e;display:flex;align-items:center;justify-content:center;${lang === 'ja' ? 'line-break:strict;word-break:auto-phrase' : lang.startsWith('zh') ? 'line-break:strict' : lang === 'ko' ? 'word-break:keep-all' : 'overflow-wrap:break-word;hyphens:auto'};overflow:hidden}
 .c{width:${wide ? px(1080) : px(920)};${wide ? `height:${px(510)};display:flex;align-items:center;gap:${px(48)};padding:${px(48)} ${px(56)};` : `padding:${px(tall ? 90 : 64)} ${px(64)};text-align:center;`}background:#fff;border-radius:${px(56)};box-shadow:0 ${px(20)} ${px(60)} rgba(0,0,0,.08)}
 .k{display:inline-block;font-size:${px(wide ? 24 : 34)};font-weight:700;color:${color};background:${bg};padding:${px(10)} ${px(26)};border-radius:999px}
 .e{font-size:${px(wide ? 190 : tall ? 260 : 200)};line-height:1.15;${wide ? 'flex:none' : `margin-top:${px(tall ? 56 : 28)}`}}
-.n{font-size:${px(nameSize)};font-weight:900;letter-spacing:-.03em;line-height:1.2;margin-top:${px(wide ? 18 : 20)};text-wrap:balance}
+.n{font-size:${px(nameSize)};font-weight:900;letter-spacing:${lang === 'hi' ? 0 : '-.03em'};line-height:${lang === 'hi' ? 1.35 : 1.2};margin-top:${px(wide ? 18 : 20)};text-wrap:balance}
 .t{font-size:${px(wide ? 30 : 40)};font-weight:600;color:#6b6b70;margin-top:${px(14)};line-height:1.4;text-wrap:balance}
 .l{list-style:none;margin-top:${px(52)};text-align:left}
 .l li{font-size:${px(38)};font-weight:600;background:#f5f5f7;border-radius:${px(24)};padding:${px(26)} ${px(34)};margin-top:${px(18)};line-height:1.35}
@@ -333,40 +365,46 @@ ${wide ? '</div>' : ''}</div>
 async function images() {
   const { chromium } = createRequire(import.meta.url)('playwright');
   const browser = await chromium.launch();
-  const pg = await (await browser.newContext({ deviceScaleFactor: 1 })).newPage();
-  const tmp = path.join(os.tmpdir(), `testlab-card-${process.pid}.html`);
-  const shot = async (rel, opts) => {
-    await pg.setViewportSize({ width: opts.w, height: opts.h });
-    fs.writeFileSync(tmp, cardHtml(opts));
-    await pg.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
-    await pg.evaluate(() => document.fonts.ready);
-    const p = path.join(OUT, rel);
-    fs.mkdirSync(path.dirname(p), { recursive: true });
-    await pg.screenshot({ path: p });
-  };
+  const jobs = [];
+  const shot = (rel, opts) => jobs.push([rel, opts]);
   const sizes = { og: [1200, 630], sq: [1080, 1080], story: [1080, 1920] };
   for (const lang of LANGS) {
     const s = site.langs[lang];
-    await shot(`assets/og-${lang}.png`, { lang, w: 1200, h: 630, bg: '#fff1ee', color: '#ff5a5f', kicker: host, emoji: '🎁', name: s.name, tagline: s.tagline, foot: '' });
+    shot(`assets/og-${lang}.png`, { lang, w: 1200, h: 630, bg: '#fff1ee', color: '#ff5a5f', kicker: host, emoji: '🎁', name: s.name, tagline: s.tagline, foot: '' });
   }
   for (const t of tests) for (const lang of t.langs) {
     const x = t.text[lang];
     const common = { lang, bg: t.bg, color: t.color };
     const dir = `${pre(lang)}${t.slug}/img`;
-    await shot(`${dir}/cover-og.png`, { ...common, w: 1200, h: 630, kicker: `※ ${x.cite}`, emoji: t.emoji, name: x.title, tagline: x.desc, foot: host });
+    shot(`${dir}/cover-og.png`, { ...common, w: 1200, h: 630, kicker: `※ ${x.cite}`, emoji: t.emoji, name: x.title, tagline: x.desc, foot: host });
     for (const key of t.order) {
       const r = x.results[key];
       for (const [kind, [w, h]] of Object.entries(sizes)) {
-        await shot(`${dir}/${key}-${kind}.png`, { ...common, w, h, kicker: x.title, emoji: t.results[key].emoji, name: r.name, tagline: r.tagline, traits: r.traits, foot: `${host}/${t.slug}` });
+        shot(`${dir}/${key}-${kind}.png`, { ...common, w, h, kicker: x.title, emoji: t.results[key].emoji, name: r.name, tagline: r.tagline, traits: r.traits, foot: `${host}/${t.slug}` });
       }
     }
   }
   for (const c of tools) for (const lang of c.langs) {
     const x = c.text[lang];
-    await shot(`${pre(lang)}${c.slug}/img/cover-og.png`, { lang, bg: c.bg, color: c.color, w: 1200, h: 630, kicker: `※ ${x.cite}`, emoji: c.emoji, name: x.title, tagline: x.desc, foot: host });
+    shot(`${pre(lang)}${c.slug}/img/cover-og.png`, { lang, bg: c.bg, color: c.color, w: 1200, h: 630, kicker: `※ ${x.cite}`, emoji: c.emoji, name: x.title, tagline: x.desc, foot: host });
   }
+  const worker = async (n) => {
+    const pg = await (await browser.newContext({ deviceScaleFactor: 1 })).newPage();
+    const tmp = path.join(os.tmpdir(), `testlab-card-${process.pid}-${n}.html`);
+    for (let job; (job = jobs.shift());) {
+      const [rel, opts] = job;
+      await pg.setViewportSize({ width: opts.w, height: opts.h });
+      fs.writeFileSync(tmp, cardHtml(opts));
+      await pg.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
+      await pg.evaluate(() => document.fonts.ready);
+      const p = path.join(OUT, rel);
+      fs.mkdirSync(path.dirname(p), { recursive: true });
+      await pg.screenshot({ path: p });
+    }
+    fs.rmSync(tmp, { force: true });
+  };
+  await Promise.all(Array.from({ length: Math.min(6, os.availableParallelism()) }, (_, n) => worker(n)));
   await browser.close();
-  fs.rmSync(tmp, { force: true });
 }
 
 // ---------- run ----------

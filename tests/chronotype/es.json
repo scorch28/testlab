@@ -1,0 +1,147 @@
+{
+  "title": "¿Madrugas o trasnochas?",
+  "desc": "¿Alondra o búho? 8 preguntas para descubrir el ritmo de tu día.",
+  "cite": "Idea de un estudio clásico del sueño (1976)",
+  "questions": [
+    {
+      "q": "Sin ningún plan, ¿a qué hora te despiertas por tu cuenta?",
+      "a": [
+        "Antes de las 7 de la mañana",
+        "Entre las 7 y las 9",
+        "Entre las 9 y las 11",
+        "Nunca antes de las 11"
+      ]
+    },
+    {
+      "q": "Cuando suena la alarma, tú…",
+      "a": [
+        "Ya tenías los ojos abiertos",
+        "Te levantas enseguida",
+        "La pospones dos o tres veces",
+        "No recuerdas haberla apagado"
+      ]
+    },
+    {
+      "q": "¿Cuándo te funciona mejor el cerebro?",
+      "a": [
+        "Después de las 10 de la noche",
+        "Desde que cae el sol y hasta la noche",
+        "Hacia el mediodía",
+        "Por la mañana"
+      ]
+    },
+    {
+      "q": "¿Desayuno a los 30 minutos de despertar?",
+      "a": [
+        "Sí, por favor, completo",
+        "Algo ligero",
+        "Solo café",
+        "Hasta el olor me supera"
+      ]
+    },
+    {
+      "q": "Tú a las 11 de la noche",
+      "a": [
+        "El día apenas empieza",
+        "Con los ojos bien abiertos",
+        "Empiezo a bostezar",
+        "Ya voy por el segundo sueño"
+      ]
+    },
+    {
+      "q": "Si tuvieras que hacer ejercicio, ¿cuándo te costaría menos?",
+      "a": [
+        "Tempranito, antes del trabajo",
+        "Hacia el mediodía",
+        "Al salir del trabajo",
+        "Muy de noche, cuando todo el mundo duerme"
+      ]
+    },
+    {
+      "q": "En tus días libres, ¿cuánto más tarde te levantas?",
+      "a": [
+        "Más de tres horas",
+        "Dos o tres horas",
+        "Más o menos una hora",
+        "Casi a la misma hora"
+      ]
+    },
+    {
+      "q": "Alguien pone una reunión a las 8 de la mañana",
+      "a": [
+        "Perfecto. Así nos lo quitamos de encima",
+        "Un poco temprano, pero bueno",
+        "Voy a necesitar dos cafés",
+        "Asistirá solo mi cuerpo"
+      ]
+    }
+  ],
+  "results": {
+    "lark": {
+      "name": "Alondra del alba",
+      "tagline": "En pie antes que el sol",
+      "desc": "Tu día ya va avanzado cuando los demás siguen bajo las mantas. Por la mañana es cuando más brilla tu mente, y terminas lo importante antes de comer. El precio: en cualquier fiesta que se alargue, eres quien primero cabecea.",
+      "traits": [
+        "Despiertas antes que la alarma",
+        "Te concentras mejor por la mañana",
+        "Disfrutas el desayuno de verdad",
+        "A las 11 de la noche te apagas"
+      ],
+      "tip": "Concentra lo importante en la mañana y deja la noche para cosas ligeras."
+    },
+    "noon": {
+      "name": "Girasol de mediodía",
+      "tagline": "Mientras haya sol, todo bien",
+      "desc": "Ni muy temprano ni muy tarde: brillas en pleno día. Eres de las pocas personas que pueden cuadrar horarios tanto con alondras como con búhos. Cuando pierdes el equilibrio, la culpa suele ser de una dormida larga de fin de semana.",
+      "traits": [
+        "Te adaptas a casi cualquier horario",
+        "Tu mejor momento es a mediodía",
+        "Desayunas ligero",
+        "Una noche en vela te cuesta días"
+      ],
+      "tip": "Los fines de semana, intenta levantarte con no más de una hora de diferencia respecto a entre semana."
+    },
+    "dusk": {
+      "name": "Gato del atardecer",
+      "tagline": "Abro los ojos cuando se va el sol",
+      "desc": "Te tomas la mañana con calma y agarras velocidad al final de la tarde. Qué injusticia: tu mejor momento llega justo cuando termina el trabajo. Tu concentración de la noche es difícil de superar.",
+      "traits": [
+        "Pospones la alarma dos o tres veces",
+        "Sobrevives a la mañana con café",
+        "Las ideas te llegan al anochecer",
+        "En tus días libres duermes de más"
+      ],
+      "tip": "Haz las tareas sencillas por la mañana y guarda lo que exige concentración para el final de la tarde."
+    },
+    "owl": {
+      "name": "Búho de medianoche",
+      "tagline": "Empiezo cuando el mundo se calla",
+      "desc": "Tu mente está más clara cuando los demás duermen. Las ideas y la concentración llegan de noche. El problema es que el mundo funciona de mañana. No es pereza. Tu reloj simplemente está puesto a otra hora.",
+      "traits": [
+        "Mente despejada de noche",
+        "En reuniones tempranas, solo el cuerpo",
+        "Tu horario cambia mucho en días libres",
+        "No soportas ni el olor del desayuno"
+      ],
+      "tip": "Si necesitas madrugar más, adelanta la alarma solo 15 minutos al día. Es más fácil que un salto de golpe."
+    }
+  },
+  "basis": "En 1976, Horne y Östberg publicaron un cuestionario de autoevaluación que clasifica a las personas en tipos matutino, intermedio y vespertino, y lo compararon con la temperatura corporal de los participantes. Los matutinos alcanzaban su pico diario de temperatura significativamente antes que los vespertinos. Este test toma prestada la idea, pero las preguntas y los cuatro tipos son nuestros y están hechos por diversión. No sustituye al cuestionario original ni a una evaluación médica.",
+  "guide": [
+    {
+      "h": "¿Es solo fuerza de voluntad?",
+      "p": [
+        "En ese estudio, los tipos matutino y vespertino no se diferenciaron de forma significativa en cuánto dormían. Lo que cambiaba era a qué hora se acostaban y se levantaban. Levantarse tarde no tiene por qué significar dormir más.",
+        "La edad y la vida diaria también pueden mover tu ritmo, así que toma el resultado como una foto de tu momento actual."
+      ]
+    },
+    {
+      "h": "Pon tu ritmo a trabajar",
+      "p": [
+        "Durante una semana, anota a qué hora del día te concentraste mejor. Ese registro te dirá más que cualquier test.",
+        "Haz lo difícil a esa hora y deja lo sencillo, como ordenar el correo, para el resto. El mismo día te cansará menos.",
+        "Si el sueño te está complicando la vida diaria, habla con un profesional de la salud en lugar de guiarte por un test."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Mon habitude, c'est pour quand ?",
+  "desc": "Entre ta date de départ et découvre quand ta nouvelle habitude devrait devenir automatique.",
+  "cite": "D'après une étude de l'UCL (2010)",
+  "t": {
+    "habit": "L'habitude que tu veux prendre",
+    "ph": "ex. un verre d'eau par jour",
+    "start": "Date de départ",
+    "go": "Voir ma date",
+    "need": "Choisis une date de départ",
+    "main": "Ton habitude pourrait être prise d'ici le",
+    "d3": "Le coup de mou du jour 3",
+    "d18": "Les plus rapides",
+    "d66": "Cas typique",
+    "d254": "Lentement mais sûrement",
+    "dn": "jour {n}",
+    "prog": "Aujourd'hui : jour {n}, soit {p} % du chemin vers 66",
+    "before": "Départ dans {n} j",
+    "done": "Tu as passé le jour 66. Alors, c'est devenu automatique ?",
+    "share": "{habit} : l'habitude pourrait être prise d'ici le {date}. Et toi, c'est pour quand ?",
+    "def": "Ma nouvelle habitude"
+  },
+  "basis": "Une équipe de l'University College London a demandé à 96 personnes de choisir un nouveau comportement sain et de le répéter chaque jour pendant 12 semaines. Il fallait 66 jours (valeur médiane) pour qu'il devienne automatique, avec de gros écarts, de 18 à 254 jours. Le chiffre de 254 jours est une projection au-delà de la fin de l'étude. Ce calculateur transforme ces nombres en dates. Il ne peut pas garantir ton propre résultat.",
+  "guide": [
+    {
+      "h": "Un jour raté, ce n'est pas la fin",
+      "p": [
+        "Dans la même étude, rater un seul jour ne gênait pas sérieusement la formation de l'habitude. Si tu sautes le sport le 4 janvier, fais-le le 5. En revanche, les personnes qui sautaient souvent des jours n'ont pas réussi à prendre l'habitude."
+      ]
+    },
+    {
+      "h": "Comment l'aider à s'installer",
+      "p": [
+        "Accroche-la à un truc que tu fais déjà tous les jours. Les participants liaient le nouveau comportement à un repère quotidien, comme « après le déjeuner ».",
+        "Commence ridiculement petit. Un verre d'eau ou une pompe, ça suffit. Le faire tous les jours passe avant le faire en grand."
+      ]
+    },
+    {
+      "h": "Et les fameux 21 jours ?",
+      "p": [
+        "« Il faut 21 jours » : on le répète partout, mais ça ne colle pas aux chiffres de cette étude. Si c'est encore dur au bout de trois semaines, c'est normal, pas un manque de volonté."
+      ]
+    }
+  ]
+}

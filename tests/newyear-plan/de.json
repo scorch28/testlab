@@ -1,0 +1,163 @@
+{
+  "title": "Welcher Vorsatz-Typ bist du?",
+  "desc": "Wer bist du am 1. Januar? 10 Fragen verraten, wie du mit guten Vorsätzen umgehst.",
+  "cite": "Infos: UCL-Studie zu Gewohnheiten (2010)",
+  "questions": [
+    {
+      "q": "31. Dezember, 23:50 Uhr. Was machst du?",
+      "a": [
+        "10 Ziele auf die erste Seite meines nagelneuen Planers schreiben",
+        "Ein letzter Blick auf die Tabelle mit meinen Quartalszielen",
+        "Dasselbe wie immer, und dann kurz zum Countdown rüberschauen",
+        "Schlafen. Das neue Jahr ist morgen früh auch noch da"
+      ]
+    },
+    {
+      "q": "Das Fitnessstudio lockt mit einem Januar-Angebot",
+      "a": [
+        "Lohnt sich ein ganzes Jahr? Erst mal den Monatspreis ausrechnen",
+        "Betrifft mich nicht. Ich war schon im Dezember da",
+        "Das ist Schicksal. Zwölf Monate, sofort bezahlt",
+        "Ich überleg's mir im März, wenn es leerer wird"
+      ]
+    },
+    {
+      "q": "Jemand fragt: „Und, was sind deine Ziele für dieses Jahr?“",
+      "a": [
+        "„Äh … gesund bleiben?“ Und schnell das Thema wechseln",
+        "Sprache, Sport, Lesen, Zertifikat, Sparen … Ich rede seit zehn Minuten",
+        "„Ach, nichts Besonderes.“ Eins hab ich mir aber doch ausgesucht",
+        "Ich zeige meine ordentlich sortierte Zielliste"
+      ]
+    },
+    {
+      "q": "Du hast dir einen neuen Planer gekauft. Wie sieht er jetzt aus?",
+      "a": [
+        "Januar: randvoll. Ab Februar: blütenweiß",
+        "Bunte Register und eigene Symbole samt Legende, alles startklar",
+        "Eine Zeile pro Tag. Nichts Schickes, aber lückenlos",
+        "Noch eingeschweißt"
+      ]
+    },
+    {
+      "q": "4. Januar. Gestern ist dein Training ausgefallen",
+      "a": [
+        "Dann eben heute. Kein Drama",
+        "Alles ruiniert. Neustart am 1. Februar",
+        "Ich passe das Wochenziel im Plan an",
+        "Moment, ich wollte trainieren …?"
+      ]
+    },
+    {
+      "q": "Du willst etwas Neues lernen. Was machst du zuerst?",
+      "a": [
+        "Eine Vergleichstabelle mit Kursen und Bewertungen",
+        "Die komplette Ausrüstung kaufen",
+        "Ein Gratis-Video anmachen und einfach loslegen",
+        "Es auf meine Irgendwann-Liste setzen"
+      ]
+    },
+    {
+      "q": "Deine Ziele vom letzten Jahr, rückblickend …",
+      "a": [
+        "Ich weiß nicht mehr, welche das waren",
+        "Meine Erfolgsquote kann ich dir als Zahl nennen",
+        "Mein Januar-Ich war wirklich grandios",
+        "Nie erwähnt, aber fast alles geschafft"
+      ]
+    },
+    {
+      "q": "Du wirst zu einer Challenge eingeladen: jeden Tag um 6 Uhr aufstehen",
+      "a": [
+        "Der Winkel fürs Beweisfoto steht schon. Ab morgen geht's los",
+        "Da stehe ich eh auf. Wusste nicht, dass das eine Challenge ist",
+        "Erst mal prüfen, ob das zu meinen Schlafzeiten passt",
+        "Gruppe stummschalten und leise verschwinden"
+      ]
+    },
+    {
+      "q": "Ein „Plan“ ist für mich …",
+      "a": [
+        "am schönsten, während ich ihn mache",
+        "das, was mich so richtig anzündet",
+        "etwas, das ich einfach mache, ohne es anzukündigen",
+        "etwas, ohne das ich prima klarkomme"
+      ]
+    },
+    {
+      "q": "Was würde dein Dezember-Ich deinem Januar-Ich sagen?",
+      "a": [
+        "„Mach einfach weiter wie bisher“",
+        "„Das hältst du genau drei Tage durch“",
+        "„Mach dir keinen Stress. Es wird auch so gut“",
+        "„Schluss mit den Tabellen, fang endlich an“"
+      ]
+    }
+  ],
+  "results": {
+    "fire": {
+      "name": "Das Strohfeuer",
+      "tagline": "Niemand startet größer als ich",
+      "desc": "Am 1. Januar brennt niemand heller als du. Zehn Ziele, komplette Ausrüstung, Beweisfotos in Vorbereitung. Einziger Haken: Um den 4. Januar herum geht die Flamme leise aus. Macht nichts. Wer hundertmal im Jahr einen Drei-Tage-Vorsatz fasst, hat 300 Tage geschafft.",
+      "traits": [
+        "Ist schnell beim „Jetzt kaufen“-Button",
+        "Lebt für den Zauber des Anfangs",
+        "Lieblingssatz: „Nächsten Monat fang ich neu an“",
+        "Gibt schnell auf, ist genauso schnell zurück"
+      ],
+      "tip": "Mach aus zehn Zielen mal eins. Gleiches Feuer, nur liegt das ganze Holz an einer Stelle."
+    },
+    "excel": {
+      "name": "Das Excel-Hirn",
+      "tagline": "Plan fertig, also zu 90 % geschafft",
+      "desc": "Dein neues Jahr beginnt in einer Tabelle. Quartalsziele, Wochenpensum, Farbcode, nirgends eine Lücke. Das Problem: Die Tabelle ist so perfekt, dass zum Umsetzen kaum noch Zeit bleibt. Planen ist für dich fast schon ein eigenes Hobby.",
+      "traits": [
+        "Zahlt nie ohne Vergleichstabelle",
+        "Meldet Fortschritte in Prozent",
+        "Wenn der Plan scheitert, wird der Plan repariert",
+        "Hat mehr Planer-Zubehör als Sportsachen"
+      ],
+      "tip": "Fang mit Zeile eins an, bevor die Tabelle fertig ist. Auch ein halber Plan rollt."
+    },
+    "turtle": {
+      "name": "Stilles Wasser",
+      "tagline": "Nichts gesagt. Alles geschafft",
+      "desc": "An Neujahr ändert sich bei dir nicht viel, denn du machst einfach weiter mit dem, was du eh schon tust. Keine großen Ansagen, keine Beweisfotos, und trotzdem hast du im Dezember still und leise alles erledigt. Deinem Umfeld ist das manchmal ein bisschen unheimlich.",
+      "traits": [
+        "Verrät niemandem die eigenen Ziele",
+        "Lässt einen Tag aus, macht am nächsten weiter",
+        "Macht bei der Challenge mit, ohne es zu wissen",
+        "Ist vom Januar-Andrang im Gym genervt"
+      ],
+      "tip": "Ab und zu angeben ist erlaubt. Wenn niemand davon weiß, kann dir auch niemand gratulieren."
+    },
+    "sofa": {
+      "name": "Team Zukunfts-Ich",
+      "tagline": "Kein Plan ist auch ein Plan",
+      "desc": "Dein einziger Vorsatz fürs neue Jahr: keinen fassen. Während andere ihre Planer füllen, ziehst du die Decke hoch. Wo kein Ziel ist, kann auch keins verfehlt werden, also bleibst du das ganze Jahr entspannt. Überraschung: Im Dezember bist du oft am wenigsten k. o. von allen.",
+      "traits": [
+        "Lässt den Planer sicher in der Folie",
+        "„Darüber denke ich im März nach“",
+        "Verlässt Challenge-Gruppen ganz leise",
+        "Niedriger Stresspegel"
+      ],
+      "tip": "Such dir genau eine Sache aus, und zwar eine winzige. Etwas, das auch unter der Decke geht."
+    }
+  },
+  "basis": "Die vier Typen haben wir uns zum Spaß ausgedacht. Die Infos zu Gewohnheiten weiter unten stützen sich auf eine Studie des University College London zur Gewohnheitsbildung. Das hier ist kein Persönlichkeitstest und keine Diagnose.",
+  "guide": [
+    {
+      "h": "Was bei allen Typen hilft",
+      "p": [
+        "In der Studie dauerte es im Median 66 Tage, bis sich eine neue Gewohnheit natürlich anfühlte, mit einer Spanne von 18 bis 254 Tagen. An Tag drei ausgebrannt sein oder still und leise alles durchziehen: Beides ist völlig normal.",
+        "Ein ausgelassener Tag hat die Gewohnheitsbildung nicht ernsthaft beeinträchtigt. Fällt der 4. Januar aus, mach am 5. Januar weiter und nicht erst am 1. Februar."
+      ]
+    },
+    {
+      "h": "So fängst du an, je nach Typ",
+      "p": [
+        "Du startest wie ein Feuerwerk? Behalte nur ein Ziel. Du liebst Pläne? Erledige die erste Zeile, bevor die Tabelle fertig ist. Du bleibst sowieso dran? Nimm nur eine Sache dazu. Du überlässt alles deinem Ich vom nächsten Jahr? Such dir etwas, das auch unter der Decke geht."
+      ]
+    }
+  ]
+}

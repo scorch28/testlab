@@ -1,0 +1,45 @@
+{
+  "title": "¿Cuándo se me hará hábito?",
+  "desc": "Pon tu fecha de inicio y mira cuándo es probable que un hábito nuevo te salga en automático.",
+  "cite": "Según un estudio de hábitos (UCL, 2010)",
+  "t": {
+    "habit": "El hábito que quieres",
+    "ph": "p. ej., un vaso de agua al día",
+    "start": "Fecha de inicio",
+    "go": "Ver mi fecha",
+    "need": "Elige una fecha de inicio",
+    "main": "Tu hábito podría quedarse para el",
+    "d3": "El bajón del día 3",
+    "d18": "A toda velocidad",
+    "d66": "Lo típico",
+    "d254": "Lento pero seguro",
+    "dn": "día {n}",
+    "prog": "Hoy es el día {n}: llevas el {p} % del camino a 66",
+    "before": "Días para empezar: {n}",
+    "done": "Ya pasaste el día 66. ¿Te sale en automático?",
+    "share": "{habit}: podría ser hábito para el {date}. ¿Y el tuyo?",
+    "def": "Mi nuevo hábito"
+  },
+  "basis": "Un equipo del University College London pidió a 96 personas que eligieran una conducta saludable nueva y la hicieran a diario durante 12 semanas. La mediana del tiempo hasta que se volvió automática fue de 66 días, con un rango amplio, de 18 a 254 días. La cifra de 254 días es una proyección más allá del final del estudio. Esta calculadora convierte esos números en fechas. No puede garantizar tu propio resultado.",
+  "guide": [
+    {
+      "h": "Fallar un día no es el fin",
+      "p": [
+        "En el mismo estudio, faltar un solo día no afectó de forma seria a la formación del hábito. Si te saltas el ejercicio el 4 de enero, hazlo el 5. Eso sí, quienes faltaban a menudo no lograron formar el hábito."
+      ]
+    },
+    {
+      "h": "Cómo ayudar a que se quede",
+      "p": [
+        "Engánchalo a algo que ya haces todos los días. Los participantes asociaron la conducta nueva a una señal que ocurría una vez al día, como “después de comer”.",
+        "Empieza con algo tan pequeño que dé risa. Un vaso de agua o una flexión bastan. Hacerlo a diario va antes que hacerlo en grande."
+      ]
+    },
+    {
+      "h": "¿Y lo de los 21 días?",
+      "p": [
+        "“Se necesitan 21 días” se repite por todas partes, pero no coincide con las cifras de este estudio. Si a las tres semanas todavía te cuesta, es normal, no es falta de voluntad."
+      ]
+    }
+  ]
+}

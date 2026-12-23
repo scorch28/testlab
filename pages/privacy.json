@@ -148,5 +148,355 @@
         ]
       }
     ]
+  },
+  "zh": {
+    "title": "隐私政策",
+    "desc": "{name}会怎样处理你的信息，又不会做什么。",
+    "body": [
+      {
+        "p": [
+          "生效日期：2026年12月24日"
+        ]
+      },
+      {
+        "h": "我们不保存的信息",
+        "p": [
+          "{name}没有账号系统，也不会询问你的姓名或联系方式。",
+          "测试的回答和计算器里输入的内容都在你自己的设备上处理，不会发送给我们。测试结果页的网址里带有结果类型，所以访问统计会显示哪些结果页被打开过。"
+        ]
+      },
+      {
+        "h": "访问统计",
+        "p": [
+          "我们使用Google Analytics了解哪些页面受欢迎。它会使用Cookie，并向Google发送你访问的页面、大致位置、设备和浏览器类型，以及你从哪里来到本站等信息。",
+          "Google如何处理这些数据，请看 https://policies.google.com/technologies/partner-sites 。如果不想被统计，可以安装 https://tools.google.com/dlpage/gaoptout 上的插件，或在浏览器里关闭Cookie。"
+        ]
+      },
+      {
+        "h": "保存在你设备上的信息",
+        "p": [
+          "如果你自己选择了语言，我们会把这个选择保存在你的浏览器里，下次打开时就会直接用这种语言。在浏览器里清除本站数据，就能删除它。"
+        ]
+      },
+      {
+        "h": "广告",
+        "p": [
+          "我们以后可能会展示包括Google在内的第三方广告。届时，Google及其合作伙伴可能会使用Cookie，根据你对本站和其他网站的访问记录展示广告。你可以在 https://adssettings.google.com 关闭个性化广告。"
+        ]
+      },
+      {
+        "h": "网站托管",
+        "p": [
+          "本站由GitHub Pages提供服务。出于安全考虑，GitHub可能会记录访问者的IP地址。"
+        ]
+      },
+      {
+        "h": "变更与联系",
+        "p": [
+          "如果本政策有变更，我们会在这里公布，并更新日期。",
+          "联系方式：{contact}"
+        ]
+      }
+    ]
+  },
+  "zh-tw": {
+    "title": "隱私權政策",
+    "desc": "{name} 會怎麼處理你的資訊，又不會做哪些事。",
+    "body": [
+      {
+        "p": [
+          "生效日期：2026 年 12 月 24 日"
+        ]
+      },
+      {
+        "h": "我們不會儲存的資料",
+        "p": [
+          "{name} 沒有會員帳號，也不會要求你提供姓名或聯絡方式。",
+          "測驗的答案和計算機輸入的內容，都在你自己的裝置上處理，不會傳給我們。測驗結果頁的網址裡含有結果類型，所以造訪統計會顯示哪些結果頁被開啟過。"
+        ]
+      },
+      {
+        "h": "造訪統計",
+        "p": [
+          "我們使用 Google Analytics 了解哪些頁面受歡迎。它會使用 Cookie，並把你造訪的頁面、大概位置、裝置與瀏覽器類型，以及你從哪裡連過來等資訊傳送給 Google。",
+          "Google 如何處理這些資料，請見 https://policies.google.com/technologies/partner-sites 。如果不想被統計，可以安裝 https://tools.google.com/dlpage/gaoptout 的外掛程式，或在瀏覽器關閉 Cookie。"
+        ]
+      },
+      {
+        "h": "儲存在你裝置上的資料",
+        "p": [
+          "如果你自己選了語言，我們會把這個選擇存在你的瀏覽器裡，下次就會用同樣的語言開啟。清除瀏覽器中的網站資料，就會一併刪除。"
+        ]
+      },
+      {
+        "h": "廣告",
+        "p": [
+          "我們未來可能會顯示包括 Google 在內的第三方廣告。屆時，Google 和合作夥伴可能會使用 Cookie，根據你造訪本站和其他網站的紀錄顯示廣告。你可以在 https://adssettings.google.com 關閉個人化廣告。"
+        ]
+      },
+      {
+        "h": "網站代管",
+        "p": [
+          "本站由 GitHub Pages 提供服務。GitHub 可能會基於安全目的記錄訪客的 IP 位址。"
+        ]
+      },
+      {
+        "h": "政策變更與聯絡方式",
+        "p": [
+          "如果政策有變更，我們會公布在這裡並更新日期。",
+          "聯絡信箱：{contact}"
+        ]
+      }
+    ]
+  },
+  "es": {
+    "title": "Política de privacidad",
+    "desc": "Lo que {name} hace y no hace con tu información.",
+    "body": [
+      {
+        "p": [
+          "En vigor desde el 24 de diciembre de 2026"
+        ]
+      },
+      {
+        "h": "Lo que no guardamos",
+        "p": [
+          "{name} no tiene cuentas y no te pide tu nombre ni tus datos de contacto.",
+          "Las respuestas de los tests y los datos que pones en las calculadoras se procesan en tu propio dispositivo y no se nos envían. La página de resultado de un test lleva el tipo de resultado en su dirección, así que las estadísticas de visitas sí muestran qué páginas de resultado se abrieron."
+        ]
+      },
+      {
+        "h": "Estadísticas de visitas",
+        "p": [
+          "Usamos Google Analytics para ver qué páginas son populares. Utiliza cookies y envía a Google información como las páginas que visitas, tu ubicación aproximada, el tipo de dispositivo y navegador, y cómo llegaste.",
+          "Consulta cómo trata Google estos datos en https://policies.google.com/technologies/partner-sites . Para excluirte, instala el complemento de https://tools.google.com/dlpage/gaoptout o desactiva las cookies en tu navegador."
+        ]
+      },
+      {
+        "h": "Lo que se guarda en tu dispositivo",
+        "p": [
+          "Si eliges un idioma por tu cuenta, guardamos esa elección en tu navegador para que el sitio se abra en ese idioma la próxima vez. Se elimina al borrar los datos del sitio en tu navegador."
+        ]
+      },
+      {
+        "h": "Publicidad",
+        "p": [
+          "En el futuro podríamos mostrar anuncios de terceros, incluido Google. Cuando lo hagamos, Google y sus socios podrán usar cookies para mostrar anuncios basados en tus visitas a este y otros sitios web. Puedes desactivar los anuncios personalizados en https://adssettings.google.com ."
+        ]
+      },
+      {
+        "h": "Alojamiento",
+        "p": [
+          "Este sitio se sirve desde GitHub Pages. GitHub puede registrar las direcciones IP de quienes lo visitan por motivos de seguridad."
+        ]
+      },
+      {
+        "h": "Cambios y contacto",
+        "p": [
+          "Si esta política cambia, lo publicaremos aquí y actualizaremos la fecha.",
+          "Contacto: {contact}"
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "title": "Política de Privacidade",
+    "desc": "O que o {name} faz e não faz com as suas informações.",
+    "body": [
+      {
+        "p": [
+          "Em vigor a partir de 24 de dezembro de 2026"
+        ]
+      },
+      {
+        "h": "O que não armazenamos",
+        "p": [
+          "O {name} não tem contas de usuário e não pede seu nome nem seus dados de contato.",
+          "As respostas dos quizzes e os dados digitados nas calculadoras são processados no seu próprio aparelho e não são enviados para nós. A página de resultado de um quiz traz o tipo do resultado no endereço, então as estatísticas de visita mostram, sim, quais páginas de resultado foram abertas."
+        ]
+      },
+      {
+        "h": "Estatísticas de visita",
+        "p": [
+          "Usamos o Google Analytics para ver quais páginas são populares. Ele usa cookies e envia ao Google informações como as páginas que você visita, sua localização aproximada, o tipo de aparelho e de navegador e como você chegou aqui.",
+          "Veja como o Google trata esses dados em https://policies.google.com/technologies/partner-sites . Para não participar, instale o complemento disponível em https://tools.google.com/dlpage/gaoptout ou desative os cookies no seu navegador."
+        ]
+      },
+      {
+        "h": "Armazenado no seu aparelho",
+        "p": [
+          "Se você escolher um idioma por conta própria, salvamos essa escolha no seu navegador para que o site abra nele da próxima vez. Limpar os dados do site no navegador apaga essa informação."
+        ]
+      },
+      {
+        "h": "Publicidade",
+        "p": [
+          "No futuro, podemos exibir anúncios de terceiros, incluindo o Google. Quando isso acontecer, o Google e seus parceiros poderão usar cookies para mostrar anúncios com base nas suas visitas a este e a outros sites. Você pode desativar os anúncios personalizados em https://adssettings.google.com ."
+        ]
+      },
+      {
+        "h": "Hospedagem",
+        "p": [
+          "Este site é hospedado no GitHub Pages. O GitHub pode registrar o endereço IP dos visitantes por motivos de segurança."
+        ]
+      },
+      {
+        "h": "Mudanças e contato",
+        "p": [
+          "Se esta política mudar, publicaremos a nova versão aqui e atualizaremos a data.",
+          "Contato: {contact}"
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Politique de confidentialité",
+    "desc": "Ce que {name} fait et ne fait pas de vos informations.",
+    "body": [
+      {
+        "p": [
+          "En vigueur à compter du 24 décembre 2026"
+        ]
+      },
+      {
+        "h": "Ce que nous ne conservons pas",
+        "p": [
+          "{name} n'a pas de comptes et ne demande ni votre nom ni vos coordonnées.",
+          "Les réponses aux quiz et les données saisies dans les calculateurs sont traitées sur votre appareil et ne nous sont pas envoyées. L'adresse d'une page de résultat contient le type de résultat : les statistiques de visite indiquent donc quelles pages de résultat ont été ouvertes."
+        ]
+      },
+      {
+        "h": "Statistiques de visite",
+        "p": [
+          "Nous utilisons Google Analytics pour savoir quelles pages plaisent le plus. Ce service utilise des cookies et envoie à Google des informations telles que les pages que vous consultez, votre position approximative, le type d'appareil et de navigateur, et la façon dont vous avez accédé au site.",
+          "Pour savoir comment Google traite ces données, consultez https://policies.google.com/technologies/partner-sites . Pour vous y opposer, installez le module complémentaire disponible sur https://tools.google.com/dlpage/gaoptout ou désactivez les cookies dans votre navigateur."
+        ]
+      },
+      {
+        "h": "Données enregistrées sur votre appareil",
+        "p": [
+          "Si vous choisissez vous-même une langue, nous enregistrons ce choix dans votre navigateur pour que le site s'ouvre dans cette langue la prochaine fois. Effacer les données du site dans votre navigateur le supprime."
+        ]
+      },
+      {
+        "h": "Publicité",
+        "p": [
+          "Nous pourrons à l'avenir afficher des publicités de tiers, dont Google. Dans ce cas, Google et ses partenaires pourront utiliser des cookies pour afficher des publicités en fonction de vos visites sur ce site et sur d'autres. Vous pouvez désactiver les publicités personnalisées sur https://adssettings.google.com ."
+        ]
+      },
+      {
+        "h": "Hébergement",
+        "p": [
+          "Ce site est hébergé par GitHub Pages. GitHub peut enregistrer les adresses IP des visiteurs pour des raisons de sécurité."
+        ]
+      },
+      {
+        "h": "Modifications et contact",
+        "p": [
+          "Si cette politique change, nous publierons la nouvelle version ici et mettrons la date à jour.",
+          "Contact : {contact}"
+        ]
+      }
+    ]
+  },
+  "de": {
+    "title": "Datenschutzerklärung",
+    "desc": "Was {name} mit deinen Daten macht und was nicht.",
+    "body": [
+      {
+        "p": [
+          "Gültig ab 24. Dezember 2026"
+        ]
+      },
+      {
+        "h": "Was wir nicht speichern",
+        "p": [
+          "Bei {name} gibt es keine Konten, und wir fragen weder nach deinem Namen noch nach deinen Kontaktdaten.",
+          "Quiz-Antworten und Eingaben in Rechnern werden auf deinem eigenen Gerät verarbeitet und nicht an uns gesendet. Bei Quiz-Ergebnissen steht der Ergebnistyp in der Adresse der Seite. In der Besuchsstatistik ist deshalb zu sehen, welche Ergebnisseiten geöffnet wurden."
+        ]
+      },
+      {
+        "h": "Besuchsstatistik",
+        "p": [
+          "Mit Google Analytics sehen wir, welche Seiten beliebt sind. Der Dienst verwendet Cookies und übermittelt Google Informationen wie die Seiten, die du besuchst, deinen ungefähren Standort, Geräte- und Browsertyp und wie du hergefunden hast.",
+          "Wie Google mit diesen Daten umgeht, steht unter https://policies.google.com/technologies/partner-sites . Wenn du das nicht möchtest, installiere das Add-on unter https://tools.google.com/dlpage/gaoptout oder schalte Cookies in deinem Browser aus."
+        ]
+      },
+      {
+        "h": "Auf deinem Gerät gespeichert",
+        "p": [
+          "Wenn du selbst eine Sprache auswählst, speichern wir das in deinem Browser, damit die Seite beim nächsten Mal in dieser Sprache startet. Löschst du die Websitedaten im Browser, ist auch das weg."
+        ]
+      },
+      {
+        "h": "Werbung",
+        "p": [
+          "In Zukunft zeigen wir möglicherweise Werbung von Drittanbietern, darunter Google. Dann können Google und seine Partner Cookies verwenden, um Werbung auf Grundlage deiner Besuche auf dieser und anderen Websites anzuzeigen. Personalisierte Werbung kannst du unter https://adssettings.google.com ausschalten."
+        ]
+      },
+      {
+        "h": "Hosting",
+        "p": [
+          "Diese Website wird über GitHub Pages bereitgestellt. GitHub protokolliert aus Sicherheitsgründen möglicherweise die IP-Adressen der Besuche."
+        ]
+      },
+      {
+        "h": "Änderungen und Kontakt",
+        "p": [
+          "Wenn sich diese Erklärung ändert, veröffentlichen wir das hier und aktualisieren das Datum.",
+          "Kontakt: {contact}"
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "title": "प्राइवेसी पॉलिसी",
+    "desc": "{name} आपकी जानकारी के साथ क्या करता है और क्या नहीं।",
+    "body": [
+      {
+        "p": [
+          "24 दिसंबर 2026 से लागू"
+        ]
+      },
+      {
+        "h": "हम क्या सेव नहीं करते",
+        "p": [
+          "{name} पर कोई अकाउंट नहीं होता, और हम आपका नाम या कॉन्टैक्ट डिटेल नहीं माँगते।",
+          "क्विज़ के जवाब और कैलकुलेटर में डाली गई जानकारी आपके अपने डिवाइस पर ही प्रोसेस होती है और हमें नहीं भेजी जाती। क्विज़ के रिज़ल्ट पेज के एड्रेस में रिज़ल्ट का टाइप होता है, इसलिए विज़िट के आँकड़ों में ये ज़रूर दिखता है कि कौन से रिज़ल्ट पेज खोले गए।"
+        ]
+      },
+      {
+        "h": "विज़िट के आँकड़े",
+        "p": [
+          "कौन से पेज ज़्यादा देखे जाते हैं, ये जानने के लिए हम Google Analytics इस्तेमाल करते हैं। ये कुकीज़ इस्तेमाल करता है और Google को ऐसी जानकारी भेजता है: आप कौन से पेज देखते हैं, आपकी अनुमानित लोकेशन, डिवाइस और ब्राउज़र का टाइप, और आप यहाँ तक कैसे पहुँचे।",
+          "Google इस डेटा का क्या करता है, यहाँ देखें: https://policies.google.com/technologies/partner-sites . इससे बाहर रहना हो तो ये ऐड-ऑन इंस्टॉल करें: https://tools.google.com/dlpage/gaoptout या अपने ब्राउज़र में कुकीज़ बंद कर दें।"
+        ]
+      },
+      {
+        "h": "आपके डिवाइस पर क्या सेव होता है",
+        "p": [
+          "अगर आप खुद कोई भाषा चुनते हैं, तो हम उसे आपके ब्राउज़र में सेव कर देते हैं ताकि अगली बार साइट उसी भाषा में खुले। ब्राउज़र में साइट का डेटा क्लियर करने पर ये हट जाता है।"
+        ]
+      },
+      {
+        "h": "विज्ञापन",
+        "p": [
+          "आगे चलकर हम Google समेत दूसरी कंपनियों के विज्ञापन दिखा सकते हैं। तब Google और उसके पार्टनर, इस साइट और दूसरी वेबसाइटों पर आपकी विज़िट के आधार पर विज्ञापन दिखाने के लिए कुकीज़ इस्तेमाल कर सकते हैं। पर्सनलाइज़्ड विज्ञापन आप यहाँ बंद कर सकते हैं: https://adssettings.google.com ."
+        ]
+      },
+      {
+        "h": "होस्टिंग",
+        "p": [
+          "ये साइट GitHub Pages से चलती है। सुरक्षा के लिए GitHub विज़िटर्स के IP एड्रेस लॉग कर सकता है।"
+        ]
+      },
+      {
+        "h": "बदलाव और संपर्क",
+        "p": [
+          "ये पॉलिसी बदलेगी तो हम यहीं बताएँगे और तारीख अपडेट करेंगे।",
+          "संपर्क: {contact}"
+        ]
+      }
+    ]
   }
 }

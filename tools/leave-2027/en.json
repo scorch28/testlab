@@ -1,0 +1,62 @@
+{
+  "title": "2027 PTO Calculator (US)",
+  "desc": "How many days off can you get from a few PTO days? The best combos for US federal holidays in 2027.",
+  "cite": "Based on US federal holidays (OPM)",
+  "holidays": {
+    "2027-01-01": "New Year's Day",
+    "2027-01-18": "Martin Luther King Jr. Day",
+    "2027-02-15": "Washington's Birthday",
+    "2027-05-31": "Memorial Day",
+    "2027-06-18": "Juneteenth (observed)",
+    "2027-07-05": "Independence Day (observed)",
+    "2027-09-06": "Labor Day",
+    "2027-10-11": "Columbus Day",
+    "2027-11-11": "Veterans Day",
+    "2027-11-25": "Thanksgiving",
+    "2027-12-24": "Christmas (observed)",
+    "2027-12-31": "New Year's Day 2028 (observed)"
+  },
+  "sources": [
+    {
+      "label": "US Office of Personnel Management: Federal Holidays",
+      "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    }
+  ],
+  "t": {
+    "k": "PTO days in a row",
+    "days": "{n}",
+    "when": "When?",
+    "all": "All year",
+    "h1": "Jan–Jun",
+    "h2": "Jul–Dec",
+    "go": "Show the best combos",
+    "top": "PTO days: {k}. Time off: {n} days",
+    "use": "Take off",
+    "rest": "{n} days off",
+    "none": "Nothing fits in the time left. Try a different number of days or period.",
+    "plain": "Weekends only, no holiday",
+    "share": "In 2027 I can turn {k} PTO into {n} days off ({r}). When are you going?"
+  },
+  "basis": "This uses US federal holidays for 2027, including the weekdays they are observed on when they land on a weekend, plus a Monday to Friday week. Private employers choose their own holidays, and many don't give every federal one.",
+  "guide": [
+    {
+      "h": "Where to spend PTO in 2027",
+      "p": [
+        "The end of the year is the big one. Christmas is observed on Friday, December 24, and New Year's Day 2028 on Friday, December 31. Take the four days in between and you're off from December 24 to January 2: 10 days.",
+        "Thanksgiving is the easy win. Take Friday, November 26, for four days off. If your company already gives you that Friday, you don't need to spend anything."
+      ]
+    },
+    {
+      "h": "Check your company's list",
+      "p": [
+        "Columbus Day, Veterans Day and Juneteenth are working days at many private companies, and some follow a different rule when a holiday lands on a weekend. Compare the dates with your own holiday calendar before you book."
+      ]
+    },
+    {
+      "h": "How it works",
+      "p": [
+        "We count Saturdays, Sundays and federal holidays as days off, add your PTO, and find the longest stretch. Overlapping stretches are shown once and past dates are left out. State holidays and school breaks aren't included."
+      ]
+    }
+  ]
+}

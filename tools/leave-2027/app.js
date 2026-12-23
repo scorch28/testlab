@@ -1,8 +1,14 @@
 tool(function (h) {
-  var t = h.t, DAY = 864e5, HOL = h.data.holidays;
+  var t = h.t, DAY = 864e5, HOL = h.data.holidays, WORK = h.data.workdays || [], REG = h.data.regions;
+  // Each language file carries its own country's holidays. WORK: weekends worked to make up for a long holiday (China).
+  function pickRegion(code) {
+    HOL = {};
+    for (var d in h.data.holidays) HOL[d] = h.data.holidays[d];
+    for (var r in REG.days) if (REG.days[r][1].split(' ').indexOf(code) >= 0) HOL[r] = REG.days[r][0];
+  }
   var FIRST = Date.UTC(2027, 0, 1), LAST = Date.UTC(2027, 11, 31);
   // Weekends just outside 2027 still extend a break, so look a few days past both ends.
-  function off(d) { var w = new Date(d).getUTCDay(); return w === 0 || w === 6 || !!HOL[h.iso(d)]; }
+  function off(d) { var w = new Date(d).getUTCDay(); if (WORK.indexOf(h.iso(d)) >= 0) return false; return w === 0 || w === 6 || !!HOL[h.iso(d)]; }
   function find(k, from, to) {
     var all = [];
     for (var d = from; d <= to; d += DAY) {
@@ -25,9 +31,16 @@ tool(function (h) {
     return pick;
   }
   var k = h.slider(t.k, 1, 10, 1, 2, t.days);
+  var region = null;
+  if (REG) {
+    region = h.field(REG.label, h.el('select'));
+    region.appendChild(h.el('option', { value: '' }, REG.none));
+    REG.list.forEach(function (r) { region.appendChild(h.el('option', { value: r[0] }, r[1])); });
+  }
   var when = h.choice(t.when, [['all', t.all], ['h1', t.h1], ['h2', t.h2]]);
   h.button(t.go, function () {
     var n = +k.value;
+    if (region) pickRegion(region.value);
     var from = Math.max(h.today(), when() === 'h2' ? Date.UTC(2027, 6, 1) : FIRST);
     var to = when() === 'h1' ? Date.UTC(2027, 5, 30) : LAST;
     var list = find(n, from, to);

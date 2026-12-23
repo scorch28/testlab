@@ -1,0 +1,146 @@
+{
+  "title": "¿Cómo escribes en WhatsApp?",
+  "desc": "¿Un puntito lo dice todo? 8 preguntas para descubrir tu personalidad al chatear.",
+  "cite": "Inspirado en un estudio de Binghamton (2016)",
+  "questions": [
+    {
+      "q": "Te escriben: “¿Cenamos hoy a las 7?”",
+      "a": [
+        "Sí. Nos vemos a las 7.",
+        "me encanta la idea jajaja",
+        "Un sticker bailando. Nada más.",
+        "uuh / sí / a las 7? / dónde"
+      ]
+    },
+    {
+      "q": "Tienes una historia larga que contar",
+      "a": [
+        "La mando en pedacitos, según me va saliendo",
+        "La escribo completa y mando un solo mensaje ordenado",
+        "Empiezo con “bueno, esto va para largo jajaja”",
+        "Me ahorro las palabras y busco el GIF perfecto"
+      ]
+    },
+    {
+      "q": "Tienes que decir que no a un favor",
+      "a": [
+        "Primero el emoji llorando, luego la explicación",
+        "ay / ese día / lo veo difícil / perdón",
+        "Ese día no puedo. Lo siento.",
+        "ay perdón jajaja ese día no puedo jaja"
+      ]
+    },
+    {
+      "q": "Alguien te responde “Ok.”, con punto",
+      "a": [
+        "¿Se enojó? Pongo más jajaja por si acaso",
+        "Mando algo tierno para aflojar el ambiente",
+        "qué / qué pasó / te enojaste? Lo pregunto y ya",
+        "¿Y qué tiene de malo terminar bien una frase?"
+      ]
+    },
+    {
+      "q": "¿Qué es lo que más aparece en tus chats?",
+      "a": [
+        "Tildes, mayúsculas y hasta el ¿ de apertura",
+        "Cinco mensajes míos seguidos",
+        "jaja, jajaja, JAJAJAJA",
+        "Emojis y stickers"
+      ]
+    },
+    {
+      "q": "Toca felicitar a alguien por su cumpleaños",
+      "a": [
+        "Tres emojis de pastel distintos, uno tras otro",
+        "feliz cumple jajaja cómo que ya pasó un año",
+        "Feliz cumpleaños. Que tengas un gran día.",
+        "espera / es tu cumple / felicidades!! / qué vas a hacer"
+      ]
+    },
+    {
+      "q": "Cae un notición en el grupo",
+      "a": [
+        "Mando cada cosa que se me va ocurriendo",
+        "Reacciono con un emoji y listo",
+        "Leo todo y contesto con una sola frase",
+        "Antes que nada escribo “JAJAJA”"
+      ]
+    },
+    {
+      "q": "Se te escapó un error al escribir",
+      "a": [
+        "“jajaja qué escribí” y sigo como si nada",
+        "Lo borro y lo mando otra vez",
+        "No hay tiempo, ya voy por el siguiente mensaje",
+        "Le pongo un emoji de vergüenza"
+      ]
+    }
+  ],
+  "results": {
+    "dot": {
+      "name": "Punto final",
+      "tagline": "No es enojo. Es que escribo así",
+      "desc": "Tus mensajes son frases de verdad, con cada tilde y cada punto en su lugar. Eres la persona más clara de cualquier chat y, aun así, siempre te preguntan si te pasa algo. No es justo, pero una investigación sí encontró que los mensajes de texto en inglés que terminan en punto parecen menos sinceros.",
+      "traits": [
+        "Mandas un solo mensaje, completo",
+        "Si hay un error, lo mandas de nuevo",
+        "Oyes mucho “¿te enojaste?”",
+        "Hora y lugar, siempre clarísimos"
+      ],
+      "tip": "Con tu gente cercana, prueba a quitar solo el último punto. Las mismas palabras, unos grados más de calor."
+    },
+    "lol": {
+      "name": "Escudo de jajaja",
+      "tagline": "Cada jaja tiene su función",
+      "desc": "Para ti, jajaja no es risa. Es un cojín. Suaviza favores, negativas y silencios incómodos. Contigo ninguna conversación se pone tensa. El secreto es que lo escribes con la cara completamente seria.",
+      "traits": [
+        "Ajustas los ja según el ambiente",
+        "Un “ja” a secas te pone mal",
+        "Dices que no con suavidad",
+        "En la vida real, cara de nada"
+      ],
+      "tip": "Cuando des las gracias de corazón, quita el jajaja. Llega muchísimo más."
+    },
+    "emoji": {
+      "name": "Puro sticker",
+      "tagline": "El osito habla primero",
+      "desc": "Tus stickers actúan por ti. Tienes un personaje listo para cada situación, y sticker bueno que ves, sticker que guardas. Lo que en palabras daría vergüenza, así queda tierno, aunque en las charlas serias tus dedos van un poco más lentos.",
+      "traits": [
+        "Tienes un emoji fijo para cada cosa",
+        "Te robas stickers sin culpa",
+        "Levantas el ánimo de cualquier chat",
+        "Los textos largos te abruman un poco"
+      ],
+      "tip": "Los planes importantes, ponlos también en palabras. El osito no sabe decir a qué hora ni dónde."
+    },
+    "burst": {
+      "name": "Ráfaga de mensajes",
+      "tagline": "Cinco globitos, una sola frase",
+      "desc": "Tus ideas y tu botón de enviar van a la par. Chatear contigo es como tenerte al lado en el sofá, mientras el teléfono de la otra persona no deja de vibrar. Respondes rápido y con franqueza, así que en una urgencia no hay mejor persona a quien escribir.",
+      "traits": [
+        "Partes una frase en muchas",
+        "Contestas rápido",
+        "Si te da curiosidad, preguntas ya",
+        "Provocas notificaciones en cadena"
+      ],
+      "tip": "De noche o en temas de trabajo, júntalo todo y mándalo de una vez. Sus notificaciones te lo agradecerán."
+    }
+  },
+  "basis": "Investigadores de la Universidad de Binghamton informaron que los mensajes de texto en inglés que terminaban en punto se percibían como menos sinceros que los mismos mensajes sin punto. En las notas escritas a mano no se vio ese efecto. Este test se inspira en ese estudio y está hecho por diversión. Los cuatro tipos son nuestros.",
+  "guide": [
+    {
+      "h": "Por qué un punto puede sonar frío",
+      "p": [
+        "Cara a cara, tu expresión y tu voz completan el mensaje. En el chat no hay nada de eso, así que quien lee busca el tono en la puntuación y los emojis.",
+        "En una charla corta, el simple hecho de enviar el mensaje ya indica que la frase terminó. Un punto que no hacía falta puede parecer que quiere decir algo más."
+      ]
+    },
+    {
+      "h": "Cómo llevarte bien con otro estilo",
+      "p": [
+        "Fíjate si esa persona siempre escribe así. El punto de alguien que siempre lo pone no significa nada especial. Si solo prestas atención cuando cambia el estilo, se aclara la mayoría de los malentendidos.",
+        "Si tienes dudas, preguntar o llamar es más rápido que adivinar."
+      ]
+    }
+  ]
+}

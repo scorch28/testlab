@@ -1,0 +1,50 @@
+{
+  "title": "¿Me muevo lo suficiente para la OMS?",
+  "desc": "Pon tu ejercicio semanal y compáralo con las directrices de la Organización Mundial de la Salud.",
+  "cite": "Según las directrices de la OMS (2020)",
+  "t": {
+    "mod": "Actividad moderada (caminar rápido, etc.)",
+    "vig": "Actividad intensa (correr, etc.)",
+    "str": "Ejercicios de fuerza",
+    "min": "{n} min por semana",
+    "days": "Días por semana: {n}",
+    "go": "Ver mi puntuación",
+    "score": "{n} puntos",
+    "l0": "Uña y carne con el sofá",
+    "l1": "Calentando motores",
+    "l2": "Ya casi",
+    "l3": "Nivel OMS alcanzado",
+    "l4": "Meta superada de sobra",
+    "aero": "Aeróbico (en minutos moderados)",
+    "aeroV": "{n} de 150+ min",
+    "strV": "{n} de 2+ días",
+    "gap": "Lo que te falta, caminando rápido",
+    "gapV": "{n} min al día, 5 días por semana",
+    "sgap": "Ejercicios de fuerza",
+    "sgapV": "{n} más por semana",
+    "ok": "Aeróbico y fuerza, los dos cubiertos. ¡Sigue así!",
+    "some": "Como dice la OMS, hacer algo de actividad es mejor que no hacer nada.",
+    "share": "Saqué {n} en el test de ejercicio según la OMS: “{l}”. ¿Y tú?"
+  },
+  "basis": "Las directrices de 2020 de la Organización Mundial de la Salud recomiendan que los adultos de 18 a 64 años hagan entre 150 y 300 minutos de actividad aeróbica moderada a la semana, o entre 75 y 150 minutos de actividad intensa, o una combinación equivalente, además de ejercicios de fortalecimiento de todos los grandes grupos musculares 2 o más días. Contamos un minuto intenso como dos moderados. La puntuación de 100 (70 de aeróbico, 30 de fuerza) y los nombres de los niveles son nuestros, no una calificación de la OMS.",
+  "guide": [
+    {
+      "h": "¿Moderada o intensa?",
+      "p": [
+        "Si mientras la haces puedes hablar pero no cantar, suele ser moderada. Si solo te salen unas pocas palabras, es intensa. Caminar rápido y andar en bici con calma suelen ser actividad moderada. Correr y saltar la cuerda se acercan más a la intensa."
+      ]
+    },
+    {
+      "h": "150 minutos están más cerca de lo que parece",
+      "p": [
+        "Con treinta minutos cinco días, ya llegaste. Caminar a buen paso una parada de tu trayecto diario también cuenta. No tienes que hacerlo todo de una vez."
+      ]
+    },
+    {
+      "h": "Antes de empezar",
+      "p": [
+        "Esta calculadora no diagnostica nada. Si tienes algún problema de salud, hay un embarazo o llevas mucho tiempo sin hacer ejercicio, habla con un profesional de la salud antes de subir la intensidad. Las recomendaciones son distintas para niños y para personas de 65 años o más."
+      ]
+    }
+  ]
+}

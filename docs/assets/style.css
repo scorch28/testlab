@@ -62,7 +62,7 @@ html[lang=ja] body{word-break:normal;word-break:auto-phrase;line-break:strict}
 .field{display:block;margin-top:22px}
 .field>span{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:700;margin-bottom:8px}
 .field>span b{color:var(--c);flex:none}
-.field input[type=text],.field input[type=date]{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#f5f5f7;border:1.5px solid transparent;border-radius:14px;padding:14px 16px;min-height:54px;-webkit-appearance:none;appearance:none}
+.field select,.field input[type=text],.field input[type=date]{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#f5f5f7;border:1.5px solid transparent;border-radius:14px;padding:14px 16px;min-height:54px;-webkit-appearance:none;appearance:none}
 .field input:focus{outline:none;border-color:var(--c)}
 .field input[type=range]{width:100%;height:32px;accent-color:var(--c)}
 .choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -98,3 +98,13 @@ footer a{text-decoration:underline;margin:0 5px}
 .list small{display:block;font-size:12px;color:var(--sub);margin-top:6px;line-height:1.4;font-weight:600}
 html{scroll-behavior:smooth}
 .src{scroll-margin-top:16px}
+html[lang|=zh] body{word-break:normal;line-break:strict;font-family:Pretendard,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+html[lang=zh-tw] body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] .q,html[lang=hi] .rname,html[lang=hi] .list b{letter-spacing:0;line-height:1.45}
+html:is([lang=de],[lang=es],[lang=pt],[lang=fr]) :is(h1,.rname,.pair b){hyphens:auto}
+h3{font-size:15px;margin:16px 0 4px;color:var(--c)}
+.gear>*{display:flex;gap:12px;align-items:center;background:#f5f5f7;border-radius:14px;padding:12px 14px;margin-top:8px}
+.gear span{font-size:26px;line-height:1.2}
+.gear b{display:block;font-size:15px;line-height:1.4}
+.gear small{display:block;font-size:13px;color:var(--sub);line-height:1.45}
+.ad{font-size:13px;color:var(--sub);margin-top:4px}
