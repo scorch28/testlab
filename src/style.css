@@ -100,7 +100,7 @@ html{scroll-behavior:smooth}
 .src{scroll-margin-top:16px}
 html[lang|=zh] body{word-break:normal;line-break:strict;font-family:Pretendard,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
 html[lang=zh-tw] body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] .q,html[lang=hi] .rname,html[lang=hi] .list b{letter-spacing:0;line-height:1.45}
+html:is([lang=hi],[lang=th]) :is(h1,h2,.q,.rname,.list b){letter-spacing:0;line-height:1.45}
 html:is([lang=de],[lang=es],[lang=pt],[lang=fr]) :is(h1,.rname,.pair b){hyphens:auto}
 h3{font-size:15px;margin:16px 0 4px;color:var(--c)}
 .gear>*{display:flex;gap:12px;align-items:center;background:#f5f5f7;border-radius:14px;padding:12px 14px;margin-top:8px}
@@ -108,3 +108,4 @@ h3{font-size:15px;margin:16px 0 4px;color:var(--c)}
 .gear b{display:block;font-size:15px;line-height:1.4}
 .gear small{display:block;font-size:13px;color:var(--sub);line-height:1.45}
 .ad{font-size:13px;color:var(--sub);margin-top:4px}
+html[lang=th] body{word-break:normal}

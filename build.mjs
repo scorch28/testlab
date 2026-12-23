@@ -326,6 +326,7 @@ const FONTS = {
   zh: { family: '"Noto Sans SC Variable",P', css: cssImport('noto-sans-sc') },
   'zh-tw': { family: '"Noto Sans TC Variable",P', css: cssImport('noto-sans-tc') },
   hi: { family: 'P,"Noto Sans Devanagari Variable"', css: cssImport('noto-sans-devanagari') },
+  th: { family: 'P,"Noto Sans Thai Variable"', css: cssImport('noto-sans-thai') },
 };
 const CJK = ['ko', 'ja', 'zh', 'zh-tw'];
 
@@ -345,7 +346,7 @@ body{width:${w}px;height:${h}px;background:${bg};font-family:${FONTS[lang]?.fami
 .c{width:${wide ? px(1080) : px(920)};${wide ? `height:${px(510)};display:flex;align-items:center;gap:${px(48)};padding:${px(48)} ${px(56)};` : `padding:${px(tall ? 90 : 64)} ${px(64)};text-align:center;`}background:#fff;border-radius:${px(56)};box-shadow:0 ${px(20)} ${px(60)} rgba(0,0,0,.08)}
 .k{display:inline-block;font-size:${px(wide ? 24 : 34)};font-weight:700;color:${color};background:${bg};padding:${px(10)} ${px(26)};border-radius:999px}
 .e{font-size:${px(wide ? 190 : tall ? 260 : 200)};line-height:1.15;${wide ? 'flex:none' : `margin-top:${px(tall ? 56 : 28)}`}}
-.n{font-size:${px(nameSize)};font-weight:900;letter-spacing:${lang === 'hi' ? 0 : '-.03em'};line-height:${lang === 'hi' ? 1.35 : 1.2};margin-top:${px(wide ? 18 : 20)};text-wrap:balance}
+.n{font-size:${px(nameSize)};font-weight:900;letter-spacing:${['hi', 'th'].includes(lang) ? 0 : '-.03em'};line-height:${['hi', 'th'].includes(lang) ? 1.4 : 1.2};margin-top:${px(wide ? 18 : 20)};text-wrap:balance}
 .t{font-size:${px(wide ? 30 : 40)};font-weight:600;color:#6b6b70;margin-top:${px(14)};line-height:1.4;text-wrap:balance}
 .l{list-style:none;margin-top:${px(52)};text-align:left}
 .l li{font-size:${px(38)};font-weight:600;background:#f5f5f7;border-radius:${px(24)};padding:${px(26)} ${px(34)};margin-top:${px(18)};line-height:1.35}
