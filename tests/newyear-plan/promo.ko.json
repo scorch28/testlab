@@ -1,0 +1,26 @@
+{
+  "cover": { "title": "새해 계획,\n나는 어떤 유형?", "sub": "넘겨서 내 유형 찾기" },
+  "videos": [
+    {
+      "name": "1_운동빠진날",
+      "scenes": [
+        { "type": "hook", "sec": 2.6, "emoji": "😇", "text": "1월 4일,\n운동을 빠졌다", "sub": "이때 나는?" },
+        { "type": "options", "sec": 6.4, "question": 4 },
+        { "type": "hook", "sec": 2.4, "emoji": "👀", "text": "고른 답이\n당신의 새해 유형", "sub": "" },
+        { "type": "result", "sec": 2.8, "key": "fire" },
+        { "type": "cta", "sec": 3.6, "text": "내 유형은 뭘까?", "sub": "10문항 · 1분", "btn": "프로필 링크에서 테스트하기" }
+      ]
+    },
+    {
+      "name": "2_유형4가지",
+      "scenes": [
+        { "type": "hook", "sec": 2.6, "emoji": "🌅", "text": "새해 계획 세우는\n사람 유형 4가지", "sub": "주변에 꼭 있음" },
+        { "type": "result", "sec": 2.9, "key": "fire" },
+        { "type": "result", "sec": 2.9, "key": "excel" },
+        { "type": "result", "sec": 2.9, "key": "turtle" },
+        { "type": "result", "sec": 2.9, "key": "sofa" },
+        { "type": "cta", "sec": 3.6, "text": "나는 몇 번째?", "sub": "10문항 · 1분", "btn": "프로필 링크에서 테스트하기" }
+      ]
+    }
+  ]
+}
