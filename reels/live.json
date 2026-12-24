@@ -17,6 +17,18 @@
   },
   "reels": [
     {
+      "cover": "travel-check",
+      "slug": "travel-korea",
+      "hook": "먹으러 여행 가는 사람, 몇 개 해당?",
+      "btn": "진짜 내 여행 유형 확인하기"
+    },
+    {
+      "cover": "chat-check",
+      "slug": "chat-style",
+      "hook": "화났냐는 말 듣는 카톡, 몇 개 해당?",
+      "btn": "진짜 내 말투 확인하기"
+    },
+    {
       "cover": "newyear-check",
       "slug": "newyear-plan",
       "hook": "작심삼일 체크리스트, 몇 개 해당?",
