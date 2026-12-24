@@ -69,14 +69,6 @@
     },
     {
       "type": "slam",
-      "sec": 3.2,
-      "theme": "red",
-      "emoji": "🚨",
-      "text": "범인은\n*마침표*",
-      "sub": "문자 끝 마침표는 덜 진심처럼 읽힘\n미국 빙엄턴대 연구 (영어 문자)"
-    },
-    {
-      "type": "slam",
       "sec": 2.1,
       "bright": true,
       "img": "img/chat2.jpg",

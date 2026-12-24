@@ -23,29 +23,6 @@
       "text": "바다 도착\n*1분 만에 기절*"
     },
     {
-      "type": "slam",
-      "sec": 1.8,
-      "theme": "yellow",
-      "emoji": "🤣",
-      "text": "아 이거\n*완전 걔잖아*",
-      "sub": ""
-    },
-    {
-      "type": "versus",
-      "sec": 3.6,
-      "rank": "둘이 여행 가면 *손절각*",
-      "a": {
-        "emoji": "🤤",
-        "name": "먹방러",
-        "line": "다음 집\n가자!!"
-      },
-      "b": {
-        "emoji": "🫠",
-        "name": "힐링족",
-        "line": "나 두고 가"
-      }
-    },
-    {
       "type": "check",
       "sec": 6.0,
       "img": "img/beach.jpg",

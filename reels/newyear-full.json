@@ -32,29 +32,6 @@
       "text": "할부 남은\n*고양이 침대*"
     },
     {
-      "type": "slam",
-      "sec": 1.7,
-      "theme": "yellow",
-      "emoji": "🤣",
-      "text": "아 이거\n*완전 걔잖아*",
-      "sub": ""
-    },
-    {
-      "type": "versus",
-      "sec": 3.4,
-      "rank": "솔직히 *너는*?",
-      "a": {
-        "emoji": "🔥",
-        "name": "불꽃형",
-        "line": "결제 3초컷\n운동 3일컷"
-      },
-      "b": {
-        "emoji": "🐢",
-        "name": "꾸준형",
-        "line": "말없이\n다 해놨음"
-      }
-    },
-    {
       "type": "check",
       "sec": 6.0,
       "img": "img/bike.jpg",
