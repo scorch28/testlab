@@ -27,6 +27,8 @@ const el = (t, fx, cls, html) => `<div class="a ${cls}" data-t="${t}" data-fx="$
 const scene = {
   slam(s) {
     sfx.push([at, 'boom']);
+    // With a photo, the text sits at the top and the picture keeps moving in on `focus` (x% y%).
+    if (s.img) return `<div class="photo" style="background-image:url('${pathToFileURL(path.join(path.dirname(path.resolve(file)), s.img)).href}');transform-origin:${s.focus}" data-zoom="${s.zoom}"></div><div class="shade"></div><div class="top">${el(0, 'slam', 'big', esc(s.text))}</div>`;
     return `<div class="mid ${s.theme || ''}">${el(0, 'slam', 'hit', `<div class="face">${s.emoji}</div><div class="big">${esc(s.text)}</div>`)}${s.sub ? el(s.subAt ?? 0.5, 'pop', 'sub', esc(s.sub)) : ''}</div>`;
   },
   chat(s) {
@@ -70,6 +72,8 @@ em{font-style:normal;color:#ffe14d}
 .btn{background:#ffe14d;color:#101014;font-size:60px;font-weight:900;border-radius:44px;padding:42px 60px;margin-top:70px}
 .url{font-size:44px;font-weight:800;color:#ffe14d;margin-top:34px}
 .banner{position:absolute;left:0;right:0;top:210px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1.25;z-index:2}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.45) 38%,transparent 55%)}
+.top{position:absolute;left:40px;right:40px;top:200px;text-align:center}.top .big{margin:0;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .log{position:absolute;left:50px;right:50px;top:470px;height:1010px;overflow:hidden}
 .roll{position:absolute;left:0;right:0;top:0}
 .msg{display:flex;gap:22px;align-items:flex-start;margin-bottom:30px;width:max-content;max-width:860px}
@@ -112,6 +116,8 @@ window.seek = (t) => {
         : fx === 'pop' ? 'scale(' + (0.7 + 0.3 * k + 0.08 * Math.sin(p * Math.PI)) + ')' : '';
     });
     s.style.transform = 'translate(' + Math.sin(t * 95) * 16 * shake + 'px,' + Math.cos(t * 80) * 12 * shake + 'px)';
+    const ph = s.querySelector('.photo');
+    if (ph) { const [z0, z1] = ph.dataset.zoom.split(' ').map(Number), d = t - from; ph.style.transform = 'scale(' + (z0 + (z1 - z0) * d / (+s.dataset.to - from) + 0.12 * (1 - ease(Math.min(1, d / 0.2)))) + ')'; }
     const roll = s.querySelector('.roll');
     if (roll) roll.style.top = Math.min(0, 1000 - bottom) + 'px';
   });
