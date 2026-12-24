@@ -129,11 +129,12 @@ em{font-style:normal;color:#ffe14d}
 .bolt{position:absolute;left:50%;top:14%;margin-left:-110px;font-size:190px}
 .tag{position:absolute;left:50%;top:1500px;transform:translateX(-50%);white-space:nowrap;font-size:36px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:24px;padding:12px 28px}
 .dim{position:absolute;inset:0;background:rgba(10,10,14,.74)}
-.ck{position:absolute;left:60px;right:60px;top:520px}
+.check .banner{top:285px}
+.ck{position:absolute;left:60px;right:60px;top:575px}
 .item{display:flex;align-items:center;gap:28px;background:#fff;color:#101014;font-size:58px;font-weight:800;letter-spacing:-.03em;border-radius:34px;padding:30px 36px;margin-bottom:26px}
 .box{flex:none;width:62px;height:62px;border:7px solid #101014;border-radius:14px}
 .s.end{z-index:8}.pin{z-index:7}
-.pin{position:absolute;left:50%;top:1478px;transform:translateX(-50%);white-space:nowrap;font-size:52px;font-weight:900;color:#101014;background:#ffe14d;border:6px solid #101014;border-radius:40px;padding:18px 40px}
+.pin{position:absolute;left:50%;top:1496px;transform:translateX(-50%);white-space:nowrap;font-size:52px;font-weight:900;color:#101014;background:#ffe14d;border:6px solid #101014;border-radius:40px;padding:18px 40px}
 .bar{position:absolute;left:0;top:0;height:12px;background:#ffe14d;z-index:9}`;
 
 const js = `
