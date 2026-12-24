@@ -1,7 +1,7 @@
 {
   "name": "A_친구가혼자집에갔다", "tag": "상황극 · AI로 만든 이미지", "beat": 0,
   "scenes": [
-    { "type": "slam", "sec": 2.0, "img": "img/queue.jpg", "focus": "55% 57%", "zoom": "1.32 1.46", "text": "여행 2일차\n친구가 *혼자*\n*집에 갔다*", "sub": "", "subAt": 0.5 },
+    { "type": "slam", "sec": 2.0, "img": "img/stare.jpg", "focus": "48% 9%", "zoom": "1.35 1.52", "text": "여행 2일차\n친구가 *혼자*\n*집에 갔다*", "sub": "", "subAt": 0.5 },
     { "type": "chat", "sec": 11.6, "banner": "*3시간 전* 대화", "right": "b",
       "people": { "a": { "name": "수진", "emoji": "🤤", "color": "#ffd6d6" }, "b": { "name": "민지", "emoji": "😪", "color": "#cfe3ff" } },
       "msgs": [
@@ -15,7 +15,7 @@
         { "t": 8.4, "stamp": "읽음" },
         { "t": 9.8, "out": "민지님이 나갔습니다" }
       ] },
-    { "type": "slam", "sec": 2.2, "img": "img/queue.jpg", "focus": "62% 63%", "zoom": "1.75 1.95", "text": "이거\n*누구 잘못*임?", "sub": "" },
+    { "type": "slam", "sec": 2.2, "img": "img/leave.jpg", "focus": "62% 60%", "zoom": "1.75 1.4", "text": "이거\n*누구 잘못*임?", "sub": "" },
     { "type": "versus", "sec": 3.4, "rank": "사실 *유형*이 달랐을 뿐", "a": { "emoji": "🤤", "name": "먹방 순례형", "line": "먹으러 옴" }, "b": { "emoji": "😪", "name": "힐링 충전형", "line": "쉬러 옴" } },
     { "type": "end", "sec": 3.0, "text": "싸우기 전에\n*친구한테 보내*", "sub": "여행 유형 테스트 · 1분", "btn": "프로필 링크" }
   ]
