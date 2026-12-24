@@ -17,6 +17,24 @@
   },
   "reels": [
     {
+      "cover": "travel-mix",
+      "slug": "travel-korea",
+      "hook": "호떡 사 왔는데 얘 왜 이럼 ㅋㅋ",
+      "btn": "진짜 내 여행 유형 확인하기"
+    },
+    {
+      "cover": "chat-mix",
+      "slug": "chat-style",
+      "hook": "\"응.\" 한 글자 받은 친구 표정 ㅋㅋ",
+      "btn": "진짜 내 말투 확인하기"
+    },
+    {
+      "cover": "newyear-mix",
+      "slug": "newyear-plan",
+      "hook": "갓생 선언한 애, 1월 4일 근황 ㅋㅋ",
+      "btn": "진짜 내 유형 확인하기"
+    },
+    {
       "cover": "travel-check",
       "slug": "travel-korea",
       "hook": "먹으러 여행 가는 사람, 몇 개 해당?",
