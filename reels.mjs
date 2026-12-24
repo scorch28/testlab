@@ -92,6 +92,7 @@ em{font-style:normal;color:#ffe14d}
 .face{font-size:300px;line-height:1.15}
 .big{font-size:132px;font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:24px}
 .sub{font-size:60px;font-weight:700;color:#c9c9d2;margin-top:36px;line-height:1.4}
+.end .sub{font-size:74px;font-weight:800;color:#101014}
 .btn{background:#ffe14d;color:#101014;font-size:60px;font-weight:900;border-radius:44px;padding:42px 60px;margin-top:70px}
 .url{font-size:44px;font-weight:800;color:#ffe14d;margin-top:34px}
 .banner{position:absolute;left:0;right:0;top:210px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1.25;z-index:2}
