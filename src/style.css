@@ -109,3 +109,8 @@ h3{font-size:15px;margin:16px 0 4px;color:var(--c)}
 .gear small{display:block;font-size:13px;color:var(--sub);line-height:1.45}
 .ad{font-size:13px;color:var(--sub);margin-top:4px}
 html[lang=th] body{word-break:normal}
+.reel{display:block;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.08);margin-top:16px}
+.reel img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 0}
+.reel>div{padding:18px 20px 20px}
+.reel b{display:block;font-size:20px;line-height:1.35;margin-top:8px}
+.reel p{color:var(--sub);font-size:14px;margin-top:4px}

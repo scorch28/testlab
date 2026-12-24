@@ -60,7 +60,7 @@ const PAGES = ['about', 'privacy', ...(site.contact ? ['contact'] : [])];
 for (const c of contents) {
   const fail = (m) => { throw new Error(`[${c.slug}] ${m}`); };
   if (!/^[a-z0-9-]+$/.test(c.slug)) fail('slug must be lowercase letters, digits, hyphens');
-  if ([...LANGS, 'assets', 'about', 'privacy', 'contact'].includes(c.slug)) fail('slug collides with a reserved folder name');
+  if ([...LANGS, 'assets', 'about', 'privacy', 'contact', 'go'].includes(c.slug)) fail('slug collides with a reserved folder name');
   if (contents.filter((o) => o.slug === c.slug).length > 1) fail('duplicate slug');
   if (!c.text[DEF]) fail(`missing ${DEF}.json`);
   if (!c.sources || !c.sources.length) fail('sources are required');
@@ -100,7 +100,7 @@ const ads = site.adsense ? `<meta name="google-adsense-account" content="ca-${si
 
 // ---------- page shell ----------
 // rel: path under the language root ("", "slug/", "slug/r/key/"); langs: languages this page exists in.
-function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg }) {
+function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg, plain }) {
   const s = site.langs[lang];
   const u = UI[lang];
   const alt = Object.fromEntries(langs.map((l) => [l, href(l, rel)]));
@@ -133,7 +133,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, rel)}">
 <meta name="theme-color" content="${bg || '#fff1ee'}">
 <link rel="stylesheet" href="${base}/assets/style.css">
 ${ga}
-${ads}
+${plain ? '<meta name="robots" content="noindex">' : ads}
 ${color ? `<style>:root{--c:${color};--bg:${bg}}</style>` : ''}
 </head>
 <body>
@@ -177,6 +177,30 @@ function hub(lang) {
     image: `${origin}${base}/assets/og-${lang}.png`,
     body: `<div class="hero"><h1>${u.hero}</h1><p>${esc(s.tagline)}</p></div>
 <div class="list">${items}</div>`,
+  }));
+}
+
+// ---------- /go/: where the Instagram profile link lands ----------
+// reels/live.json lists the published reels, newest first. Korean only, no ads, kept out of search and the sitemap.
+function goPage() {
+  const reels = readJson('reels', 'live.json').map((v) => {
+    const t = contents.find((c) => c.slug === v.slug);
+    if (!t || !t.text[DEF]) throw new Error(`[reels/live.json] unknown slug "${v.slug}"`);
+    fs.mkdirSync(path.join(OUT, 'go'), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'reels/cover', `${v.cover}.jpg`), path.join(OUT, 'go', `${v.cover}.jpg`));
+    return { ...v, t };
+  });
+  const card = (v, i) => `<a class="reel" href="${href(DEF, `${v.slug}/`)}"><img src="${base}/go/${v.cover}.jpg" alt="${esc(v.hook)}" width="720" height="960"${i ? ' loading="lazy"' : ''}>
+<div>${i ? '' : '<span class="tag">방금 올린 영상</span>'}<b>${esc(v.t.text[DEF].title)}</b><p>1분이면 끝나요 · 가입 없음</p><span class="btn">${esc(v.btn)}</span></div></a>`;
+  const rest = contents.filter((c) => c.text[DEF] && !reels.some((v) => v.slug === c.slug));
+  write('go/index.html', page({
+    lang: DEF, langs: [DEF], rel: 'go/', plain: true,
+    title: `영상에서 본 테스트 | ${site.langs[DEF].name}`,
+    desc: '인스타 영상에서 본 그 테스트, 바로 하러 가기',
+    image: `${origin}${base}/assets/og-${DEF}.png`,
+    body: `<div class="hero"><h1>영상 보고 왔지? 👀</h1><p>그 테스트 여기 있음 ㅋㅋ</p></div>
+<div class="reels">${reels.map(card).join('\n')}</div>
+<h2>이것도 해봐</h2><div class="all">${rest.map((c) => `<a href="${href(DEF, `${c.slug}/`)}"><span>${c.emoji}</span>${esc(c.text[DEF].title)}</a>`).join('')}</div>`,
   }));
 }
 
@@ -440,6 +464,7 @@ for (const lang of LANGS) {
   for (const c of tools.filter((x) => x.text[lang])) { toolPage(c, lang); urls.push(abs(lang, `${c.slug}/`)); }
   for (const p of PAGES) { docPage(p, lang); urls.push(abs(lang, `${p}/`)); }
 }
+goPage();
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}
