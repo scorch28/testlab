@@ -1,0 +1,102 @@
+{
+  "name": "H_카톡말투",
+  "slug": "chat-style",
+  "beat": 0,
+  "scenes": [
+    {
+      "type": "slam",
+      "sec": 2.1,
+      "bright": true,
+      "img": "img/chat1.jpg",
+      "focus": "50% 55%",
+      "zoom": "1.1 1.28",
+      "text": "친구한테\n*\"응.\"* 이라고 옴"
+    },
+    {
+      "type": "chat",
+      "sec": 8.2,
+      "banner": "문제의 *그 카톡*",
+      "right": "a",
+      "people": {
+        "a": {
+          "name": "나",
+          "emoji": "😱",
+          "color": "#ffe14d"
+        },
+        "b": {
+          "name": "친구",
+          "emoji": "😶",
+          "color": "#ffffff"
+        }
+      },
+      "msgs": [
+        {
+          "t": 0,
+          "who": "a",
+          "text": "오늘 재밌었어 ㅋㅋㅋㅋ"
+        },
+        {
+          "t": 1.0,
+          "who": "b",
+          "text": "응."
+        },
+        {
+          "t": 2.1,
+          "who": "a",
+          "text": "...화났어?"
+        },
+        {
+          "t": 3.2,
+          "who": "b",
+          "text": "아니."
+        },
+        {
+          "t": 4.3,
+          "stamp": "30분째 고민 중"
+        },
+        {
+          "t": 5.4,
+          "who": "a",
+          "text": "내가 다 미안해 ㅠㅠ"
+        },
+        {
+          "t": 6.5,
+          "who": "b",
+          "text": "뭐가."
+        }
+      ]
+    },
+    {
+      "type": "slam",
+      "sec": 2.3,
+      "bright": true,
+      "img": "img/chat2.jpg",
+      "focus": "50% 55%",
+      "zoom": "1.1 1.28",
+      "text": "그 시각\n*친구* ㅋㅋㅋ"
+    },
+    {
+      "type": "versus",
+      "sec": 3.4,
+      "rank": "너는 *어느 쪽*?",
+      "a": {
+        "emoji": "😶",
+        "name": "마침표파",
+        "line": "화난 거\n아닙니다."
+      },
+      "b": {
+        "emoji": "🤣",
+        "name": "ㅋㅋㅋ파",
+        "line": "ㅋ 하나만 와도\n불안함"
+      }
+    },
+    {
+      "type": "end",
+      "theme": "yellow",
+      "sec": 3.0,
+      "text": "*마침표 찍는 애*\n소환해 ㅋㅋ",
+      "sub": "내 카톡 말투 유형 테스트 · 1분",
+      "btn": ""
+    }
+  ]
+}

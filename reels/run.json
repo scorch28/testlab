@@ -1,0 +1,65 @@
+{
+  "name": "G_러닝",
+  "slug": "run-style",
+  "beat": 126,
+  "scenes": [
+    {
+      "type": "slam",
+      "sec": 1.8,
+      "bright": true,
+      "img": "img/run1.jpg",
+      "focus": "50% 42%",
+      "zoom": "1.05 1.2",
+      "text": "러닝\n*1분째* 😎"
+    },
+    {
+      "type": "slam",
+      "sec": 2.4,
+      "bright": true,
+      "img": "img/run2.jpg",
+      "focus": "58% 72%",
+      "zoom": "1.15 1.4",
+      "text": "러닝\n*3분째* ㅋㅋㅋ"
+    },
+    {
+      "type": "slam",
+      "sec": 2.4,
+      "bright": true,
+      "img": "img/run3.jpg",
+      "focus": "53% 22%",
+      "zoom": "1.0 1.12",
+      "text": "그 옆을 지나가는\n*찐고수*"
+    },
+    {
+      "type": "slam",
+      "sec": 1.7,
+      "theme": "yellow",
+      "emoji": "🤣",
+      "text": "아 이거\n*완전 나잖아*",
+      "sub": ""
+    },
+    {
+      "type": "versus",
+      "sec": 3.4,
+      "rank": "너는 *어느 쪽*?",
+      "a": {
+        "emoji": "🥵",
+        "name": "풀악셀",
+        "line": "3분 뛰고\n30분 누움"
+      },
+      "b": {
+        "emoji": "🐢",
+        "name": "슬로우",
+        "line": "웃으면서\n계속 뜀"
+      }
+    },
+    {
+      "type": "end",
+      "theme": "yellow",
+      "sec": 3.0,
+      "text": "*3분 컷 날 애*\n소환해 ㅋㅋ",
+      "sub": "나한테 맞는 러닝 찾기 · 1분",
+      "btn": ""
+    }
+  ]
+}

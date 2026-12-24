@@ -99,7 +99,7 @@ em{font-style:normal;color:#ffe14d}
 .photo{position:absolute;inset:0;background-size:cover;background-position:center}.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.45) 38%,transparent 55%)}
 .shade.light{background:linear-gradient(rgba(0,0,0,.28),transparent 40%)}
 .top .big{-webkit-text-stroke:22px #101014;paint-order:stroke fill}
-.top{position:absolute;left:40px;right:40px;top:275px;text-align:center}.top .big{margin:0;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.top{position:absolute;left:40px;right:40px;top:300px;text-align:center}.top .big{margin:0;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .log{position:absolute;left:50px;right:50px;top:470px;height:1010px;overflow:hidden}
 .roll{position:absolute;left:0;right:0;top:0}
 .msg{display:flex;gap:22px;align-items:flex-start;margin-bottom:30px;width:max-content;max-width:860px}

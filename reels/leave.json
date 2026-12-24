@@ -1,0 +1,50 @@
+{
+  "name": "F_연차",
+  "slug": "leave-2027",
+  "beat": 120,
+  "scenes": [
+    {
+      "type": "slam",
+      "sec": 2.0,
+      "bright": true,
+      "img": "img/leave1.jpg",
+      "focus": "45% 48%",
+      "zoom": "1.0 1.14",
+      "text": "2027 달력 본\n*직장인 표정*"
+    },
+    {
+      "type": "slam",
+      "sec": 2.4,
+      "bright": true,
+      "img": "img/leave2.jpg",
+      "focus": "42% 55%",
+      "zoom": "1.0 1.14",
+      "text": "추석에 연차 *2개*\n*9일 잠수* ㅋㅋㅋ"
+    },
+    {
+      "type": "slam",
+      "sec": 2.3,
+      "bright": true,
+      "img": "img/leave3.jpg",
+      "focus": "48% 72%",
+      "zoom": "1.25 1.5",
+      "text": "같은 시각\n*팀장님*"
+    },
+    {
+      "type": "slam",
+      "sec": 2.8,
+      "theme": "yellow",
+      "emoji": "🏖️",
+      "text": "9/13 + 9/17\n딱 *두 장* 쓰면",
+      "sub": "9월 11일(토) ~ 19일(일) 풀로 쉼"
+    },
+    {
+      "type": "end",
+      "theme": "yellow",
+      "sec": 3.0,
+      "text": "이거 *먼저 본 애*가\n이김 ㅋㅋ",
+      "sub": "2027 연차 황금 조합 계산기",
+      "btn": ""
+    }
+  ]
+}
