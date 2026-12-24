@@ -1,0 +1,168 @@
+// Story-style vertical videos with sound effects (promo.mjs makes the plain card videos).
+//   node reels.mjs <reels/file.json> [outDir]
+// The first frame must already carry the hook: nothing fades in from an empty screen.
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const [file, outArg] = process.argv.slice(2);
+if (!file) { console.error('usage: node reels.mjs <reels/file.json> [outDir]'); process.exit(1); }
+const v = JSON.parse(fs.readFileSync(file, 'utf8'));
+const OUT = path.resolve(outArg || path.join(ROOT, 'promo-out', 'reels'));
+fs.mkdirSync(OUT, { recursive: true });
+const FPS = 30, W = 1080, H = 1920;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+const font = pathToFileURL(path.join(ROOT, 'node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2')).href;
+
+// ---------- scenes ----------
+// data-t: seconds after the scene starts; data-fx: how the element arrives (pop | slam | left | right | none)
+const sfx = []; // [time, kind]
+let at = 0;
+const el = (t, fx, cls, html) => `<div class="a ${cls}" data-t="${t}" data-fx="${fx}">${html}</div>`;
+const scene = {
+  slam(s) {
+    sfx.push([at, 'boom']);
+    return `<div class="mid ${s.theme || ''}">${el(0, 'slam', 'hit', `<div class="face">${s.emoji}</div><div class="big">${esc(s.text)}</div>`)}${s.sub ? el(s.subAt ?? 0.5, 'pop', 'sub', esc(s.sub)) : ''}</div>`;
+  },
+  chat(s) {
+    const rows = s.msgs.map((m, i) => {
+      const t = m.t; sfx.push([at + t, m.out ? 'boom' : m.stamp ? 'tick' : 'pop']);
+      if (m.stamp) return el(t, 'pop', 'stamp', esc(m.stamp));
+      if (m.out) return el(t, 'slam', 'out', esc(m.out));
+      const p = s.people[m.who];
+      return el(t, m.who === s.right ? 'right' : 'left', `msg ${m.who === s.right ? 'r' : 'l'}`,
+        `<div class="av">${p.emoji}</div><div><div class="nm">${esc(p.name)}</div><div class="bub" style="background:${p.color}">${esc(m.text)}</div></div>`);
+    }).join('');
+    return `<div class="banner">${esc(s.banner)}</div><div class="log"><div class="roll">${rows}</div></div>`;
+  },
+  versus(s) {
+    sfx.push([at, 'whoosh'], [at + 0.22, 'boom'], [at + 0.95, 'pop'], [at + 1.3, 'pop']);
+    const side = (p, fx, c) => `<div class="side ${c}">${el(0, fx, 'face', p.emoji)}${el(0, fx, 'who', esc(p.name))}${el(c === 'x' ? 0.95 : 1.3, 'pop', 'line', esc(p.line))}</div>`;
+    return `${el(0, 'none', 'rank', esc(s.rank))}<div class="vs">${side(s.a, 'left', 'x')}${side(s.b, 'right', 'y')}<div class="bolt a" data-t="0.22" data-fx="slam">💥</div></div>`;
+  },
+  end(s) {
+    sfx.push([at, 'ding'], [at + 0.8, 'pop']);
+    return `<div class="mid">${el(0, 'pop', 'big', esc(s.text))}${el(0.35, 'pop', 'sub', esc(s.sub))}${el(0.8, 'pop', 'btn', esc(s.btn))}${el(0.8, 'pop', 'url', 'jjanbox.com')}</div>`;
+  },
+};
+const body = v.scenes.map((s) => {
+  const h = `<div class="s ${s.type} ${s.theme || ''}" data-from="${at}" data-to="${at + s.sec}">${scene[s.type](s)}</div>`;
+  at += s.sec; return h;
+}).join('');
+const total = at;
+
+const css = `
+@font-face{font-family:P;src:url("${font}") format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101014;color:#fff;font-family:P,sans-serif;word-break:keep-all;overflow:hidden}
+em{font-style:normal;color:#ffe14d}
+.s{position:absolute;inset:0;visibility:hidden}
+.s.red{background:#e0262b}.s.yellow{background:#ffd91a;color:#101014}.yellow em{color:#e0162b}.yellow .sub{color:#3a3a10}.s.red .sub{color:#fff}
+.mid{position:absolute;left:70px;right:70px;top:230px;height:1230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.face{font-size:300px;line-height:1.15}
+.big{font-size:132px;font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:24px}
+.sub{font-size:60px;font-weight:700;color:#c9c9d2;margin-top:36px;line-height:1.4}
+.btn{background:#ffe14d;color:#101014;font-size:60px;font-weight:900;border-radius:44px;padding:42px 60px;margin-top:70px}
+.url{font-size:44px;font-weight:800;color:#ffe14d;margin-top:34px}
+.banner{position:absolute;left:0;right:0;top:210px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1.25;z-index:2}
+.log{position:absolute;left:50px;right:50px;top:470px;height:1010px;overflow:hidden}
+.roll{position:absolute;left:0;right:0;top:0}
+.msg{display:flex;gap:22px;align-items:flex-start;margin-bottom:30px;width:max-content;max-width:860px}
+.msg.r{flex-direction:row-reverse;margin-left:auto;text-align:right}
+.av{font-size:100px;line-height:1.1;flex:none}
+.nm{font-size:34px;font-weight:700;color:#9a9aa6;margin-bottom:10px}
+.bub{display:inline-block;color:#101014;font-size:58px;font-weight:800;line-height:1.35;border-radius:38px;padding:26px 36px;text-align:left}
+.stamp{width:max-content;margin:0 auto 34px;font-size:40px;font-weight:700;color:#c9c9d2;background:#26262e;border-radius:30px;padding:14px 34px}
+.out{width:max-content;margin:20px auto 0;font-size:66px;font-weight:900;background:#ff3b3b;border-radius:30px;padding:28px 48px}
+.rank{position:absolute;left:0;right:0;top:215px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-.04em}
+.vs{position:absolute;left:0;right:0;top:390px;height:1060px;display:flex}
+.side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+.x{background:#e5383b}.y{background:#2563eb}
+.side .face{font-size:280px}
+.who{font-size:74px;font-weight:900;letter-spacing:-.03em;margin-top:16px}
+.line{background:#fff;color:#101014;font-size:56px;font-weight:900;line-height:1.3;border-radius:34px;padding:30px 30px;margin-top:44px}
+.bolt{position:absolute;left:50%;top:14%;margin-left:-110px;font-size:190px}
+.tag{position:absolute;left:50%;top:1500px;transform:translateX(-50%);white-space:nowrap;font-size:36px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:24px;padding:12px 28px}
+.bar{position:absolute;left:0;top:0;height:12px;background:#ffe14d;z-index:9}`;
+
+const js = `
+const ease = (p) => 1 - Math.pow(1 - p, 3);
+window.seek = (t) => {
+  document.querySelector('.bar').style.width = (t / ${total} * 100) + '%';
+  document.querySelectorAll('.s').forEach((s) => {
+    const from = +s.dataset.from, on = t >= from - 1e-6 && t < +s.dataset.to - 1e-6;
+    s.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    let shake = 0, bottom = 0;
+    s.querySelectorAll('.a').forEach((e) => {
+      const d = t - from - e.dataset.t, fx = e.dataset.fx;
+      const p = Math.min(1, Math.max(0, d / (fx === 'slam' ? 0.16 : 0.22))), k = ease(p);
+      const shown = d >= -1e-6;
+      e.style.opacity = shown ? 1 : 0;
+      if (shown) bottom = Math.max(bottom, e.offsetTop + e.offsetHeight);
+      if (shown && fx === 'slam' && d < 0.45) shake = Math.max(shake, 1 - d / 0.45);
+      e.style.transform = fx === 'slam' ? 'scale(' + (1.22 - 0.22 * k) + ')'
+        : fx === 'left' ? 'translateX(' + (k - 1) * 420 + 'px)'
+        : fx === 'right' ? 'translateX(' + (1 - k) * 420 + 'px)'
+        : fx === 'pop' ? 'scale(' + (0.7 + 0.3 * k + 0.08 * Math.sin(p * Math.PI)) + ')' : '';
+    });
+    s.style.transform = 'translate(' + Math.sin(t * 95) * 16 * shake + 'px,' + Math.cos(t * 80) * 12 * shake + 'px)';
+    const roll = s.querySelector('.roll');
+    if (roll) roll.style.top = Math.min(0, 1000 - bottom) + 'px';
+  });
+};`;
+
+// ---------- sound: made from scratch, so there is nothing to license ----------
+const SR = 44100, buf = new Float32Array(Math.ceil(total * SR));
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+const add = (t0, len, fn) => { const s = Math.round(t0 * SR); for (let i = 0; i < len * SR && s + i < buf.length; i++) buf[s + i] += fn(i / SR); };
+const TAU = Math.PI * 2;
+const kinds = {
+  boom: (t) => { add(t, 0.7, (x) => 0.85 * Math.sin(TAU * (45 * x + 9 * (1 - Math.exp(-x * 14)))) * Math.exp(-x * 6)); add(t, 0.12, (x) => 0.35 * rnd() * Math.exp(-x * 40)); },
+  pop: (t) => add(t, 0.12, (x) => 0.45 * Math.sin(TAU * (520 * x + 2600 * x * x)) * Math.exp(-x * 32)),
+  tick: (t) => add(t, 0.05, (x) => 0.4 * Math.sin(TAU * 1800 * x) * Math.exp(-x * 90)),
+  ding: (t) => [880, 1318.5].forEach((f, i) => add(t + i * 0.09, 0.8, (x) => 0.3 * Math.sin(TAU * f * x) * Math.exp(-x * 5))),
+  whoosh: (t) => { let y = 0; add(t, 0.24, (x) => { y += 0.25 * (rnd() - y); return 0.9 * y * Math.sin(Math.PI * x / 0.24); }); },
+};
+sfx.forEach(([t, k]) => kinds[k](t));
+if (v.beat) for (let t = 0, i = 0; t < total; t += 60 / v.beat / 2, i++) {
+  if (i % 2 === 0) add(t, 0.22, (x) => 0.3 * Math.sin(TAU * (50 * x + 4 * (1 - Math.exp(-x * 30)))) * Math.exp(-x * 14));
+  add(t, 0.04, (x) => 0.06 * rnd() * Math.exp(-x * 90));
+}
+const wav = Buffer.alloc(44 + buf.length * 2);
+wav.write('RIFF', 0); wav.writeUInt32LE(36 + buf.length * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+wav.writeUInt32LE(SR, 24); wav.writeUInt32LE(SR * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(buf.length * 2, 40);
+buf.forEach((x, i) => wav.writeInt16LE(Math.round(Math.tanh(x) * 30000), 44 + i * 2));
+
+// ---------- render ----------
+const tmp = path.join(os.tmpdir(), `reels-${process.pid}`);
+fs.writeFileSync(`${tmp}.wav`, wav);
+fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body>${body}<div class="tag">${esc(v.tag)}</div><div class="bar"></div><script>${js}</script></body></html>`);
+const { chromium } = createRequire(import.meta.url)('playwright');
+const browser = await chromium.launch();
+const frames = Math.round(total * FPS), N = 4;
+const pages = await Promise.all(Array.from({ length: N }, async () => {
+  const p = await browser.newPage({ viewport: { width: W, height: H } });
+  await p.goto(pathToFileURL(`${tmp}.html`).href); await p.evaluate(() => document.fonts.ready); return p;
+}));
+const wide = await pages[0].evaluate((W) => [...document.querySelectorAll('.a')].filter((e) => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > W; }).map((e) => e.textContent), W);
+if (wide.length) throw new Error('wider than the screen: ' + wide.join(' | '));
+const mp4 = path.join(OUT, `${v.name}.mp4`);
+const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-i', `${tmp}.wav`,
+  '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
+const done = once(ff, 'close');
+for (let i = 0; i < frames; i += N) {
+  const shots = await Promise.all(pages.map(async (p, j) => { if (i + j >= frames) return null; await p.evaluate((t) => window.seek(t), (i + j) / FPS); return p.screenshot({ type: 'jpeg', quality: 92 }); }));
+  for (const b of shots) if (b && !ff.stdin.write(b)) await once(ff.stdin, 'drain');
+}
+ff.stdin.end();
+const [code] = await done;
+await browser.close();
+for (const e of ['wav', 'html']) fs.rmSync(`${tmp}.${e}`, { force: true });
+if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
+console.log(`${v.name}.mp4  ${total.toFixed(1)}s`);

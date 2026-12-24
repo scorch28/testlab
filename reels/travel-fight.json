@@ -1,0 +1,22 @@
+{
+  "name": "A_친구가혼자집에갔다", "tag": "상황극입니다", "beat": 0,
+  "scenes": [
+    { "type": "slam", "sec": 1.7, "theme": "red", "emoji": "😡", "text": "여행 2일차\n친구가 *혼자*\n*집에 갔다*", "sub": "", "subAt": 0.5 },
+    { "type": "chat", "sec": 11.6, "banner": "*3시간 전* 대화", "right": "b",
+      "people": { "a": { "name": "현우", "emoji": "🤤", "color": "#ffd6d6" }, "b": { "name": "민지", "emoji": "😪", "color": "#cfe3ff" } },
+      "msgs": [
+        { "t": 0, "who": "a", "text": "여기 웨이팅 2시간이래 ㅋㅋ" },
+        { "t": 0.8, "who": "a", "text": "줄 서자!!" },
+        { "t": 1.8, "who": "b", "text": "2시간...?" },
+        { "t": 2.7, "who": "b", "text": "나 어제 5시간 잤어" },
+        { "t": 4.0, "who": "a", "text": "여기까지 와서\n안 먹는다고?" },
+        { "t": 5.4, "who": "b", "text": "난 쉬러 왔거든" },
+        { "t": 6.8, "who": "a", "text": "쉴 거면\n집에 있지 왜 왔어" },
+        { "t": 8.4, "stamp": "읽음" },
+        { "t": 9.8, "out": "민지님이 나갔습니다" }
+      ] },
+    { "type": "slam", "sec": 2.2, "theme": "yellow", "emoji": "🤔", "text": "이거\n*누구 잘못*임?", "sub": "" },
+    { "type": "versus", "sec": 3.4, "rank": "사실 *유형*이 달랐을 뿐", "a": { "emoji": "🤤", "name": "먹방 순례형", "line": "먹으러 옴" }, "b": { "emoji": "😪", "name": "힐링 충전형", "line": "쉬러 옴" } },
+    { "type": "end", "sec": 3.0, "text": "싸우기 전에\n*친구한테 보내*", "sub": "여행 유형 테스트 · 1분", "btn": "프로필 링크" }
+  ]
+}

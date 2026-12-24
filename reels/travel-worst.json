@@ -1,0 +1,11 @@
+{
+  "name": "B_같이가면싸우는조합", "tag": "짠박스 마음대로 정한 순위입니다", "beat": 124,
+  "scenes": [
+    { "type": "slam", "sec": 2.0, "theme": "yellow", "emoji": "💔", "text": "여행 가서\n*손절하는 조합*\n1위는?", "sub": "너랑 걔일 수도", "subAt": 0.8 },
+    { "type": "versus", "sec": 3.5, "rank": "3위", "a": { "emoji": "🤓", "name": "역사 덕후", "line": "박물관\n3시간" }, "b": { "emoji": "🤳", "name": "핫플 사냥꾼", "line": "팝업 줄\n3시간" } },
+    { "type": "versus", "sec": 3.5, "rank": "2위", "a": { "emoji": "🤳", "name": "핫플 사냥꾼", "line": "하루에\n9곳" }, "b": { "emoji": "🫠", "name": "힐링족", "line": "하루에\n1곳" } },
+    { "type": "slam", "sec": 1.3, "theme": "red", "emoji": "🚨", "text": "*대망의 1위*", "sub": "" },
+    { "type": "versus", "sec": 4.0, "rank": "*1위*", "a": { "emoji": "🤤", "name": "먹방러", "line": "아침 7시\n오픈런" }, "b": { "emoji": "😴", "name": "힐링족", "line": "낮 12시\n기상" } },
+    { "type": "end", "sec": 3.2, "text": "걔는\n*무슨 유형*일까?", "sub": "여행 가기 전에 확인해", "btn": "프로필 링크 · 1분" }
+  ]
+}
