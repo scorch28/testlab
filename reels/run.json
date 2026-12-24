@@ -5,59 +5,44 @@
   "scenes": [
     {
       "type": "slam",
-      "sec": 1.8,
-      "bright": true,
-      "img": "img/run1.jpg",
-      "focus": "50% 42%",
-      "zoom": "1.05 1.2",
-      "text": "러닝\n*1분째* 😎"
-    },
-    {
-      "type": "slam",
       "sec": 2.4,
       "bright": true,
       "img": "img/run2.jpg",
       "focus": "58% 72%",
-      "zoom": "1.15 1.4",
-      "text": "러닝\n*3분째* ㅋㅋㅋ"
+      "zoom": "1.15 1.36",
+      "text": "10분 뛰고 뻗었다면\n*이거* 몰라서임"
     },
     {
       "type": "slam",
-      "sec": 2.4,
+      "sec": 2.0,
+      "bright": true,
+      "img": "img/run1.jpg",
+      "focus": "50% 42%",
+      "zoom": "1.0 1.12",
+      "text": "보통 처음부터\n*풀악셀* 밟음 ㅋㅋ"
+    },
+    {
+      "type": "slam",
+      "sec": 2.6,
       "bright": true,
       "img": "img/run3.jpg",
       "focus": "53% 22%",
       "zoom": "1.0 1.12",
-      "text": "그 옆을 지나가는\n*찐고수*"
+      "text": "근데 평균 *71세*가\n*12주* 뛴 방법 있음"
     },
     {
       "type": "slam",
-      "sec": 2.2,
-      "theme": "red",
-      "emoji": "🤦",
-      "text": "무작정 뛰니까\n*3분 컷*이지 ㅋㅋ",
-      "sub": ""
-    },
-    {
-      "type": "versus",
-      "sec": 3.6,
-      "rank": "너한테 *맞는 러닝*은?",
-      "a": {
-        "emoji": "🔥",
-        "name": "인터벌",
-        "line": "짧고\n굵게"
-      },
-      "b": {
-        "emoji": "🐢",
-        "name": "슬로우",
-        "line": "웃으면서\n천천히"
-      }
+      "sec": 3.2,
+      "theme": "yellow",
+      "emoji": "🐢",
+      "text": "*1분* 뛰고\n*1분* 걷기",
+      "sub": "걷는 속도로 천천히\n2017년 해외 논문에 나온 방법"
     },
     {
       "type": "end",
       "theme": "yellow",
       "sec": 3.6,
-      "text": "*내 러닝 스타일*\n1분 만에 찾기",
+      "text": "그럼 *나한테 맞는*\n러닝은?",
       "sub": "질문에 답하면\n4가지 중 딱 하나 골라줌",
       "btn": ""
     }

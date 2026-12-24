@@ -5,45 +5,45 @@
   "scenes": [
     {
       "type": "slam",
-      "sec": 2.0,
-      "bright": true,
-      "img": "img/leave1.jpg",
-      "focus": "45% 48%",
-      "zoom": "1.0 1.14",
-      "text": "2027 달력 본\n*직장인 표정*"
-    },
-    {
-      "type": "slam",
       "sec": 2.4,
       "bright": true,
       "img": "img/leave2.jpg",
       "focus": "42% 55%",
       "zoom": "1.0 1.14",
-      "text": "추석에 연차 *2개*\n*9일 잠수* ㅋㅋㅋ"
+      "text": "연차 2개로 9일 쉼\n*이 날짜* 모르면 손해"
     },
     {
       "type": "slam",
-      "sec": 2.3,
+      "sec": 2.0,
       "bright": true,
       "img": "img/leave3.jpg",
       "focus": "48% 72%",
       "zoom": "1.25 1.5",
-      "text": "같은 시각\n*팀장님*"
+      "text": "아직 *모르는*\n팀장님 ㅋㅋ"
     },
     {
       "type": "slam",
-      "sec": 2.8,
+      "sec": 3.0,
       "theme": "yellow",
-      "emoji": "🏖️",
-      "text": "9/13 + 9/17\n딱 *두 장* 쓰면",
-      "sub": "9월 11일(토) ~ 19일(일) 풀로 쉼"
+      "emoji": "🤫",
+      "text": "9/13 + 9/17\n*이 두 장*임",
+      "sub": "추석 끼고\n9월 11일(토) ~ 19일(일)"
+    },
+    {
+      "type": "slam",
+      "sec": 2.0,
+      "bright": true,
+      "img": "img/leave1.jpg",
+      "focus": "45% 48%",
+      "zoom": "1.0 1.14",
+      "text": "근데 이런 날\n*더 있음*"
     },
     {
       "type": "end",
       "theme": "yellow",
-      "sec": 3.4,
-      "text": "이거 *먼저 본 애*가\n이김 ㅋㅋ",
-      "sub": "내 연차로 *며칠 쉬는지*\n바로 계산됨",
+      "sec": 3.6,
+      "text": "나머지 날짜는\n*여기* 다 있음",
+      "sub": "연차 개수만 고르면\n황금 조합 바로 나옴",
       "btn": ""
     }
   ]

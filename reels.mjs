@@ -138,7 +138,7 @@ window.seek = async (t) => {
       e.style.opacity = shown ? 1 : 0;
       if (shown) bottom = Math.max(bottom, e.offsetTop + e.offsetHeight);
       if (shown && fx === 'slam' && d < 0.45) shake = Math.max(shake, 1 - d / 0.45);
-      e.style.transform = fx === 'slam' ? 'scale(' + (1.22 - 0.22 * k) + ')'
+      e.style.transform = fx === 'slam' ? 'scale(' + (1 + (e.closest('.top') ? 0.05 : 0.22) * (1 - k)) + ')'
         : fx === 'left' ? 'translateX(' + (k - 1) * 420 + 'px)'
         : fx === 'right' ? 'translateX(' + (1 - k) * 420 + 'px)'
         : fx === 'pop' ? 'scale(' + (0.7 + 0.3 * k + 0.08 * Math.sin(p * Math.PI)) + ')' : '';
