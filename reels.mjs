@@ -22,6 +22,10 @@ const font = pathToFileURL(path.join(ROOT, 'node_modules/pretendard/dist/web/var
 const tmp = path.join(os.tmpdir(), `reels-${process.pid}`);
 const clips = []; // [start time, mono samples]
 
+// The number of the quiz (`slug`) on jjanbox.com/go, shown on the last scene.
+const no = v.slug && JSON.parse(fs.readFileSync(path.join(ROOT, 'reels/live.json'), 'utf8')).numbers[v.slug];
+if (v.slug && !no) throw new Error(`no number for "${v.slug}" in reels/live.json`);
+
 // *highlight* works within one line only; a pair split over lines would print the stars.
 for (const l of fs.readFileSync(file, 'utf8').split(/\r?\n|\\n/)) if ((l.match(/\*/g) || []).length % 2) throw new Error(`Unpaired * in: ${l.trim()}`);
 
@@ -67,7 +71,7 @@ const scene = {
   },
   end(s) {
     sfx.push([at, 'ding'], [at + 0.8, 'pop']);
-    return `<div class="mid">${el(0, 'pop', 'big', esc(s.text))}${el(0.35, 'pop', 'sub', esc(s.sub))}${el(0.8, 'pop', 'btn', esc(s.btn))}${el(0.8, 'pop', 'url', 'jjanbox.com')}</div>`;
+    return `<div class="mid">${el(0, 'pop', 'big', esc(s.text))}${el(0.35, 'pop', 'sub', esc(s.sub))}${el(0.8, 'pop', 'btn', no ? `프로필 링크 → ${no}번` : esc(s.btn))}${el(0.8, 'pop', 'url', 'jjanbox.com')}</div>`;
   },
 };
 const body = v.scenes.map((s) => {

@@ -1,3 +1,9 @@
-[
-  { "cover": "newyear", "slug": "newyear-plan", "hook": "1월 1일 갓생 산다던 애, 1월 4일 근황 ㅋㅋㅋ", "btn": "나는 며칠컷? 확인하기" }
-]
+{
+  "numbers": {
+    "newyear-plan": 1, "travel-korea": 2, "run-style": 3, "run-check": 4, "leave-2027": 5, "habit-date": 6, "who-exercise": 7,
+    "travel-japan": 8, "travel-shanghai": 9, "travel-thailand": 10, "travel-vietnam": 11, "travel-france": 12, "chat-style": 13, "chronotype": 14
+  },
+  "reels": [
+    { "cover": "newyear", "slug": "newyear-plan", "hook": "1월 1일 갓생 산다던 애, 1월 4일 근황 ㅋㅋㅋ", "btn": "나는 며칠컷? 확인하기" }
+  ]
+}

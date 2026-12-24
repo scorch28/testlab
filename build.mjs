@@ -181,26 +181,38 @@ function hub(lang) {
 }
 
 // ---------- /go/: where the Instagram profile link lands ----------
-// reels/live.json lists the published reels, newest first. Korean only, no ads, kept out of search and the sitemap.
+// reels/live.json: `numbers` gives every quiz a number that is shown inside its reels, so a number must never change
+// or be reused; `reels` lists the published reels, newest first. Korean only, no ads, kept out of search and the sitemap.
 function goPage() {
-  const reels = readJson('reels', 'live.json').map((v) => {
-    const t = contents.find((c) => c.slug === v.slug);
-    if (!t || !t.text[DEF]) throw new Error(`[reels/live.json] unknown slug "${v.slug}"`);
+  const live = readJson('reels', 'live.json');
+  const all = contents.filter((c) => c.text[DEF]);
+  for (const c of all) if (!live.numbers[c.slug]) throw new Error(`[reels/live.json] "${c.slug}" needs a number`);
+  const nos = Object.values(live.numbers);
+  if (new Set(nos).size !== nos.length) throw new Error('[reels/live.json] a number is used twice');
+  for (const v of live.reels) if (!all.some((c) => c.slug === v.slug)) throw new Error(`[reels/live.json] unknown slug "${v.slug}"`);
+  all.sort((x, y) => live.numbers[x.slug] - live.numbers[y.slug]);
+  const link = (c) => href(DEF, `${c.slug}/`);
+  const cover = (v) => {
     fs.mkdirSync(path.join(OUT, 'go'), { recursive: true });
     fs.copyFileSync(path.join(ROOT, 'reels/cover', `${v.cover}.jpg`), path.join(OUT, 'go', `${v.cover}.jpg`));
-    return { ...v, t };
-  });
-  const card = (v, i) => `<a class="reel" href="${href(DEF, `${v.slug}/`)}"><img src="${base}/go/${v.cover}.jpg" alt="${esc(v.hook)}" width="720" height="960"${i ? ' loading="lazy"' : ''}>
-<div>${i ? '' : '<span class="tag">방금 올린 영상</span>'}<b>${esc(v.t.text[DEF].title)}</b><p>1분이면 끝나요 · 가입 없음</p><span class="btn">${esc(v.btn)}</span></div></a>`;
-  const rest = contents.filter((c) => c.text[DEF] && !reels.some((v) => v.slug === c.slug));
+    return `${base}/go/${v.cover}.jpg`;
+  };
+  const top = live.reels[0];
+  const t = all.find((c) => c.slug === top.slug);
+  const row = (c) => {
+    const mine = live.reels.filter((v) => v.slug === c.slug).slice(0, 3); // the newest three covers of this quiz
+    return `<a href="${link(c)}"><i>${live.numbers[c.slug]}</i><div><b>${c.emoji} ${esc(c.text[DEF].title)}</b>${mine.length ? `<div class="shots">${mine.map((v) => `<img src="${cover(v)}" alt="${esc(v.hook)}" width="720" height="960" loading="lazy">`).join('')}</div>` : ''}</div></a>`;
+  };
   write('go/index.html', page({
     lang: DEF, langs: [DEF], rel: 'go/', plain: true,
     title: `영상에서 본 테스트 | ${site.langs[DEF].name}`,
-    desc: '인스타 영상에서 본 그 테스트, 바로 하러 가기',
+    desc: '인스타 영상에서 본 그 테스트, 번호만 누르면 바로 시작',
     image: `${origin}${base}/assets/og-${DEF}.png`,
-    body: `<div class="hero"><h1>영상 보고 왔지? 👀</h1><p>그 테스트 여기 있음 ㅋㅋ</p></div>
-<div class="reels">${reels.map(card).join('\n')}</div>
-<h2>이것도 해봐</h2><div class="all">${rest.map((c) => `<a href="${href(DEF, `${c.slug}/`)}"><span>${c.emoji}</span>${esc(c.text[DEF].title)}</a>`).join('')}</div>`,
+    body: `<div class="hero"><h1>영상에서 몇 번 봤어? 👀</h1><p>번호 누르면 바로 시작 ㄱㄱ</p></div>
+<div class="nums">${all.map((c) => `<a href="${link(c)}" aria-label="${live.numbers[c.slug]}번 ${esc(c.text[DEF].title)}">${live.numbers[c.slug]}</a>`).join('')}</div>
+<a class="reel" href="${link(t)}"><img src="${cover(top)}" alt="${esc(top.hook)}" width="720" height="960">
+<div><span class="tag">방금 올린 영상 · ${live.numbers[t.slug]}번</span><b>${esc(t.text[DEF].title)}</b><p>1분이면 끝나요 · 가입 없음</p><span class="btn">${esc(top.btn)}</span></div></a>
+<h2>번호 기억 안 나면 여기서 찾기</h2><div class="golist">${all.map(row).join('')}</div>`,
   }));
 }
 

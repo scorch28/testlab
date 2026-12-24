@@ -114,3 +114,11 @@ html[lang=th] body{word-break:normal}
 .reel>div{padding:18px 20px 20px}
 .reel b{display:block;font-size:20px;line-height:1.35;margin-top:8px}
 .reel p{color:var(--sub);font-size:14px;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nums a{background:#fff;border-radius:14px;padding:12px 0;text-align:center;font-size:20px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.nums a:active{background:var(--c);color:#fff}
+.golist a{display:flex;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;margin-top:8px}
+.golist i{flex:none;width:36px;height:36px;border-radius:12px;background:var(--c);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center}
+.golist b{display:block;font-size:15px;line-height:36px}
+.shots{display:flex;gap:6px;margin-top:6px}
+.shots img{width:72px;height:96px;object-fit:cover;border-radius:10px}
