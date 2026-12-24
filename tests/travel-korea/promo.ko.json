@@ -1,0 +1,12 @@
+{
+  "cover": { "title": "내 취향에 맞는\n국내여행은?", "sub": "넘겨서 내 코스 찾기" },
+  "videos": [{ "name": "6_국내여행유형", "scenes": [
+    { "type": "hook", "sec": 2.8, "emoji": "🧳", "text": "남들 따라간 여행,\n사진만 남았다", "sub": "혹시 나도?" },
+    { "type": "options", "sec": 6.2, "question": 4 },
+    { "type": "result", "sec": 3.0, "key": "city" },
+    { "type": "result", "sec": 3.0, "key": "heal" },
+    { "type": "result", "sec": 3.0, "key": "past" },
+    { "type": "result", "sec": 3.0, "key": "food" },
+    { "type": "cta", "sec": 3.8, "text": "나는 어떤\n여행자일까?", "sub": "7문항 · 1분", "btn": "프로필 링크에서 확인하기" }
+  ] }]
+}

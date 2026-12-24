@@ -1,0 +1,12 @@
+{
+  "cover": { "title": "내 취향에 맞는\n상하이 여행은?", "sub": "넘겨서 내 코스 찾기" },
+  "videos": [{ "name": "7_상하이여행유형", "scenes": [
+    { "type": "hook", "sec": 2.8, "emoji": "🏙️", "text": "상하이 가서\n와이탄만 찍고 온다?", "sub": "그러기엔 너무 아깝습니다" },
+    { "type": "result", "sec": 3.0, "key": "city" },
+    { "type": "result", "sec": 3.0, "key": "heal" },
+    { "type": "result", "sec": 3.0, "key": "past" },
+    { "type": "result", "sec": 3.0, "key": "food" },
+    { "type": "hook", "sec": 3.2, "emoji": "💬", "text": "같이 갈 친구는\n몇 번째?", "sub": "취향이 다르면\n하루를 반씩 나누세요" },
+    { "type": "cta", "sec": 3.8, "text": "내 상하이 코스\n찾아보기", "sub": "7문항 · 1분", "btn": "프로필 링크에서 확인하기" }
+  ] }]
+}

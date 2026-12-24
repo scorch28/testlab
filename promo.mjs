@@ -18,6 +18,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const dir = fs.existsSync(path.join(ROOT, 'tests', slug)) ? 'tests' : 'tools';
 const meta = read(`${dir}/${slug}/meta.json`);
 const text = read(`${dir}/${slug}/${lang}.json`);
+if (meta.frame) text.questions = read(`frames/${meta.frame}/${lang}.json`).questions;
 const promo = read(`${dir}/${slug}/promo.${lang}.json`);
 const site = read('site.config.json');
 const host = site.url.replace(/^https?:\/\//, '');
