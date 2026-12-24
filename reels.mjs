@@ -69,6 +69,15 @@ const scene = {
     const side = (p, fx, c) => `<div class="side ${c}">${el(0, fx, 'face', p.emoji)}${el(0, fx, 'who', esc(p.name))}${el(c === 'x' ? 0.95 : 1.3, 'pop', 'line', esc(p.line))}</div>`;
     return `${el(0, 'none', 'rank', esc(s.rank))}<div class="vs">${side(s.a, 'left', 'x')}${side(s.b, 'right', 'y')}<div class="bolt a" data-t="0.22" data-fx="slam">💥</div></div>`;
   },
+  // A checklist the viewer scores themselves on; the real result is on the site.
+  check(s) {
+    const gap = s.gap ?? 0.8, t0 = s.first ?? 0.5;
+    s.items.forEach((_, i) => sfx.push([at + t0 + i * gap, 'pop']));
+    const tOut = t0 + s.items.length * gap + 0.2;
+    if (s.out) sfx.push([at + tOut, 'boom']);
+    const bg = s.img ? `<div class="photo" style="background-image:url('${pathToFileURL(path.join(path.dirname(path.resolve(file)), s.img)).href}');transform-origin:${s.focus || '50% 50%'}" data-zoom="${s.zoom || '1.05 1.15'}"></div><div class="dim"></div>` : '';
+    return `${bg}<div class="banner">${esc(s.title)}</div><div class="ck">${s.items.map((x, i) => el(t0 + i * gap, 'left', 'item', `<span class="box"></span><span>${esc(x)}</span>`)).join('')}${s.out ? el(tOut, 'slam', 'out', esc(s.out)) : ''}</div>`;
+  },
   end(s) {
     sfx.push([at, 'ding'], [at + 0.8, 'pop']);
     return `<div class="mid">${el(0, 'pop', 'big', esc(s.text))}${el(0.35, 'pop', 'sub', esc(s.sub))}${el(0.8, 'pop', 'btn', no ? `프로필 링크 → ${no}번` : esc(s.btn))}${el(0.8, 'pop', 'url', 'jjanbox.com')}</div>`;
@@ -119,6 +128,12 @@ em{font-style:normal;color:#ffe14d}
 .line{background:#fff;color:#101014;font-size:56px;font-weight:900;line-height:1.3;border-radius:34px;padding:30px 30px;margin-top:44px}
 .bolt{position:absolute;left:50%;top:14%;margin-left:-110px;font-size:190px}
 .tag{position:absolute;left:50%;top:1500px;transform:translateX(-50%);white-space:nowrap;font-size:36px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:24px;padding:12px 28px}
+.dim{position:absolute;inset:0;background:rgba(10,10,14,.74)}
+.ck{position:absolute;left:60px;right:60px;top:520px}
+.item{display:flex;align-items:center;gap:28px;background:#fff;color:#101014;font-size:58px;font-weight:800;letter-spacing:-.03em;border-radius:34px;padding:30px 36px;margin-bottom:26px}
+.box{flex:none;width:62px;height:62px;border:7px solid #101014;border-radius:14px}
+.s.end{z-index:8}.pin{z-index:7}
+.pin{position:absolute;left:50%;top:1478px;transform:translateX(-50%);white-space:nowrap;font-size:52px;font-weight:900;color:#101014;background:#ffe14d;border:6px solid #101014;border-radius:40px;padding:18px 40px}
 .bar{position:absolute;left:0;top:0;height:12px;background:#ffe14d;z-index:9}`;
 
 const js = `
@@ -179,7 +194,7 @@ buf.forEach((x, i) => wav.writeInt16LE(Math.round(Math.tanh(x) * 30000), 44 + i 
 
 // ---------- render ----------
 fs.writeFileSync(`${tmp}.wav`, wav);
-fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body>${body}${v.tag ? `<div class="tag">${esc(v.tag)}</div>` : ''}<div class="bar"></div><script>${js}</script></body></html>`);
+fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body>${body}${v.tag ? `<div class="tag">${esc(v.tag)}</div>` : ''}${v.pin ? `<div class="pin">${esc(v.pin)}</div>` : ''}<div class="bar"></div><script>${js}</script></body></html>`);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
 const frames = Math.round(total * FPS), N = 4;
