@@ -28,7 +28,7 @@ const scene = {
   slam(s) {
     sfx.push([at, 'boom']);
     // With a photo, the text sits at the top and the picture keeps moving in on `focus` (x% y%).
-    if (s.img) return `<div class="photo" style="background-image:url('${pathToFileURL(path.join(path.dirname(path.resolve(file)), s.img)).href}');transform-origin:${s.focus}" data-zoom="${s.zoom}"></div><div class="shade"></div><div class="top">${el(0, 'slam', 'big', esc(s.text))}</div>`;
+    if (s.img) return `<div class="photo" style="background-image:url('${pathToFileURL(path.join(path.dirname(path.resolve(file)), s.img)).href}');transform-origin:${s.focus}" data-zoom="${s.zoom}"></div><div class="shade ${s.bright ? 'light' : ''}"></div><div class="top">${el(0, 'slam', 'big', esc(s.text))}</div>`;
     return `<div class="mid ${s.theme || ''}">${el(0, 'slam', 'hit', `<div class="face">${s.emoji}</div><div class="big">${esc(s.text)}</div>`)}${s.sub ? el(s.subAt ?? 0.5, 'pop', 'sub', esc(s.sub)) : ''}</div>`;
   },
   chat(s) {
@@ -65,6 +65,7 @@ body{background:#101014;color:#fff;font-family:P,sans-serif;word-break:keep-all;
 em{font-style:normal;color:#ffe14d}
 .s{position:absolute;inset:0;visibility:hidden}
 .s.red{background:#e0262b}.s.yellow{background:#ffd91a;color:#101014}.yellow em{color:#e0162b}.yellow .sub{color:#3a3a10}.s.red .sub{color:#fff}
+.yellow .btn{background:#101014;color:#ffd91a}.yellow .url{color:#101014}
 .mid{position:absolute;left:70px;right:70px;top:230px;height:1230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .face{font-size:300px;line-height:1.15}
 .big{font-size:132px;font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:24px}
@@ -73,6 +74,8 @@ em{font-style:normal;color:#ffe14d}
 .url{font-size:44px;font-weight:800;color:#ffe14d;margin-top:34px}
 .banner{position:absolute;left:0;right:0;top:210px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1.25;z-index:2}
 .photo{position:absolute;inset:0;background-size:cover;background-position:center}.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.45) 38%,transparent 55%)}
+.shade.light{background:linear-gradient(rgba(0,0,0,.28),transparent 40%)}
+.top .big{-webkit-text-stroke:22px #101014;paint-order:stroke fill}
 .top{position:absolute;left:40px;right:40px;top:200px;text-align:center}.top .big{margin:0;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .log{position:absolute;left:50px;right:50px;top:470px;height:1010px;overflow:hidden}
 .roll{position:absolute;left:0;right:0;top:0}

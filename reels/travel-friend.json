@@ -1,0 +1,53 @@
+{
+  "name": "C_친구상태",
+  "tag": "상황극 · AI로 만든 이미지",
+  "beat": 118,
+  "scenes": [
+    {
+      "type": "slam",
+      "sec": 2.3,
+      "bright": true, "img": "img/sleep.jpg",
+      "focus": "50% 45%",
+      "zoom": "1.0 1.1",
+      "text": "호떡 사 왔더니\n*친구 상태*"
+    },
+    {
+      "type": "slam",
+      "sec": 2.3,
+      "bright": true, "img": "img/beach.jpg",
+      "focus": "48% 58%",
+      "zoom": "1.1 1.28",
+      "text": "얘는 바다 도착\n*1분 만에*"
+    },
+    {
+      "type": "slam",
+      "sec": 1.8,
+      "theme": "yellow",
+      "emoji": "🫠",
+      "text": "이런 애들\n*꼭 있음*",
+      "sub": ""
+    },
+    {
+      "type": "versus",
+      "sec": 3.6,
+      "rank": "*최악의 조합*",
+      "a": {
+        "emoji": "🤤",
+        "name": "먹방러",
+        "line": "다음 집\n가자!!"
+      },
+      "b": {
+        "emoji": "🫠",
+        "name": "힐링족",
+        "line": "나 두고 가"
+      }
+    },
+    {
+      "type": "end", "theme": "yellow",
+      "sec": 3.0,
+      "text": "이거 보고\n*생각난 애* 태그해",
+      "sub": "걔 여행 유형 확인하기 · 1분",
+      "btn": "프로필 링크"
+    }
+  ]
+}
