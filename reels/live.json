@@ -17,6 +17,12 @@
   },
   "reels": [
     {
+      "cover": "newyear-check",
+      "slug": "newyear-plan",
+      "hook": "작심삼일 체크리스트, 몇 개 해당?",
+      "btn": "진짜 내 유형 확인하기"
+    },
+    {
       "cover": "chat",
       "slug": "chat-style",
       "hook": "이렇게 보냈더니 읽씹 당했어요",
