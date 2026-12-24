@@ -1,0 +1,77 @@
+{
+  "title": "Quel voyage au Vietnam te ressemble ?",
+  "desc": "Il n'y a pas qu'un seul Vietnam. 7 questions pour trouver l'itinéraire qui est le tien.",
+  "cite": "Motivations (1979), listes de l'UNESCO",
+  "traitsTitle": "Ton itinéraire",
+  "results": {
+    "city": {
+      "name": "Énergie Saïgon",
+      "tagline": "Même la circulation est un spectacle",
+      "desc": "Tu aimes la nouveauté, alors va à Hô Chi Minh-Ville. Cafés et rooftops y poussent sans arrêt, et la ville semble ne jamais dormir.",
+      "traits": [
+        "Rue Nguyen Hue : un immeuble rempli de cafés",
+        "Marché Ben Thanh : on fouille, on marchande",
+        "Thao Dien : des cafés au bord de la rivière",
+        "Un rooftop : la ville de nuit"
+      ],
+      "tip": "Ne cours pas pour traverser. Marche lentement, à un rythme régulier, pour que les scooters puissent te contourner."
+    },
+    "heal": {
+      "name": "Recharge à la Plage",
+      "tagline": "Ta vraie chambre, c'est le transat",
+      "desc": "Tu voyages pour te reposer, alors va à la mer. Ne change pas d'hôtel sans arrêt : choisis une plage et pose tes valises.",
+      "traits": [
+        "Phu Quoc : couchers de soleil sur l'eau",
+        "My Khe, Da Nang : une longue et large plage",
+        "Nha Trang : plage et virées dans les îles",
+        "Dalat : une ville fraîche sur les hauts plateaux"
+      ],
+      "tip": "Le Vietnam est tout en longueur, et la saison des pluies varie selon la région. Regarde la météo de ta ville à toi."
+    },
+    "past": {
+      "name": "Ruelles aux Lanternes",
+      "tagline": "L'histoire commence au coucher du soleil",
+      "desc": "Tu aimes les histoires, alors Hoi An et Hué sont pour toi. C'est le soir qu'elles sont les plus belles, quand les lanternes s'allument.",
+      "traits": [
+        "Hoi An : une vieille ville éclairée aux lanternes",
+        "Hué : l'ancienne capitale impériale",
+        "Vieux quartier de Hanoï : balade dans les 36 rues",
+        "Baie d'Ha Long : en bateau entre les îles"
+      ],
+      "tip": "À Hoi An, il fait chaud à midi et il y a foule le soir. Essaie aussi une balade tôt le matin."
+    },
+    "food": {
+      "name": "Pèlerinage Gourmand",
+      "tagline": "Des nouilles au petit-déj",
+      "desc": "Tu voyages pour manger, et au Vietnam, chaque ville a ses propres nouilles. Même sous le même nom, un plat n'a pas le même goût au nord et au sud.",
+      "traits": [
+        "Hanoï : bun cha et pho",
+        "Hoi An : un bol de cao lau",
+        "Hué : le bun bo Hue, bien relevé",
+        "Hô Chi Minh-Ville : banh mi et café au lait concentré"
+      ],
+      "tip": "Tu crains pour ton ventre ? Choisis des adresses où il y a du monde et des plats chauds cuisinés devant toi."
+    }
+  },
+  "basis": "Une étude par entretiens de 1979 sur les raisons de partir en vacances a relevé neuf motivations, dont la nouveauté, l'éducation, la détente et les relations sociales. Ces quatre-là nous ont donné l'idée de nos profils. Le lien entre la nourriture et les relations sociales est une idée à nous. La vieille ville de Hoi An et la baie d'Ha Long sont inscrites au patrimoine mondial de l'UNESCO. Les autres lieux sont nos propres choix. Ce quiz est fait pour s'amuser et n'est pas un test psychologique validé.",
+  "guide": [
+    {
+      "h": "Nord, centre ou sud : choisis",
+      "p": [
+        "Du nord au sud, le Vietnam est très long. Avec quatre ou cinq jours, choisis une seule région. Hanoï et la baie d'Ha Long, Da Nang et Hoi An, ou Hô Chi Minh-Ville et Phu Quoc vont bien ensemble."
+      ]
+    },
+    {
+      "h": "Les applis plutôt que les taxis",
+      "p": [
+        "Les applis de VTC affichent le prix avant de monter, donc moins de marchandage. Installes-en une avant le départ."
+      ]
+    },
+    {
+      "h": "Avant de partir",
+      "p": [
+        "Les règles de visa dépendent de ton passeport et peuvent changer. Vérifie les infos officielles avant le départ."
+      ]
+    }
+  ]
+}

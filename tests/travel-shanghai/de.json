@@ -1,0 +1,77 @@
+{
+  "title": "Welche Shanghai-Reise passt zu dir?",
+  "desc": "Fahr nicht nur mit einem Skyline-Foto nach Hause. 7 Fragen zu deiner eigenen Shanghai-Route.",
+  "cite": "Reisemotive (1979), UNESCO-Welterbeliste",
+  "traitsTitle": "Deine Route",
+  "results": {
+    "city": {
+      "name": "Großstadt-Glanz",
+      "tagline": "Dein Handyspeicher ist als Erstes voll",
+      "desc": "Du liebst alles Neue, und Shanghai ist dein Spielplatz. Tagsüber von Bäumen gesäumte Seitenstraßen, nachts die Lichter am Bund.",
+      "traits": [
+        "Wukang Road: alte Gebäude und Cafés",
+        "Xintiandi: alte Gassen, neu gemacht",
+        "Der Bund: Pudongs Skyline am anderen Ufer",
+        "West Bund: Museen und Uferpromenade"
+      ],
+      "tip": "Am Wochenende und an Feiertagen ist der Bund brechend voll. Unter der Woche ist es abends viel entspannter."
+    },
+    "heal": {
+      "name": "Ruhe am Wasser",
+      "tagline": "Ausruhen geht auch in der Megacity",
+      "desc": "Du willst es ruhiger angehen, selbst in der Großstadt, also bleib in Wassernähe. Verbring einen Tag außerhalb von Shanghai, wo es stiller ist.",
+      "traits": [
+        "Zhujiajiao: ein Wasserdorf mit Booten",
+        "Westsee, Hangzhou: Spaziergang am Ufer",
+        "Century Park: große grüne Pause",
+        "Fuxing-Park: Tai-Chi am Morgen"
+      ],
+      "tip": "Fahr früh ins Wasserdorf. Am schönsten ist es, bevor die Reisegruppen kommen."
+    },
+    "past": {
+      "name": "Altes Shanghai",
+      "tagline": "Jede Gasse eine andere Epoche",
+      "desc": "Du liebst Geschichten, also halt Ausschau nach alten Gassen und Gärten. In dieser Stadt passen alte Häuser und Wolkenkratzer auf ein Bild.",
+      "traits": [
+        "Yu-Garten: ein klassischer Garten mitten in der Stadt",
+        "Suzhou: Tagesausflug zu den klassischen Gärten",
+        "Shanghai Museum: Bronzen und Keramik",
+        "Sinan Road: Wohnhäuser der frühen Moderne"
+      ],
+      "tip": "Für beliebte Museen und Gärten brauchst du eventuell eine Reservierung. Schau vorher nach."
+    },
+    "food": {
+      "name": "Schlemmertour",
+      "tagline": "Der Tag beginnt mit Teigtaschen",
+      "desc": "Du reist, um zu essen, und in Shanghai ist schon zum Frühstück viel los. Lass Platz für beides: Teigtaschen auf der Straße und ein richtiges Abendessen.",
+      "traits": [
+        "Xiaolongbao: Teigtaschen mit Suppe drin",
+        "Shengjianbao: gefüllte Teigtaschen mit knusprigem Boden",
+        "Cong You Bing: Frühlingszwiebel-Fladen von der Straße",
+        "Hongshao Rou: süßlich geschmorter Schweinebauch"
+      ],
+      "tip": "Beiß nicht direkt in ein Xiaolongbao. Leg es auf einen Löffel, mach ein kleines Loch hinein und lass es abkühlen."
+    }
+  },
+  "basis": "Eine Interviewstudie von 1979 dazu, warum Menschen Urlaub machen, fand neun Motive, darunter Neues erleben, Bildung, Entspannung und soziales Miteinander. Diese vier haben uns auf die Idee für unsere Typen gebracht. Essen mit sozialem Miteinander zu verbinden ist unsere eigene Idee. Die klassischen Gärten von Suzhou sind UNESCO-Welterbe. Die anderen Orte haben wir selbst ausgesucht. Dieses Quiz ist zum Spaß da und kein validierter psychologischer Test.",
+  "guide": [
+    {
+      "h": "Nur Shanghai oder noch ein Abstecher?",
+      "p": [
+        "Für drei Tage reicht Shanghai allein. Hast du einen Tag mehr, nimm entweder Suzhou oder Hangzhou dazu. Bei beiden erinnerst du dich hinterher vor allem an Bahnhöfe."
+      ]
+    },
+    {
+      "h": "Bezahlen und Karten einrichten",
+      "p": [
+        "Fast überall wird mit dem Handy bezahlt. Richte vor der Abreise eine App ein, die du nutzen kannst. Manche Karten-Apps und Messenger, auf die du dich sonst verlässt, funktionieren dort vielleicht nicht."
+      ]
+    },
+    {
+      "h": "Bevor du losfährst",
+      "p": [
+        "Visaregeln ändern sich und hängen von deinem Pass ab. Schau vor der Abreise in die offiziellen Infos."
+      ]
+    }
+  ]
+}

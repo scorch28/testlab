@@ -1,0 +1,37 @@
+{
+  "slug": "travel-vietnam",
+  "emoji": "🛵",
+  "color": "#15803d",
+  "bg": "#eef8f0",
+  "published": "2026-12-24",
+  "rank": 0.32,
+  "frame": "travel",
+  "results": {
+    "city": {
+      "emoji": "🛵"
+    },
+    "heal": {
+      "emoji": "🏖️"
+    },
+    "past": {
+      "emoji": "🏮"
+    },
+    "food": {
+      "emoji": "🍜"
+    }
+  },
+  "sources": [
+    {
+      "label": "Crompton, J. L. (1979). Motivations for pleasure vacation. Annals of Tourism Research, 6(4), 408–424.",
+      "url": "https://doi.org/10.1016/0160-7383(79)90004-5"
+    },
+    {
+      "label": "UNESCO World Heritage: Hoi An Ancient Town",
+      "url": "https://whc.unesco.org/en/list/948"
+    },
+    {
+      "label": "UNESCO World Heritage: Ha Long Bay - Cat Ba Archipelago",
+      "url": "https://whc.unesco.org/en/list/672"
+    }
+  ]
+}

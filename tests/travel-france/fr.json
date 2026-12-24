@@ -1,0 +1,77 @@
+{
+  "title": "Quelles vacances en France te ressemblent ?",
+  "desc": "Encore la même plage cet été ? 7 questions pour redécouvrir la France version toi.",
+  "cite": "Motivations (1979), listes de l'UNESCO",
+  "traitsTitle": "Ton itinéraire",
+  "results": {
+    "city": {
+      "name": "Explorations Urbaines",
+      "tagline": "Touriste, mais dans ton propre pays",
+      "desc": "Tu aimes la nouveauté, alors offre-toi une ville que tu ne connais que par sa gare. Choisis un quartier, marche sans plan et laisse-toi surprendre.",
+      "traits": [
+        "Nantes : l'île et ses anciens chantiers navals",
+        "Marseille : le street art du Cours Julien",
+        "Lille : le marché de Wazemmes",
+        "Paris : le canal de l'Ourcq, de la Villette à Pantin"
+      ],
+      "tip": "Fais comme si tu venais de l'étranger : lève les yeux, entre partout, pose des questions. Ça marche aussi dans ta propre ville."
+    },
+    "heal": {
+      "name": "Recharge au Vert",
+      "tagline": "Réseau faible, moral au top",
+      "desc": "Tu pars pour te reposer, alors laisse les plages bondées aux autres. Un coin tranquille, un marché le matin, une sieste l'après-midi : la journée est pleine.",
+      "traits": [
+        "Le Gers : collines et tournesols en été",
+        "Marais poitevin : en barque sous les arbres",
+        "Baie de Somme : grand ciel et phoques au loin",
+        "Jura : lacs et cascades du Hérisson"
+      ],
+      "tip": "Si tu peux, évite les samedis de grands départs. Les vacances commencent mieux sans bouchon."
+    },
+    "past": {
+      "name": "Vieilles Pierres",
+      "tagline": "La sortie scolaire, en mieux",
+      "desc": "Tu aimes les histoires, alors retourne voir celles qu'on t'a racontées à l'école. Sans questionnaire à remplir, tout devient plus intéressant.",
+      "traits": [
+        "Mont-Saint-Michel : l'abbaye, vue depuis la baie",
+        "Conques : une abbatiale et des ruelles en pente",
+        "Arc-et-Senans : une saline royale du XVIIIe siècle",
+        "Brouage : un port fortifié que la mer a quitté"
+      ],
+      "tip": "Envie de traverser la baie du Mont-Saint-Michel à pied ? Pars avec un guide : les marées et les sables mouvants ne pardonnent pas."
+    },
+    "food": {
+      "name": "Pèlerinage Gourmand",
+      "tagline": "La glacière est déjà dans le coffre",
+      "desc": "Tu pars pour manger, et ici, on change de spécialité tous les cent kilomètres, ou presque. Choisis ta destination comme on choisit un plat.",
+      "traits": [
+        "Sète : tielles et macaronade",
+        "Cancale : des huîtres face à la baie",
+        "Arbois : comté et vin jaune",
+        "Cassel : carbonade flamande en estaminet"
+      ],
+      "tip": "Regarde les jours de marché avant de choisir tes dates. Et garde de la place dans le coffre pour le retour."
+    }
+  },
+  "basis": "Une étude par entretiens de 1979 sur les raisons de partir en vacances a relevé neuf motivations, dont la nouveauté, l'éducation, la détente et les relations sociales. Ces quatre-là nous ont donné l'idée de nos profils. Le lien entre la nourriture et les relations sociales est une idée à nous. Le Mont-Saint-Michel et sa baie sont inscrits au patrimoine mondial de l'UNESCO. Les autres lieux sont nos propres choix. Ce quiz est fait pour s'amuser et n'est pas un test psychologique validé.",
+  "guide": [
+    {
+      "h": "Et si tu changeais de coin ?",
+      "p": [
+        "On retourne facilement au même endroit chaque été. Cette fois, garde la raison (la mer, le calme, la table) et change juste de région. C'est toujours toi, avec un autre décor."
+      ]
+    },
+    {
+      "h": "Pense hors saison",
+      "p": [
+        "Si tes dates sont libres, regarde du côté de juin ou de septembre, hors vacances d'été. Et pour une envie soudaine, un week-end à une ou deux heures de chez toi, ça compte aussi comme des vacances."
+      ]
+    },
+    {
+      "h": "Avant de partir",
+      "p": [
+        "Horaires, jours de fermeture, réservations, trains et travaux : tout ça peut changer. Vérifie les infos officielles avant le départ, surtout hors saison."
+      ]
+    }
+  ]
+}

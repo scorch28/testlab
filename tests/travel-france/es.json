@@ -1,0 +1,77 @@
+{
+  "title": "¿Qué viaje a Francia va contigo?",
+  "desc": "Hay vida más allá de la Torre Eiffel. 7 preguntas para encontrar tu propia ruta por Francia.",
+  "cite": "Motivos de viaje (1979) y listas de la UNESCO",
+  "traitsTitle": "Tu ruta",
+  "results": {
+    "city": {
+      "name": "Sin rumbo por París",
+      "tagline": "Caminar sin plan es el plan",
+      "desc": "Te encanta lo nuevo, así que explora París barrio por barrio. Cada distrito parece otra ciudad.",
+      "traits": [
+        "Le Marais: boutiques y galerías",
+        "Canal Saint-Martin: una zona joven junto al agua",
+        "Montmartre: callecitas en una colina",
+        "El Sena: un paseo al atardecer"
+      ],
+      "tip": "Cuidado con los carteristas en el metro y en los lugares famosos. Lleva el bolso o la mochila por delante."
+    },
+    "heal": {
+      "name": "Recarga al sol del sur",
+      "tagline": "El horario lo pone el sol",
+      "desc": "Tú viajas para descansar, así que ve en busca del sol. Quédate en un pueblo pequeño: con el mercado y un café ya se llena el día.",
+      "traits": [
+        "Niza: un paseo marítimo junto al mar azul",
+        "Provenza: pueblitos en lo alto de las colinas",
+        "Annecy: un lago con vistas a las montañas",
+        "Cassis: el mar entre acantilados"
+      ],
+      "tip": "La lavanda suele florecer a principios del verano. Si vas por eso, consulta cómo viene la floración de ese año."
+    },
+    "past": {
+      "name": "Castillos y abadías",
+      "tagline": "Hasta los muros tienen historias",
+      "desc": "Te encantan las historias, así que elige castillos y cascos antiguos. Un solo día fuera de París te lleva a otro siglo.",
+      "traits": [
+        "Mont Saint-Michel: una abadía sobre la bahía",
+        "Versalles: un palacio real y sus jardines",
+        "Valle del Loira: castillos a lo largo del río",
+        "Estrasburgo: callecitas con casas de entramado de madera"
+      ],
+      "tip": "El Mont Saint-Michel queda tranquilo al anochecer, cuando se van los visitantes de un día. Piensa en quedarte una noche."
+    },
+    "food": {
+      "name": "Ruta del buen comer",
+      "tagline": "Te orientas por las panaderías",
+      "desc": "Tú viajas para comer, y cada región de Francia pone una mesa distinta. Empieza por los mercados y las panaderías, no por los restaurantes caros.",
+      "traits": [
+        "Lyon: los restaurantes locales llamados bouchons",
+        "París: una mañana de panadería en panadería",
+        "Burdeos: una escapada a los pueblos del vino",
+        "Bretaña: galettes de trigo sarraceno"
+      ],
+      "tip": "Muchos restaurantes cierran entre el almuerzo y la cena. Si comes tarde, consúltalo antes."
+    }
+  },
+  "basis": "Un estudio de 1979 basado en entrevistas sobre por qué la gente se va de vacaciones encontró nueve motivos, entre ellos la novedad, el aprendizaje, el descanso y la interacción social. Esos cuatro nos dieron la idea para los tipos. Relacionar la comida con la interacción social es idea nuestra. El Mont Saint-Michel y su bahía son Patrimonio Mundial de la UNESCO. Los demás lugares los elegimos nosotros. Este test es por diversión y no es una prueba psicológica validada.",
+  "guide": [
+    {
+      "h": "¿Cuántos días para París?",
+      "p": [
+        "En un primer viaje, dale a París tres o cuatro días y suma solo una región más. A muchos lugares se llega en tren, así que las excursiones de un día sin mover el equipaje funcionan bien."
+      ]
+    },
+    {
+      "h": "Ojo con los domingos y los lunes",
+      "p": [
+        "Muchas tiendas cierran los domingos, y algunos museos, los lunes o los martes. Organiza los días según los lugares que más quieres ver."
+      ]
+    },
+    {
+      "h": "Antes de salir",
+      "p": [
+        "Las reservas de entradas, las huelgas y los trámites de entrada al país pueden cambiarte los planes. Consulta la información oficial antes de salir."
+      ]
+    }
+  ]
+}

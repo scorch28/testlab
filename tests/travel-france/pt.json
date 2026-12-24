@@ -1,0 +1,77 @@
+{
+  "title": "Qual viagem pela França é a sua cara?",
+  "desc": "Tem muito mais além da Torre Eiffel. 7 perguntas para achar um roteiro na França com o seu jeito.",
+  "cite": "Motivos de viagem (1979), listas da UNESCO",
+  "traitsTitle": "Seu roteiro",
+  "results": {
+    "city": {
+      "name": "Paris Sem Rumo",
+      "tagline": "Andar sem plano é o plano",
+      "desc": "Você ama novidade, então explore Paris um bairro de cada vez. Cada um parece uma cidade diferente.",
+      "traits": [
+        "Le Marais: butiques e galerias",
+        "Canal Saint-Martin: uma região jovem à beira d'água",
+        "Montmartre: ruelas no alto da colina",
+        "Rio Sena: caminhada ao pôr do sol"
+      ],
+      "tip": "Cuidado com os batedores de carteira no metrô e nos pontos famosos. Use a bolsa na frente do corpo."
+    },
+    "heal": {
+      "name": "Recarga no Sol do Sul",
+      "tagline": "Quem manda na agenda é o sol",
+      "desc": "Você viaja para descansar, então vá atrás do sol. Fique numa cidade pequena: a feira e um café já bastam para preencher o dia.",
+      "traits": [
+        "Nice: um calçadão à beira do mar azul",
+        "Provença: vilarejos no alto das colinas",
+        "Annecy: um lago com vista para as montanhas",
+        "Cassis: o mar entre os paredões"
+      ],
+      "tip": "A lavanda costuma florescer no início do verão europeu. Se você vai por causa dela, confira a floração daquele ano."
+    },
+    "past": {
+      "name": "Castelos e Abadias",
+      "tagline": "Até os muros de pedra têm história",
+      "desc": "Você ama histórias, então escolha castelos e cidades antigas. Um único dia fora de Paris já te leva para outro século.",
+      "traits": [
+        "Mont-Saint-Michel: uma abadia acima da baía",
+        "Versalhes: um palácio real e seus jardins",
+        "Vale do Loire: castelos ao longo do rio",
+        "Estrasburgo: ruelas de casas em enxaimel"
+      ],
+      "tip": "O Mont-Saint-Michel fica tranquilo à noite, depois que o pessoal do bate-volta vai embora. Pense em dormir uma noite lá."
+    },
+    "food": {
+      "name": "Rota da Comilança",
+      "tagline": "Seu GPS é a padaria",
+      "desc": "Você viaja para comer, e cada região da França põe uma mesa diferente. Comece pelas feiras e padarias, não pelos restaurantes caros.",
+      "traits": [
+        "Lyon: restaurantes típicos chamados bouchons",
+        "Paris: uma manhã de padaria em padaria",
+        "Bordeaux: um passeio pelos vilarejos do vinho",
+        "Bretanha: galettes de trigo-sarraceno"
+      ],
+      "tip": "Muitos restaurantes fecham entre o almoço e o jantar. Se você come tarde, confira antes."
+    }
+  },
+  "basis": "Um estudo de 1979, feito com entrevistas sobre por que as pessoas tiram férias, encontrou nove motivos, entre eles novidade, aprendizado, descanso e convívio social. Esses quatro nos deram a ideia dos tipos. Ligar comida a convívio social é ideia nossa. O Mont-Saint-Michel e sua baía são Patrimônio Mundial da UNESCO. Os outros lugares são escolhas nossas. Este quiz é por diversão e não é um teste psicológico validado.",
+  "guide": [
+    {
+      "h": "Quantos dias em Paris?",
+      "p": [
+        "Na primeira viagem, reserve três ou quatro dias para Paris e inclua só mais uma região. Dá para chegar de trem a muitos lugares, então o bate-volta, sem carregar as malas, funciona bem."
+      ]
+    },
+    {
+      "h": "Atenção aos domingos e segundas",
+      "p": [
+        "Muitas lojas fecham aos domingos, e alguns museus fecham às segundas ou terças. Organize os dias em torno dos lugares que você mais quer ver."
+      ]
+    },
+    {
+      "h": "Antes de ir",
+      "p": [
+        "Reservas de ingressos, greves e procedimentos de entrada podem mudar seus planos. Confira as informações oficiais antes de sair."
+      ]
+    }
+  ]
+}

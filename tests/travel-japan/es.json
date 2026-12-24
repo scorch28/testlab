@@ -1,0 +1,77 @@
+{
+  "title": "¿Qué viaje a Japón va contigo?",
+  "desc": "¿Tokio, Kioto y listo? 7 preguntas para encontrar tu propia ruta por Japón.",
+  "cite": "Motivos de viaje (1979) y listas de la UNESCO",
+  "traitsTitle": "Tu ruta",
+  "results": {
+    "city": {
+      "name": "Callejeando por Tokio",
+      "tagline": "Mejor las callecitas que las avenidas",
+      "desc": "Te encanta lo nuevo, y en Tokio nunca se acaba. En vez de ir tachando lugares famosos, elige un barrio y recórrelo con calma.",
+      "traits": [
+        "Shimokitazawa: ropa vintage y teatros diminutos",
+        "Kuramae: talleres y cafés",
+        "Nakameguro: un paseo junto al río",
+        "Shibuya: la vista nocturna desde lo alto"
+      ],
+      "tip": "Con dos barrios al día basta. No gastes toda tu energía cambiando de tren."
+    },
+    "heal": {
+      "name": "Recarga termal",
+      "tagline": "Entras al agua y la mente se apaga",
+      "desc": "Tú viajas para descansar, así que ve a un pueblo de aguas termales. El truco es llegar temprano al alojamiento e irte tarde.",
+      "traits": [
+        "Yufuin: pueblo termal con vista a la montaña",
+        "Beppu: una ciudad llena de vapor",
+        "Hakone: aguas termales cerca de Tokio",
+        "Kusatsu: una plaza por la que corre agua termal"
+      ],
+      "tip": "Algunos baños no admiten personas con tatuajes. Consúltalo antes de reservar o busca un baño privado."
+    },
+    "past": {
+      "name": "Por las viejas capitales",
+      "tagline": "Un templo, una historia",
+      "desc": "Te encantan las historias, así que ve a Kioto y Nara. Visita los templos famosos a primera hora y los más tranquilos durante el día.",
+      "traits": [
+        "Kiyomizu-dera, Kioto: a primera hora de la mañana",
+        "Castillo Nijo, Kioto: suelos que trinan",
+        "Todai-ji, Nara: un Buda gigante, y ciervos afuera",
+        "Kanazawa: calles de antiguas casas de té"
+      ],
+      "tip": "Los lugares famosos de Kioto se llenan muchísimo. Lo mejor es llegar a la hora de apertura."
+    },
+    "food": {
+      "name": "Ruta del buen comer",
+      "tagline": "Ojalá tuvieras dos estómagos",
+      "desc": "Tú viajas para comer, así que ve a Osaka y Fukuoka. En estas ciudades, muchas comidas pequeñas le ganan a una cara.",
+      "traits": [
+        "Osaka: takoyaki y kushikatsu",
+        "Fukuoka: ramen tonkotsu y puestos callejeros",
+        "Sapporo: ramen de miso y sopa de curry",
+        "Tsukiji, Tokio: desayuno en el mercado exterior"
+      ],
+      "tip": "En los lugares populares hay filas largas. Ve una hora antes de la hora de comer."
+    }
+  },
+  "basis": "Un estudio de 1979 basado en entrevistas sobre por qué la gente se va de vacaciones encontró nueve motivos, entre ellos la novedad, el aprendizaje, el descanso y la interacción social. Esos cuatro nos dieron la idea para los tipos. Relacionar la comida con la interacción social es idea nuestra. Los templos, los santuarios y el castillo de la antigua Kioto son Patrimonio Mundial de la UNESCO. Los demás lugares los elegimos nosotros. Este test es por diversión y no es una prueba psicológica validada.",
+  "guide": [
+    {
+      "h": "Si es tu segundo viaje",
+      "p": [
+        "¿Ya viste los lugares famosos? Esta vez suma una ciudad más pequeña. Quedarte en una sola región, como Kyushu o Hokuriku, significa menos tiempo en trenes."
+      ]
+    },
+    {
+      "h": "Saca cuentas con los pases de tren",
+      "p": [
+        "Un pase no siempre sale más barato. Primero decide adónde vas y luego compáralo con el precio de los boletos sueltos."
+      ]
+    },
+    {
+      "h": "Antes de salir",
+      "p": [
+        "Los días de cierre, las reglas de reserva y los trámites de entrada cambian. Consulta la información oficial antes de salir."
+      ]
+    }
+  ]
+}

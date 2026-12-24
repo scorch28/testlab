@@ -1,0 +1,77 @@
+{
+  "title": "Which France Trip Fits You?",
+  "desc": "There's more to it than the Eiffel Tower. 7 questions to find a France route that's really you.",
+  "cite": "Travel motives (1979), UNESCO listings",
+  "traitsTitle": "Your route",
+  "results": {
+    "city": {
+      "name": "Paris Wanderer",
+      "tagline": "Walking without a plan is the plan",
+      "desc": "You love what's new, so explore Paris one neighborhood at a time. Each district feels like a different city.",
+      "traits": [
+        "Le Marais: boutiques and galleries",
+        "Canal Saint-Martin: a young area by the water",
+        "Montmartre: lanes on a hill",
+        "The Seine: a walk at sunset"
+      ],
+      "tip": "Watch out for pickpockets on the metro and at famous sights. Keep your bag in front of you."
+    },
+    "heal": {
+      "name": "Southern Sun Recharger",
+      "tagline": "The sun sets the schedule",
+      "desc": "You travel to rest, so head for the sun. Stay in a small town, and the market and a café are enough to fill a day.",
+      "traits": [
+        "Nice: a promenade by the blue sea",
+        "Provence: little hilltop villages",
+        "Annecy: a lake with mountain views",
+        "Cassis: sea between the cliffs"
+      ],
+      "tip": "Lavender usually blooms in early summer. If that's why you're going, check that year's bloom."
+    },
+    "past": {
+      "name": "Castles and Abbeys",
+      "tagline": "Even the stone walls have stories",
+      "desc": "You love stories, so choose castles and old towns. A single day outside Paris takes you to another century.",
+      "traits": [
+        "Mont-Saint-Michel: an abbey above the bay",
+        "Versailles: a royal palace and its gardens",
+        "Loire Valley: castles along the river",
+        "Strasbourg: lanes of half-timbered houses"
+      ],
+      "tip": "Mont-Saint-Michel is quiet in the evening after the day-trippers leave. Consider staying a night."
+    },
+    "food": {
+      "name": "Food Pilgrim",
+      "tagline": "You navigate by bakery",
+      "desc": "You travel to eat, and every region of France sets a different table. Start with markets and bakeries, not expensive restaurants.",
+      "traits": [
+        "Lyon: local restaurants called bouchons",
+        "Paris: a morning bakery crawl",
+        "Bordeaux: a trip to wine villages",
+        "Brittany: buckwheat galettes"
+      ],
+      "tip": "Many restaurants close between lunch and dinner. If you eat late, check ahead."
+    }
+  },
+  "basis": "A 1979 interview study of why people take vacations found nine motives, including novelty, education, relaxation and social interaction. Those four gave us the idea for our types. Linking food with social interaction is our own idea. Mont-Saint-Michel and its bay are a UNESCO World Heritage site. The other places are our own picks. This quiz is for fun and is not a validated psychological test.",
+  "guide": [
+    {
+      "h": "How many days for Paris?",
+      "p": [
+        "On a first trip, give Paris three or four days and add just one other region. Many places are reachable by train, so day trips without moving your luggage work well."
+      ]
+    },
+    {
+      "h": "Mind Sundays and Mondays",
+      "p": [
+        "Many shops close on Sundays, and some museums close on Mondays or Tuesdays. Plan the days around the places you most want to see."
+      ]
+    },
+    {
+      "h": "Before you go",
+      "p": [
+        "Ticket reservations, strikes and entry procedures can change your plans. Check the official information before you leave."
+      ]
+    }
+  ]
+}

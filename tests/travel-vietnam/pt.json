@@ -1,0 +1,77 @@
+{
+  "title": "Qual viagem pelo Vietnã é a sua cara?",
+  "desc": "Existe mais de um Vietnã. 7 perguntas para achar o roteiro que é seu.",
+  "cite": "Motivos de viagem (1979), listas da UNESCO",
+  "traitsTitle": "Seu roteiro",
+  "results": {
+    "city": {
+      "name": "Energia de Saigon",
+      "tagline": "Até o trânsito é um espetáculo",
+      "desc": "Você ama novidade, então vá para a Cidade de Ho Chi Minh. Cafés e rooftops não param de surgir, e a cidade parece nunca dormir.",
+      "traits": [
+        "Rua Nguyen Hue: um prédio residencial cheio de cafés",
+        "Mercado Ben Thanh: olhar e pechinchar",
+        "Thao Dien: cafés à beira do rio",
+        "Um rooftop: a cidade à noite"
+      ],
+      "tip": "Não corra para atravessar a rua. Ande devagar, em ritmo constante, para que as motos possam desviar de você."
+    },
+    "heal": {
+      "name": "Recarga na Praia",
+      "tagline": "Seu quarto de verdade é a espreguiçadeira",
+      "desc": "Você viaja para descansar, então vá para o mar. Nada de ficar trocando de hotel. Escolha uma praia e se instale.",
+      "traits": [
+        "Phu Quoc: pôr do sol sobre o mar",
+        "My Khe, Da Nang: uma praia longa e larga",
+        "Nha Trang: dias de praia e passeios às ilhas",
+        "Da Lat: uma cidade fresquinha nas montanhas"
+      ],
+      "tip": "O Vietnã é comprido, e a época de chuvas varia conforme a região. Veja o clima da cidade para onde você vai."
+    },
+    "past": {
+      "name": "Rota das Lanternas",
+      "tagline": "A história começa ao pôr do sol",
+      "desc": "Você ama histórias, então Hoi An e Hue são para você. O melhor momento delas é o anoitecer, quando as lanternas se acendem.",
+      "traits": [
+        "Hoi An: uma cidade antiga à luz de lanternas",
+        "Hue: a antiga capital imperial",
+        "Bairro Antigo de Hanói: caminhada pelas 36 ruas",
+        "Baía de Ha Long: um barco entre as ilhas"
+      ],
+      "tip": "Hoi An é quente ao meio-dia e cheia à noite. Experimente também uma caminhada de manhã cedo."
+    },
+    "food": {
+      "name": "Rota da Comilança",
+      "tagline": "Macarrão no café da manhã",
+      "desc": "Você viaja para comer, e no Vietnã cada cidade tem o seu próprio macarrão. Até pratos com o mesmo nome têm sabor diferente no norte e no sul.",
+      "traits": [
+        "Hanói: bun cha e pho",
+        "Hoi An: uma tigela de cao lau",
+        "Hue: o apimentado bun bo Hue",
+        "Cidade de Ho Chi Minh: banh mi e café com leite condensado"
+      ],
+      "tip": "Medo de passar mal da barriga? Escolha lugares movimentados e comida quente, feita na sua frente."
+    }
+  },
+  "basis": "Um estudo de 1979, feito com entrevistas sobre por que as pessoas tiram férias, encontrou nove motivos, entre eles novidade, aprendizado, descanso e convívio social. Esses quatro nos deram a ideia dos tipos. Ligar comida a convívio social é ideia nossa. A Cidade Antiga de Hoi An e a Baía de Ha Long são Patrimônio Mundial da UNESCO. Os outros lugares são escolhas nossas. Este quiz é por diversão e não é um teste psicológico validado.",
+  "guide": [
+    {
+      "h": "Norte, centro ou sul: escolha um",
+      "p": [
+        "O Vietnã é muito comprido de norte a sul. Com quatro ou cinco dias, escolha uma região. Hanói e Baía de Ha Long, Da Nang e Hoi An, ou Cidade de Ho Chi Minh e Phu Quoc combinam bem."
+      ]
+    },
+    {
+      "h": "Melhor aplicativo que táxi",
+      "p": [
+        "Os aplicativos de transporte mostram o preço antes de você entrar no carro, então há menos pechincha. Instale um antes de viajar."
+      ]
+    },
+    {
+      "h": "Antes de ir",
+      "p": [
+        "As regras de visto dependem do seu passaporte e podem mudar. Confira as informações oficiais antes de sair."
+      ]
+    }
+  ]
+}

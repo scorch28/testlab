@@ -1,0 +1,77 @@
+{
+  "title": "Which Shanghai Trip Fits You?",
+  "desc": "Don't leave with nothing but a skyline photo. 7 questions to find your own Shanghai route.",
+  "cite": "Travel motives (1979), UNESCO listings",
+  "traitsTitle": "Your route",
+  "results": {
+    "city": {
+      "name": "City Trendsetter",
+      "tagline": "Your camera roll fills up first",
+      "desc": "You love what's new, and Shanghai is your playground. Tree-lined back streets by day, the lights of the Bund by night.",
+      "traits": [
+        "Wukang Road: old buildings and cafés",
+        "Xintiandi: old lanes made new",
+        "The Bund: Pudong's skyline across the river",
+        "West Bund: museums and a riverside walk"
+      ],
+      "tip": "The Bund gets packed on weekends and holidays. A weekday evening is much easier."
+    },
+    "heal": {
+      "name": "Waterside Stroller",
+      "tagline": "You can rest even in a megacity",
+      "desc": "You want to slow down, even in a big city, so stay near the water. Spend one day outside Shanghai somewhere quieter.",
+      "traits": [
+        "Zhujiajiao: a water town with boats",
+        "West Lake, Hangzhou: a lakeside walk",
+        "Century Park: a big green break",
+        "Fuxing Park: morning tai chi"
+      ],
+      "tip": "Go to the water town early. It's prettiest before the tour groups arrive."
+    },
+    "past": {
+      "name": "Old Shanghai Walker",
+      "tagline": "Every lane is a different era",
+      "desc": "You love stories, so look for old lanes and gardens. This is a city where old houses and skyscrapers fit in one frame.",
+      "traits": [
+        "Yu Garden: a classical garden in the city",
+        "Suzhou: a day trip to its classical gardens",
+        "Shanghai Museum: bronzes and ceramics",
+        "Sinan Road: early modern houses"
+      ],
+      "tip": "Popular museums and gardens may need a reservation. Check before you go."
+    },
+    "food": {
+      "name": "Food Pilgrim",
+      "tagline": "Days start with dumplings",
+      "desc": "You travel to eat, and Shanghai gets busy at breakfast. Leave room for both street dumplings and a proper dinner.",
+      "traits": [
+        "Xiaolongbao: dumplings with soup inside",
+        "Shengjianbao: buns with crispy bottoms",
+        "Cong you bing: scallion pancakes from the street",
+        "Hongshao rou: sweet braised pork belly"
+      ],
+      "tip": "Don't bite straight into a xiaolongbao. Put it on a spoon, make a small hole and let it cool."
+    }
+  },
+  "basis": "A 1979 interview study of why people take vacations found nine motives, including novelty, education, relaxation and social interaction. Those four gave us the idea for our types. Linking food with social interaction is our own idea. The classical gardens of Suzhou are a UNESCO World Heritage site. The other places are our own picks. This quiz is for fun and is not a validated psychological test.",
+  "guide": [
+    {
+      "h": "Just Shanghai, or a side trip?",
+      "p": [
+        "For three days, Shanghai alone is enough. With an extra day, choose either Suzhou or Hangzhou. Try both and you'll mostly remember train stations."
+      ]
+    },
+    {
+      "h": "Set up payments and maps",
+      "p": [
+        "Mobile payment is used almost everywhere. Set up an app you can use before you leave. Some maps and messengers you rely on may not work."
+      ]
+    },
+    {
+      "h": "Before you go",
+      "p": [
+        "Visa rules change and depend on your passport. Check the official information before you leave."
+      ]
+    }
+  ]
+}

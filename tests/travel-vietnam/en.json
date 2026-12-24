@@ -1,0 +1,77 @@
+{
+  "title": "Which Vietnam Trip Fits You?",
+  "desc": "There's more than one Vietnam. 7 questions to find the route that's yours.",
+  "cite": "Travel motives (1979), UNESCO listings",
+  "traitsTitle": "Your route",
+  "results": {
+    "city": {
+      "name": "Saigon Energy",
+      "tagline": "Even the traffic is a show",
+      "desc": "You love what's new, so go to Ho Chi Minh City. Cafés and rooftops keep popping up, and the city never seems to sleep.",
+      "traits": [
+        "Nguyen Hue Street: an apartment block full of cafés",
+        "Ben Thanh Market: browse and bargain",
+        "Thao Dien: cafés by the river",
+        "A rooftop: the city at night"
+      ],
+      "tip": "Don't run when you cross the street. Walk slowly at a steady pace so the scooters can go around you."
+    },
+    "heal": {
+      "name": "Beach Recharger",
+      "tagline": "Your real room is a sunbed",
+      "desc": "You travel to rest, so go to the sea. Don't keep changing hotels. Pick one beach and settle in.",
+      "traits": [
+        "Phu Quoc: sunsets over the water",
+        "My Khe, Da Nang: a long, wide beach",
+        "Nha Trang: beach days and island trips",
+        "Da Lat: a cool town in the highlands"
+      ],
+      "tip": "Vietnam is long, and the rainy season differs by region. Check the weather for your own city."
+    },
+    "past": {
+      "name": "Lantern Lane Walker",
+      "tagline": "The story starts at sunset",
+      "desc": "You love stories, so Hoi An and Hue are for you. They're at their best in the evening, when the lanterns come on.",
+      "traits": [
+        "Hoi An: an old town lit by lanterns",
+        "Hue: the former imperial capital",
+        "Hanoi Old Quarter: a walk through the 36 streets",
+        "Ha Long Bay: a boat between the islands"
+      ],
+      "tip": "Hoi An is hot at noon and crowded at night. Try an early morning walk too."
+    },
+    "food": {
+      "name": "Food Pilgrim",
+      "tagline": "Noodles for breakfast",
+      "desc": "You travel to eat, and in Vietnam every city has its own noodles. Even dishes with the same name taste different in the north and south.",
+      "traits": [
+        "Hanoi: bun cha and pho",
+        "Hoi An: a bowl of cao lau",
+        "Hue: spicy bun bo Hue",
+        "Ho Chi Minh City: banh mi and coffee with condensed milk"
+      ],
+      "tip": "Worried about your stomach? Choose busy places and hot food cooked in front of you."
+    }
+  },
+  "basis": "A 1979 interview study of why people take vacations found nine motives, including novelty, education, relaxation and social interaction. Those four gave us the idea for our types. Linking food with social interaction is our own idea. Hoi An Ancient Town and Ha Long Bay are UNESCO World Heritage sites. The other places are our own picks. This quiz is for fun and is not a validated psychological test.",
+  "guide": [
+    {
+      "h": "North, center or south: pick one",
+      "p": [
+        "Vietnam is very long from north to south. With four or five days, choose one region. Hanoi and Ha Long Bay, Da Nang and Hoi An, or Ho Chi Minh City and Phu Quoc go well together."
+      ]
+    },
+    {
+      "h": "Ride apps over taxis",
+      "p": [
+        "Ride-hailing apps show the fare before you get in, so there's less haggling. Install one before you leave."
+      ]
+    },
+    {
+      "h": "Before you go",
+      "p": [
+        "Visa rules depend on your passport and can change. Check the official information before you leave."
+      ]
+    }
+  ]
+}

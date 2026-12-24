@@ -1,0 +1,77 @@
+{
+  "title": "Quel voyage à Shanghai te ressemble ?",
+  "desc": "Ne repars pas avec une seule photo de gratte-ciel. 7 questions pour trouver ton propre itinéraire à Shanghai.",
+  "cite": "Motivations (1979), listes de l'UNESCO",
+  "traitsTitle": "Ton itinéraire",
+  "results": {
+    "city": {
+      "name": "Radar à Tendances",
+      "tagline": "Ta galerie photo déborde en premier",
+      "desc": "Tu aimes la nouveauté, et Shanghai est ton terrain de jeu. Petites rues bordées d'arbres le jour, lumières du Bund la nuit.",
+      "traits": [
+        "Wukang Road : vieux bâtiments et cafés",
+        "Xintiandi : d'anciennes ruelles remises à neuf",
+        "Le Bund : les tours de Pudong sur l'autre rive",
+        "West Bund : musées et balade au bord du fleuve"
+      ],
+      "tip": "Le Bund est noir de monde les week-ends et les jours fériés. Un soir de semaine, c'est bien plus facile."
+    },
+    "heal": {
+      "name": "Flânerie au Bord de l'Eau",
+      "tagline": "On peut souffler même dans une mégapole",
+      "desc": "Tu veux ralentir, même dans une grande ville, alors reste près de l'eau. Passe une journée hors de Shanghai, dans un coin plus calme.",
+      "traits": [
+        "Zhujiajiao : une ville d'eau et ses bateaux",
+        "Lac de l'Ouest, Hangzhou : balade sur la rive",
+        "Century Park : une grande pause verte",
+        "Parc Fuxing : tai-chi du matin"
+      ],
+      "tip": "Va tôt dans la ville d'eau. C'est avant l'arrivée des groupes qu'elle est la plus jolie."
+    },
+    "past": {
+      "name": "Le Vieux Shanghai",
+      "tagline": "Chaque ruelle est une autre époque",
+      "desc": "Tu aimes les histoires, alors cherche les vieilles ruelles et les jardins. Ici, maisons anciennes et gratte-ciel tiennent sur la même photo.",
+      "traits": [
+        "Jardin Yu : un jardin classique en pleine ville",
+        "Suzhou : une journée dans ses jardins classiques",
+        "Musée de Shanghai : bronzes et céramiques",
+        "Sinan Road : des maisons du début de l'époque moderne"
+      ],
+      "tip": "Les musées et jardins populaires peuvent demander une réservation. Vérifie avant d'y aller."
+    },
+    "food": {
+      "name": "Pèlerinage Gourmand",
+      "tagline": "La journée commence par des raviolis",
+      "desc": "Tu voyages pour manger, et Shanghai s'active dès le petit-déj. Garde de la place pour les raviolis de rue et pour un vrai dîner.",
+      "traits": [
+        "Xiaolongbao : des raviolis avec du bouillon dedans",
+        "Shengjianbao : des petits pains au fond croustillant",
+        "Cong you bing : la galette à la ciboule, dans la rue",
+        "Hongshao rou : poitrine de porc braisée, un peu sucrée"
+      ],
+      "tip": "Ne croque pas direct dans un xiaolongbao. Pose-le sur une cuillère, fais un petit trou et laisse refroidir."
+    }
+  },
+  "basis": "Une étude par entretiens de 1979 sur les raisons de partir en vacances a relevé neuf motivations, dont la nouveauté, l'éducation, la détente et les relations sociales. Ces quatre-là nous ont donné l'idée de nos profils. Le lien entre la nourriture et les relations sociales est une idée à nous. Les jardins classiques de Suzhou sont inscrits au patrimoine mondial de l'UNESCO. Les autres lieux sont nos propres choix. Ce quiz est fait pour s'amuser et n'est pas un test psychologique validé.",
+  "guide": [
+    {
+      "h": "Juste Shanghai, ou une escapade ?",
+      "p": [
+        "Pour trois jours, Shanghai suffit. Avec un jour de plus, choisis Suzhou ou Hangzhou. Si tu tentes les deux, tu te souviendras surtout des gares."
+      ]
+    },
+    {
+      "h": "Prépare paiement et cartes",
+      "p": [
+        "Le paiement mobile est utilisé presque partout. Installe avant le départ une appli que tu peux utiliser. Certaines cartes et messageries dont tu as l'habitude risquent de ne pas marcher."
+      ]
+    },
+    {
+      "h": "Avant de partir",
+      "p": [
+        "Les règles de visa changent et dépendent de ton passeport. Vérifie les infos officielles avant le départ."
+      ]
+    }
+  ]
+}

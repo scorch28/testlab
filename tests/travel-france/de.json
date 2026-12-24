@@ -1,0 +1,77 @@
+{
+  "title": "Welche Frankreich-Reise passt zu dir?",
+  "desc": "Da ist mehr als der Eiffelturm. 7 Fragen zu der Frankreich-Route, die wirklich zu dir passt.",
+  "cite": "Reisemotive (1979), UNESCO-Welterbeliste",
+  "traitsTitle": "Deine Route",
+  "results": {
+    "city": {
+      "name": "Paris zu Fuß",
+      "tagline": "Planlos loslaufen ist der Plan",
+      "desc": "Du liebst alles Neue, also entdecke Paris Viertel für Viertel. Jedes Arrondissement fühlt sich an wie eine andere Stadt.",
+      "traits": [
+        "Le Marais: Boutiquen und Galerien",
+        "Canal Saint-Martin: junges Viertel am Wasser",
+        "Montmartre: Gassen auf dem Hügel",
+        "Die Seine: Spaziergang bei Sonnenuntergang"
+      ],
+      "tip": "Achte in der Metro und an berühmten Sehenswürdigkeiten auf Taschendiebstahl. Trag deine Tasche vor dem Körper."
+    },
+    "heal": {
+      "name": "Sonne tanken",
+      "tagline": "Den Zeitplan macht die Sonne",
+      "desc": "Du reist, um dich auszuruhen, also ab in die Sonne. In einem kleinen Ort reichen der Markt und ein Café, um einen Tag zu füllen.",
+      "traits": [
+        "Nizza: Promenade am blauen Meer",
+        "Provence: kleine Dörfer auf Hügeln",
+        "Annecy: ein See mit Bergblick",
+        "Cassis: Meer zwischen den Klippen"
+      ],
+      "tip": "Lavendel blüht meist im Frühsommer. Wenn du deswegen hinfährst, informier dich über die Blüte im jeweiligen Jahr."
+    },
+    "past": {
+      "name": "Burgen & Abteien",
+      "tagline": "Hier haben sogar Mauern was zu erzählen",
+      "desc": "Du liebst Geschichten, also nimm Schlösser und alte Städte. Ein einziger Tag außerhalb von Paris bringt dich in ein anderes Jahrhundert.",
+      "traits": [
+        "Mont-Saint-Michel: eine Abtei über der Bucht",
+        "Versailles: Königsschloss samt Gärten",
+        "Loiretal: Schlösser am Fluss",
+        "Straßburg: Gassen voller Fachwerkhäuser"
+      ],
+      "tip": "Abends, wenn die Tagesgäste weg sind, wird es am Mont-Saint-Michel ruhig. Überleg dir, eine Nacht zu bleiben."
+    },
+    "food": {
+      "name": "Schlemmertour",
+      "tagline": "Dein Navi sind die Bäckereien",
+      "desc": "Du reist, um zu essen, und in Frankreich deckt jede Region den Tisch anders. Fang mit Märkten und Bäckereien an, nicht mit teuren Restaurants.",
+      "traits": [
+        "Lyon: typische Lokale namens Bouchons",
+        "Paris: morgens von Bäckerei zu Bäckerei",
+        "Bordeaux: Ausflug in die Weindörfer",
+        "Bretagne: Galettes aus Buchweizen"
+      ],
+      "tip": "Viele Restaurants schließen zwischen Mittag- und Abendessen. Wenn du spät isst, schau vorher nach."
+    }
+  },
+  "basis": "Eine Interviewstudie von 1979 dazu, warum Menschen Urlaub machen, fand neun Motive, darunter Neues erleben, Bildung, Entspannung und soziales Miteinander. Diese vier haben uns auf die Idee für unsere Typen gebracht. Essen mit sozialem Miteinander zu verbinden ist unsere eigene Idee. Der Mont-Saint-Michel und seine Bucht sind UNESCO-Welterbe. Die anderen Orte haben wir selbst ausgesucht. Dieses Quiz ist zum Spaß da und kein validierter psychologischer Test.",
+  "guide": [
+    {
+      "h": "Wie viele Tage für Paris?",
+      "p": [
+        "Gib Paris beim ersten Mal drei oder vier Tage und nimm nur eine weitere Region dazu. Viele Orte erreichst du mit dem Zug, deshalb klappen Tagesausflüge ohne Kofferschleppen gut."
+      ]
+    },
+    {
+      "h": "Achtung, Sonntag und Montag",
+      "p": [
+        "Viele Läden haben sonntags zu, und manche Museen schließen montags oder dienstags. Plan die Tage um die Orte herum, die du am liebsten sehen willst."
+      ]
+    },
+    {
+      "h": "Bevor du losfährst",
+      "p": [
+        "Ticketreservierungen, Streiks und Einreiseabläufe können deine Pläne ändern. Schau vor der Abreise in die offiziellen Infos."
+      ]
+    }
+  ]
+}

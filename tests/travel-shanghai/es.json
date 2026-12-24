@@ -1,0 +1,77 @@
+{
+  "title": "¿Qué viaje a Shanghái va contigo?",
+  "desc": "Que no te quede solo la foto de los rascacielos. 7 preguntas para encontrar tu propia ruta por Shanghái.",
+  "cite": "Motivos de viaje (1979) y listas de la UNESCO",
+  "traitsTitle": "Tu ruta",
+  "results": {
+    "city": {
+      "name": "Siempre en tendencia",
+      "tagline": "Tu galería se llena antes que ninguna",
+      "desc": "Te encanta lo nuevo, y Shanghái es tu patio de juegos. De día, callecitas arboladas. De noche, las luces del Bund.",
+      "traits": [
+        "Wukang Road: edificios antiguos y cafés",
+        "Xintiandi: callejones viejos con vida nueva",
+        "El Bund: los rascacielos de Pudong al otro lado del río",
+        "West Bund: museos y un paseo junto al río"
+      ],
+      "tip": "El Bund se llena los fines de semana y festivos. Un día entre semana, al anochecer, es mucho más llevadero."
+    },
+    "heal": {
+      "name": "Paseos junto al agua",
+      "tagline": "Hasta en una megaciudad se descansa",
+      "desc": "Quieres bajar el ritmo incluso en una gran ciudad, así que quédate cerca del agua. Pasa un día fuera de Shanghái, en algún lugar más tranquilo.",
+      "traits": [
+        "Zhujiajiao: un pueblo de canales con barcas",
+        "Lago del Oeste, Hangzhou: un paseo por la orilla",
+        "Parque Century: una gran pausa verde",
+        "Parque Fuxing: taichí por la mañana"
+      ],
+      "tip": "Ve temprano al pueblo de canales. Está más bonito antes de que lleguen los grupos de turistas."
+    },
+    "past": {
+      "name": "Por el viejo Shanghái",
+      "tagline": "Cada callejón es otra época",
+      "desc": "Te encantan las historias, así que busca callejones y jardines antiguos. En esta ciudad, las casas viejas y los rascacielos caben en la misma foto.",
+      "traits": [
+        "Jardín Yuyuan: un jardín clásico en plena ciudad",
+        "Suzhou: un día entre jardines clásicos",
+        "Museo de Shanghái: bronces y cerámica",
+        "Sinan Road: casas de principios de la era moderna"
+      ],
+      "tip": "Los museos y jardines populares pueden pedir reserva. Consúltalo antes de ir."
+    },
+    "food": {
+      "name": "Ruta del buen comer",
+      "tagline": "El día empieza con dumplings",
+      "desc": "Tú viajas para comer, y Shanghái se anima desde el desayuno. Deja espacio tanto para los dumplings callejeros como para una cena en forma.",
+      "traits": [
+        "Xiaolongbao: dumplings con sopa por dentro",
+        "Shengjianbao: bollos con la base crujiente",
+        "Cong you bing: tortitas de cebollín callejeras",
+        "Hongshao rou: panceta de cerdo guisada, algo dulce"
+      ],
+      "tip": "No muerdas el xiaolongbao de golpe. Ponlo en una cuchara, hazle un agujerito y deja que se enfríe."
+    }
+  },
+  "basis": "Un estudio de 1979 basado en entrevistas sobre por qué la gente se va de vacaciones encontró nueve motivos, entre ellos la novedad, el aprendizaje, el descanso y la interacción social. Esos cuatro nos dieron la idea para los tipos. Relacionar la comida con la interacción social es idea nuestra. Los jardines clásicos de Suzhou son Patrimonio Mundial de la UNESCO. Los demás lugares los elegimos nosotros. Este test es por diversión y no es una prueba psicológica validada.",
+  "guide": [
+    {
+      "h": "¿Solo Shanghái o con escapada?",
+      "p": [
+        "Para tres días, con Shanghái basta. Si tienes un día más, elige Suzhou o Hangzhou. Si intentas las dos, recordarás sobre todo estaciones de tren."
+      ]
+    },
+    {
+      "h": "Deja listos los pagos y los mapas",
+      "p": [
+        "El pago con el teléfono se usa casi en todas partes. Antes de salir, configura una app que puedas usar. Puede que algunos mapas y apps de mensajería de los que dependes no funcionen."
+      ]
+    },
+    {
+      "h": "Antes de salir",
+      "p": [
+        "Las reglas de visado cambian y dependen de tu pasaporte. Consulta la información oficial antes de salir."
+      ]
+    }
+  ]
+}

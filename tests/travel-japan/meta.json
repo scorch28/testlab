@@ -1,0 +1,33 @@
+{
+  "slug": "travel-japan",
+  "emoji": "🗾",
+  "color": "#b91c1c",
+  "bg": "#fdf0ef",
+  "published": "2026-12-24",
+  "rank": 0.31,
+  "frame": "travel",
+  "results": {
+    "city": {
+      "emoji": "🗼"
+    },
+    "heal": {
+      "emoji": "♨️"
+    },
+    "past": {
+      "emoji": "⛩️"
+    },
+    "food": {
+      "emoji": "🍣"
+    }
+  },
+  "sources": [
+    {
+      "label": "Crompton, J. L. (1979). Motivations for pleasure vacation. Annals of Tourism Research, 6(4), 408–424.",
+      "url": "https://doi.org/10.1016/0160-7383(79)90004-5"
+    },
+    {
+      "label": "UNESCO World Heritage: Historic Monuments of Ancient Kyoto",
+      "url": "https://whc.unesco.org/en/list/688"
+    }
+  ]
+}

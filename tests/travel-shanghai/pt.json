@@ -1,0 +1,77 @@
+{
+  "title": "Qual viagem a Xangai é a sua cara?",
+  "desc": "Não volte só com a foto dos arranha-céus. 7 perguntas para achar o seu próprio roteiro em Xangai.",
+  "cite": "Motivos de viagem (1979), listas da UNESCO",
+  "traitsTitle": "Seu roteiro",
+  "results": {
+    "city": {
+      "name": "Xangai na Moda",
+      "tagline": "Sua galeria de fotos lota primeiro",
+      "desc": "Você ama novidade, e Xangai é o seu parquinho. De dia, ruazinhas arborizadas. À noite, as luzes do Bund.",
+      "traits": [
+        "Wukang Road: prédios antigos e cafés",
+        "Xintiandi: vielas antigas de cara nova",
+        "The Bund: os arranha-céus de Pudong do outro lado do rio",
+        "West Bund: museus e caminhada à beira do rio"
+      ],
+      "tip": "O Bund lota nos fins de semana e feriados. Uma noite de dia útil é bem mais tranquila."
+    },
+    "heal": {
+      "name": "Passeio à Beira d'Água",
+      "tagline": "Dá para descansar até numa megacidade",
+      "desc": "Você quer desacelerar, mesmo na cidade grande, então fique perto da água. Passe um dia fora de Xangai, em algum lugar mais calmo.",
+      "traits": [
+        "Zhujiajiao: uma cidade de canais, com barquinhos",
+        "Lago do Oeste, Hangzhou: caminhada na margem",
+        "Century Park: uma grande pausa verde",
+        "Parque Fuxing: tai chi de manhã"
+      ],
+      "tip": "Vá cedo à cidade dos canais. Ela fica mais bonita antes de as excursões chegarem."
+    },
+    "past": {
+      "name": "Xangai de Antigamente",
+      "tagline": "Cada viela é uma época",
+      "desc": "Você ama histórias, então procure vielas e jardins antigos. Nesta cidade, casas antigas e arranha-céus cabem na mesma foto.",
+      "traits": [
+        "Jardim Yu: um jardim clássico dentro da cidade",
+        "Suzhou: um bate-volta aos jardins clássicos",
+        "Museu de Xangai: bronzes e cerâmicas",
+        "Sinan Road: casas do início da era moderna"
+      ],
+      "tip": "Museus e jardins populares podem exigir reserva. Confira antes de ir."
+    },
+    "food": {
+      "name": "Rota da Comilança",
+      "tagline": "O dia começa com bolinho no vapor",
+      "desc": "Você viaja para comer, e Xangai já ferve no café da manhã. Guarde espaço tanto para os bolinhos de rua quanto para um jantar caprichado.",
+      "traits": [
+        "Xiaolongbao: bolinhos com caldo dentro",
+        "Shengjianbao: pãezinhos recheados de base crocante",
+        "Cong you bing: panqueca de cebolinha vendida na rua",
+        "Hongshao rou: barriga de porco cozida, adocicada"
+      ],
+      "tip": "Não saia mordendo o xiaolongbao. Ponha na colher, faça um furinho e deixe esfriar."
+    }
+  },
+  "basis": "Um estudo de 1979, feito com entrevistas sobre por que as pessoas tiram férias, encontrou nove motivos, entre eles novidade, aprendizado, descanso e convívio social. Esses quatro nos deram a ideia dos tipos. Ligar comida a convívio social é ideia nossa. Os jardins clássicos de Suzhou são Patrimônio Mundial da UNESCO. Os outros lugares são escolhas nossas. Este quiz é por diversão e não é um teste psicológico validado.",
+  "guide": [
+    {
+      "h": "Só Xangai ou um passeio a mais?",
+      "p": [
+        "Para três dias, Xangai sozinha já basta. Com um dia extra, escolha Suzhou ou Hangzhou. Se tentar as duas, você vai se lembrar principalmente das estações de trem."
+      ]
+    },
+    {
+      "h": "Deixe pagamentos e mapas prontos",
+      "p": [
+        "O pagamento pelo celular é usado em quase todo lugar. Antes de viajar, configure um aplicativo que você possa usar. Alguns mapas e aplicativos de mensagem do seu dia a dia podem não funcionar."
+      ]
+    },
+    {
+      "h": "Antes de ir",
+      "p": [
+        "As regras de visto mudam e dependem do seu passaporte. Confira as informações oficiais antes de sair."
+      ]
+    }
+  ]
+}

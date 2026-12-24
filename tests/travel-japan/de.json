@@ -1,0 +1,77 @@
+{
+  "title": "Welche Japan-Reise passt zu dir?",
+  "desc": "Tokio, Kyoto, fertig? 7 Fragen zu der Japan-Route, die wirklich zu dir passt.",
+  "cite": "Reisemotive (1979), UNESCO-Welterbeliste",
+  "traitsTitle": "Deine Route",
+  "results": {
+    "city": {
+      "name": "Tokios Gassen",
+      "tagline": "Lieber Seitengasse als Hauptstraße",
+      "desc": "Du liebst alles Neue, und davon hat Tokio endlos Nachschub. Statt berühmte Sehenswürdigkeiten abzuhaken, such dir ein Viertel aus und schlendere in Ruhe hindurch.",
+      "traits": [
+        "Shimokitazawa: Vintage-Läden und winzige Theater",
+        "Kuramae: Werkstätten und Cafés",
+        "Nakameguro: Spaziergang am Fluss",
+        "Shibuya: der Blick von oben bei Nacht"
+      ],
+      "tip": "Zwei Viertel am Tag reichen völlig. Verbrauch nicht deine ganze Energie beim Umsteigen."
+    },
+    "heal": {
+      "name": "Onsen-Auszeit",
+      "tagline": "Ab ins Wasser, Kopf aus",
+      "desc": "Du reist, um dich auszuruhen, also ab in einen Onsen-Ort mit heißen Quellen. Der Trick: früh einchecken und spät abreisen.",
+      "traits": [
+        "Yufuin: Onsen-Ort mit Bergblick",
+        "Beppu: eine Stadt, aus der überall Dampf aufsteigt",
+        "Hakone: heiße Quellen nahe Tokio",
+        "Kusatsu: ein Platz, durch den Thermalwasser fließt"
+      ],
+      "tip": "Manche Bäder lassen Menschen mit Tattoos nicht rein. Frag vor dem Buchen nach oder such dir ein privates Bad."
+    },
+    "past": {
+      "name": "Altes Japan",
+      "tagline": "Ein Tempel, eine Geschichte",
+      "desc": "Du liebst Geschichten, also auf nach Kyoto und Nara. Besuch die berühmten Tempel frühmorgens und die ruhigeren tagsüber.",
+      "traits": [
+        "Kiyomizu-dera, Kyoto: am frühen Morgen",
+        "Burg Nijo, Kyoto: Böden, die zwitschern",
+        "Todai-ji, Nara: ein riesiger Buddha, draußen Hirsche",
+        "Kanazawa: Straßen mit alten Teehäusern"
+      ],
+      "tip": "An Kyotos berühmten Orten wird es sehr voll. Am besten hilft: da sein, wenn aufgemacht wird."
+    },
+    "food": {
+      "name": "Schlemmertour",
+      "tagline": "Zwei Mägen müsste man haben",
+      "desc": "Du reist, um zu essen, also auf nach Osaka und Fukuoka. In diesen Städten schlagen viele kleine Mahlzeiten eine teure.",
+      "traits": [
+        "Osaka: Takoyaki und Kushikatsu",
+        "Fukuoka: Tonkotsu-Ramen und Straßenstände",
+        "Sapporo: Miso-Ramen und Suppencurry",
+        "Tsukiji, Tokio: Frühstück auf dem Außenmarkt"
+      ],
+      "tip": "Vor beliebten Lokalen sind die Schlangen lang. Geh eine Stunde vor der Essenszeit hin."
+    }
+  },
+  "basis": "Eine Interviewstudie von 1979 dazu, warum Menschen Urlaub machen, fand neun Motive, darunter Neues erleben, Bildung, Entspannung und soziales Miteinander. Diese vier haben uns auf die Idee für unsere Typen gebracht. Essen mit sozialem Miteinander zu verbinden ist unsere eigene Idee. Die Tempel, Schreine und die Burg des alten Kyoto sind UNESCO-Welterbe. Die anderen Orte haben wir selbst ausgesucht. Dieses Quiz ist zum Spaß da und kein validierter psychologischer Test.",
+  "guide": [
+    {
+      "h": "Wenn es deine zweite Reise ist",
+      "p": [
+        "Die berühmten Sehenswürdigkeiten kennst du schon? Dann nimm diesmal eine kleinere Stadt dazu. Wenn du in einer einzigen Region bleibst, etwa Kyushu oder Hokuriku, sitzt du weniger im Zug."
+      ]
+    },
+    {
+      "h": "Bahnpässe erst durchrechnen",
+      "p": [
+        "Ein Pass ist nicht immer günstiger. Leg erst fest, wohin du willst, und vergleich ihn dann mit dem Preis der Einzeltickets."
+      ]
+    },
+    {
+      "h": "Bevor du losfährst",
+      "p": [
+        "Ruhetage, Buchungsregeln und Einreiseabläufe ändern sich. Schau vor der Abreise in die offiziellen Infos."
+      ]
+    }
+  ]
+}

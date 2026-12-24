@@ -1,0 +1,77 @@
+{
+  "title": "¿Qué viaje a Vietnam va contigo?",
+  "desc": "Hay más de un Vietnam. 7 preguntas para encontrar la ruta que es para ti.",
+  "cite": "Motivos de viaje (1979) y listas de la UNESCO",
+  "traitsTitle": "Tu ruta",
+  "results": {
+    "city": {
+      "name": "Energía Saigón",
+      "tagline": "Hasta el tráfico es un espectáculo",
+      "desc": "Te encanta lo nuevo, así que ve a Ciudad Ho Chi Minh. No paran de aparecer cafés y azoteas, y la ciudad parece no dormir nunca.",
+      "traits": [
+        "Calle Nguyen Hue: un edificio de apartamentos lleno de cafés",
+        "Mercado Ben Thanh: mirar y regatear",
+        "Thao Dien: cafés junto al río",
+        "Una azotea: la ciudad de noche"
+      ],
+      "tip": "No corras al cruzar la calle. Camina despacio y a paso constante para que las motos puedan esquivarte."
+    },
+    "heal": {
+      "name": "Recarga en la playa",
+      "tagline": "Tu verdadera habitación es la tumbona",
+      "desc": "Tú viajas para descansar, así que ve al mar. No andes cambiando de hotel. Elige una playa e instálate.",
+      "traits": [
+        "Phu Quoc: atardeceres sobre el mar",
+        "My Khe, Da Nang: una playa larga y ancha",
+        "Nha Trang: días de playa y paseos a las islas",
+        "Da Lat: una ciudad fresca en las tierras altas"
+      ],
+      "tip": "Vietnam es largo y la temporada de lluvias cambia según la región. Consulta el clima de tu ciudad en concreto."
+    },
+    "past": {
+      "name": "Entre farolillos",
+      "tagline": "La historia empieza al caer el sol",
+      "desc": "Te encantan las historias, así que Hoi An y Hue son para ti. Su mejor momento es al anochecer, cuando se encienden los farolillos.",
+      "traits": [
+        "Hoi An: un casco antiguo iluminado con farolillos",
+        "Hue: la antigua capital imperial",
+        "Barrio antiguo de Hanói: un paseo por las 36 calles",
+        "Bahía de Ha Long: en barco entre las islas"
+      ],
+      "tip": "En Hoi An hace calor al mediodía y hay mucha gente de noche. Prueba también un paseo a primera hora."
+    },
+    "food": {
+      "name": "Ruta del buen comer",
+      "tagline": "Fideos para desayunar",
+      "desc": "Tú viajas para comer, y en Vietnam cada ciudad tiene sus propios fideos. Hasta los platos con el mismo nombre saben distinto en el norte y en el sur.",
+      "traits": [
+        "Hanói: bun cha y pho",
+        "Hoi An: un tazón de cao lau",
+        "Hue: bun bo Hue, bien picante",
+        "Ciudad Ho Chi Minh: banh mi y café con leche condensada"
+      ],
+      "tip": "¿Te preocupa el estómago? Elige lugares con mucha gente y comida caliente que preparen delante de ti."
+    }
+  },
+  "basis": "Un estudio de 1979 basado en entrevistas sobre por qué la gente se va de vacaciones encontró nueve motivos, entre ellos la novedad, el aprendizaje, el descanso y la interacción social. Esos cuatro nos dieron la idea para los tipos. Relacionar la comida con la interacción social es idea nuestra. La antigua ciudad de Hoi An y la bahía de Ha Long son Patrimonio Mundial de la UNESCO. Los demás lugares los elegimos nosotros. Este test es por diversión y no es una prueba psicológica validada.",
+  "guide": [
+    {
+      "h": "Norte, centro o sur: elige uno",
+      "p": [
+        "Vietnam es larguísimo de norte a sur. Con cuatro o cinco días, elige una sola región. Combinan bien Hanói y la bahía de Ha Long, Da Nang y Hoi An, o Ciudad Ho Chi Minh y Phu Quoc."
+      ]
+    },
+    {
+      "h": "Mejor una app que un taxi",
+      "p": [
+        "Las apps de transporte muestran la tarifa antes de subirte, así que hay menos regateo. Instala una antes de salir."
+      ]
+    },
+    {
+      "h": "Antes de salir",
+      "p": [
+        "Las reglas de visado dependen de tu pasaporte y pueden cambiar. Consulta la información oficial antes de salir."
+      ]
+    }
+  ]
+}

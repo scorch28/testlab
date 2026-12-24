@@ -1,0 +1,77 @@
+{
+  "title": "Quel voyage au Japon te ressemble ?",
+  "desc": "Tokyo, Kyoto, et basta ? 7 questions pour trouver l'itinéraire au Japon qui te ressemble vraiment.",
+  "cite": "Motivations (1979), listes de l'UNESCO",
+  "traitsTitle": "Ton itinéraire",
+  "results": {
+    "city": {
+      "name": "Tokyo Côté Ruelles",
+      "tagline": "Les petites rues avant les grandes",
+      "desc": "Tu aimes la nouveauté, et Tokyo n'en manque jamais. Au lieu de cocher les lieux célèbres, choisis un quartier et parcours-le lentement.",
+      "traits": [
+        "Shimokitazawa : friperies et théâtres de poche",
+        "Kuramae : ateliers et cafés",
+        "Nakameguro : balade le long de la rivière",
+        "Shibuya : la vue de nuit, d'en haut"
+      ],
+      "tip": "Deux quartiers par jour, c'est largement assez. Ne laisse pas toute ton énergie dans les correspondances."
+    },
+    "heal": {
+      "name": "Recharge à l'Onsen",
+      "tagline": "Dans le bain, la tête se vide",
+      "desc": "Tu voyages pour te reposer, alors file dans une ville d'onsen, les sources chaudes. L'astuce : arriver tôt et repartir tard.",
+      "traits": [
+        "Yufuin : des onsen avec vue sur la montagne",
+        "Beppu : une ville pleine de vapeur",
+        "Hakone : des sources chaudes près de Tokyo",
+        "Kusatsu : une place traversée par l'eau des sources"
+      ],
+      "tip": "Certains bains refusent les personnes tatouées. Vérifie avant de réserver, ou cherche un bain privé."
+    },
+    "past": {
+      "name": "Balade Impériale",
+      "tagline": "Un temple, une histoire",
+      "desc": "Tu aimes les histoires, alors cap sur Kyoto et Nara. Va voir les temples célèbres tôt le matin et les plus calmes en journée.",
+      "traits": [
+        "Kiyomizu-dera, Kyoto : tôt le matin",
+        "Château de Nijo, Kyoto : le parquet qui gazouille",
+        "Todai-ji, Nara : un bouddha géant, et des cerfs dehors",
+        "Kanazawa : les vieilles rues des maisons de thé"
+      ],
+      "tip": "Les lieux célèbres de Kyoto sont vite bondés. Arriver à l'ouverture reste la meilleure parade."
+    },
+    "food": {
+      "name": "Pèlerinage Gourmand",
+      "tagline": "Ah, si on avait deux estomacs",
+      "desc": "Tu voyages pour manger, alors va à Osaka et à Fukuoka. Dans ces villes, plein de petits repas valent mieux qu'un seul très cher.",
+      "traits": [
+        "Osaka : takoyaki et kushikatsu",
+        "Fukuoka : ramen tonkotsu et échoppes de rue",
+        "Sapporo : ramen au miso et soup curry",
+        "Tsukiji, Tokyo : petit-déj au marché extérieur"
+      ],
+      "tip": "Les adresses populaires ont de longues files d'attente. Vas-y une heure avant l'heure du repas."
+    }
+  },
+  "basis": "Une étude par entretiens de 1979 sur les raisons de partir en vacances a relevé neuf motivations, dont la nouveauté, l'éducation, la détente et les relations sociales. Ces quatre-là nous ont donné l'idée de nos profils. Le lien entre la nourriture et les relations sociales est une idée à nous. Les temples, les sanctuaires et le château de l'ancienne Kyoto sont inscrits au patrimoine mondial de l'UNESCO. Les autres lieux sont nos propres choix. Ce quiz est fait pour s'amuser et n'est pas un test psychologique validé.",
+  "guide": [
+    {
+      "h": "Si c'est ton deuxième voyage",
+      "p": [
+        "Tu as déjà vu les grands classiques ? Ajoute cette fois une ville plus petite. En restant dans une seule région, comme Kyushu ou Hokuriku, tu passeras moins de temps dans les trains."
+      ]
+    },
+    {
+      "h": "Le pass de train, ça se calcule",
+      "p": [
+        "Un pass n'est pas toujours moins cher. Décide d'abord où tu vas, puis compare avec le prix des billets à l'unité."
+      ]
+    },
+    {
+      "h": "Avant de partir",
+      "p": [
+        "Les jours de fermeture, les règles de réservation et les formalités d'entrée changent. Vérifie les infos officielles avant le départ."
+      ]
+    }
+  ]
+}

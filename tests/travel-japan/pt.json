@@ -1,0 +1,77 @@
+{
+  "title": "Qual viagem pelo Japão é a sua cara?",
+  "desc": "Tóquio, Kyoto e pronto? 7 perguntas para achar um roteiro no Japão com o seu jeito.",
+  "cite": "Motivos de viagem (1979), listas da UNESCO",
+  "traitsTitle": "Seu roteiro",
+  "results": {
+    "city": {
+      "name": "Tóquio Lado B",
+      "tagline": "Mais ruazinha, menos avenida",
+      "desc": "Você ama novidade, e em Tóquio ela nunca acaba. Em vez de riscar pontos famosos da lista, escolha um bairro e ande por ele sem pressa.",
+      "traits": [
+        "Shimokitazawa: brechós e teatros minúsculos",
+        "Kuramae: ateliês e cafés",
+        "Nakameguro: caminhada à beira do rio",
+        "Shibuya: a vista noturna lá do alto"
+      ],
+      "tip": "Dois bairros por dia já está ótimo. Não gaste toda a sua energia trocando de trem."
+    },
+    "heal": {
+      "name": "Recarga no Onsen",
+      "tagline": "Entrou na água, a cabeça esvazia",
+      "desc": "Você viaja para descansar, então vá para uma cidade de águas termais, os famosos onsen. O segredo é fazer check-in cedo e ir embora tarde.",
+      "traits": [
+        "Yufuin: águas termais com vista para a montanha",
+        "Beppu: uma cidade cheia de vapor subindo",
+        "Hakone: águas termais perto de Tóquio",
+        "Kusatsu: uma praça por onde corre água termal"
+      ],
+      "tip": "Alguns banhos não aceitam pessoas com tatuagem. Confira antes de reservar ou procure um banho privativo."
+    },
+    "past": {
+      "name": "Rota das Antigas Capitais",
+      "tagline": "Cada templo, uma história",
+      "desc": "Você ama histórias, então siga para Kyoto e Nara. Veja os templos famosos de manhã cedo e os mais tranquilos ao longo do dia.",
+      "traits": [
+        "Kiyomizu-dera, Kyoto: de manhã cedo",
+        "Castelo Nijo, Kyoto: pisos que piam feito passarinho",
+        "Todai-ji, Nara: um Buda gigante, e cervos do lado de fora",
+        "Kanazawa: ruas de antigas casas de chá"
+      ],
+      "tip": "Os pontos famosos de Kyoto ficam muito cheios. Chegar na hora em que abrem é a melhor solução."
+    },
+    "food": {
+      "name": "Rota da Comilança",
+      "tagline": "Quem dera ter dois estômagos",
+      "desc": "Você viaja para comer, então vá a Osaka e Fukuoka. Nessas cidades, várias refeições pequenas ganham de uma cara.",
+      "traits": [
+        "Osaka: takoyaki e kushikatsu",
+        "Fukuoka: lámen tonkotsu e barraquinhas de rua",
+        "Sapporo: lámen de missô e soup curry",
+        "Tsukiji, Tóquio: café da manhã no mercado externo"
+      ],
+      "tip": "Os lugares populares têm filas longas. Vá uma hora antes do horário das refeições."
+    }
+  },
+  "basis": "Um estudo de 1979, feito com entrevistas sobre por que as pessoas tiram férias, encontrou nove motivos, entre eles novidade, aprendizado, descanso e convívio social. Esses quatro nos deram a ideia dos tipos. Ligar comida a convívio social é ideia nossa. Os templos, santuários e o castelo da antiga Kyoto são Patrimônio Mundial da UNESCO. Os outros lugares são escolhas nossas. Este quiz é por diversão e não é um teste psicológico validado.",
+  "guide": [
+    {
+      "h": "Se for a sua segunda viagem",
+      "p": [
+        "Já viu os pontos famosos? Desta vez, inclua uma cidade menor. Ficar em uma única região, como Kyushu ou Hokuriku, significa menos tempo no trem."
+      ]
+    },
+    {
+      "h": "Faça as contas do passe de trem",
+      "p": [
+        "O passe nem sempre sai mais barato. Primeiro decida aonde você vai, depois compare com o preço das passagens avulsas."
+      ]
+    },
+    {
+      "h": "Antes de ir",
+      "p": [
+        "Dias de fechamento, regras de reserva e procedimentos de entrada mudam. Confira as informações oficiais antes de sair."
+      ]
+    }
+  ]
+}

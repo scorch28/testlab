@@ -1,0 +1,33 @@
+{
+  "slug": "travel-shanghai",
+  "emoji": "🏙️",
+  "color": "#6d28d9",
+  "bg": "#f4effd",
+  "published": "2026-12-24",
+  "rank": 0.29,
+  "frame": "travel",
+  "results": {
+    "city": {
+      "emoji": "🌆"
+    },
+    "heal": {
+      "emoji": "🍃"
+    },
+    "past": {
+      "emoji": "🏮"
+    },
+    "food": {
+      "emoji": "🥟"
+    }
+  },
+  "sources": [
+    {
+      "label": "Crompton, J. L. (1979). Motivations for pleasure vacation. Annals of Tourism Research, 6(4), 408–424.",
+      "url": "https://doi.org/10.1016/0160-7383(79)90004-5"
+    },
+    {
+      "label": "UNESCO World Heritage: Classical Gardens of Suzhou",
+      "url": "https://whc.unesco.org/en/list/813"
+    }
+  ]
+}

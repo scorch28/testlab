@@ -1,0 +1,77 @@
+{
+  "title": "Welche Vietnam-Reise passt zu dir?",
+  "desc": "Es gibt mehr als nur ein Vietnam. 7 Fragen zu der Route, die deine ist.",
+  "cite": "Reisemotive (1979), UNESCO-Welterbeliste",
+  "traitsTitle": "Deine Route",
+  "results": {
+    "city": {
+      "name": "Saigon-Fieber",
+      "tagline": "Hier ist sogar der Verkehr eine Show",
+      "desc": "Du liebst alles Neue, also auf nach Ho-Chi-Minh-Stadt. Ständig machen neue Cafés und Rooftops auf, und die Stadt scheint nie zu schlafen.",
+      "traits": [
+        "Nguyen-Hue-Straße: ein Wohnblock voller Cafés",
+        "Ben-Thanh-Markt: stöbern und feilschen",
+        "Thao Dien: Cafés am Fluss",
+        "Ein Rooftop: die Stadt bei Nacht"
+      ],
+      "tip": "Renn nicht, wenn du über die Straße gehst. Geh langsam und gleichmäßig, damit die Roller um dich herumfahren können."
+    },
+    "heal": {
+      "name": "Strandpause",
+      "tagline": "Dein echtes Zimmer ist die Sonnenliege",
+      "desc": "Du reist, um dich auszuruhen, also ab ans Meer. Wechsle nicht ständig das Hotel. Such dir einen Strand aus und mach es dir dort gemütlich.",
+      "traits": [
+        "Phu Quoc: Sonnenuntergänge überm Meer",
+        "My Khe, Da Nang: ein langer, breiter Strand",
+        "Nha Trang: Strandtage und Inselausflüge",
+        "Da Lat: eine kühle Stadt im Hochland"
+      ],
+      "tip": "Vietnam ist lang, und die Regenzeit ist je nach Region anders. Schau nach dem Wetter für genau deine Stadt."
+    },
+    "past": {
+      "name": "Laternenzauber",
+      "tagline": "Die Geschichte beginnt bei Sonnenuntergang",
+      "desc": "Du liebst Geschichten, also sind Hoi An und Hue was für dich. Am schönsten sind sie abends, wenn die Laternen angehen.",
+      "traits": [
+        "Hoi An: eine Altstadt im Laternenlicht",
+        "Hue: die ehemalige Kaiserstadt",
+        "Altstadt von Hanoi: Spaziergang durch die 36 Gassen",
+        "Halong-Bucht: mit dem Boot zwischen den Inseln"
+      ],
+      "tip": "In Hoi An ist es mittags heiß und abends voll. Probier auch mal einen Spaziergang am frühen Morgen."
+    },
+    "food": {
+      "name": "Schlemmertour",
+      "tagline": "Zum Frühstück gibt's Nudeln",
+      "desc": "Du reist, um zu essen, und in Vietnam hat jede Stadt ihre eigenen Nudeln. Selbst Gerichte mit demselben Namen schmecken im Norden und im Süden anders.",
+      "traits": [
+        "Hanoi: Bun Cha und Pho",
+        "Hoi An: eine Schüssel Cao Lau",
+        "Hue: scharfe Bun Bo Hue",
+        "Ho-Chi-Minh-Stadt: Banh Mi und Kaffee mit Kondensmilch"
+      ],
+      "tip": "Sorge um deinen Magen? Geh dorthin, wo viel los ist, und nimm heiße Gerichte, die vor deinen Augen gekocht werden."
+    }
+  },
+  "basis": "Eine Interviewstudie von 1979 dazu, warum Menschen Urlaub machen, fand neun Motive, darunter Neues erleben, Bildung, Entspannung und soziales Miteinander. Diese vier haben uns auf die Idee für unsere Typen gebracht. Essen mit sozialem Miteinander zu verbinden ist unsere eigene Idee. Die Altstadt von Hoi An und die Halong-Bucht sind UNESCO-Welterbestätten. Die anderen Orte haben wir selbst ausgesucht. Dieses Quiz ist zum Spaß da und kein validierter psychologischer Test.",
+  "guide": [
+    {
+      "h": "Norden, Mitte oder Süden: Such dir eins aus",
+      "p": [
+        "Vietnam ist von Nord nach Süd sehr lang. Bei vier oder fünf Tagen nimm eine Region. Gut zusammen passen Hanoi und die Halong-Bucht, Da Nang und Hoi An oder Ho-Chi-Minh-Stadt und Phu Quoc."
+      ]
+    },
+    {
+      "h": "Lieber Fahrdienst-App als Taxi",
+      "p": [
+        "In Fahrdienst-Apps siehst du den Preis vor dem Einsteigen, also musst du weniger feilschen. Installier dir vor der Abreise eine."
+      ]
+    },
+    {
+      "h": "Bevor du losfährst",
+      "p": [
+        "Visaregeln hängen von deinem Pass ab und können sich ändern. Schau vor der Abreise in die offiziellen Infos."
+      ]
+    }
+  ]
+}

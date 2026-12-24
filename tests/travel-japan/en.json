@@ -1,0 +1,77 @@
+{
+  "title": "Which Japan Trip Fits You?",
+  "desc": "Tokyo, Kyoto, done? 7 questions to find a Japan route that's really you.",
+  "cite": "Travel motives (1979), UNESCO listings",
+  "traitsTitle": "Your route",
+  "results": {
+    "city": {
+      "name": "Tokyo Backstreets",
+      "tagline": "Side streets over main streets",
+      "desc": "You love what's new, and Tokyo never runs out of it. Instead of ticking off the famous sights, pick a neighborhood and walk it slowly.",
+      "traits": [
+        "Shimokitazawa: vintage shops and tiny theaters",
+        "Kuramae: workshops and cafés",
+        "Nakameguro: a walk along the river",
+        "Shibuya: the night view from above"
+      ],
+      "tip": "Two neighborhoods a day is plenty. Don't spend all your energy changing trains."
+    },
+    "heal": {
+      "name": "Hot Spring Recharger",
+      "tagline": "In the bath, your mind goes blank",
+      "desc": "You travel to rest, so go to a hot spring town. The trick is to check in early and leave late.",
+      "traits": [
+        "Yufuin: a hot spring town with a mountain view",
+        "Beppu: a city full of rising steam",
+        "Hakone: hot springs close to Tokyo",
+        "Kusatsu: a square with hot spring water running through it"
+      ],
+      "tip": "Some baths don't admit people with tattoos. Check before you book, or look for a private bath."
+    },
+    "past": {
+      "name": "Old Capital Walker",
+      "tagline": "One temple, one story",
+      "desc": "You love stories, so head for Kyoto and Nara. See the famous temples early in the morning and the quieter ones during the day.",
+      "traits": [
+        "Kiyomizu-dera, Kyoto: early in the morning",
+        "Nijo Castle, Kyoto: floors that chirp",
+        "Todai-ji, Nara: a giant Buddha, and deer outside",
+        "Kanazawa: old teahouse streets"
+      ],
+      "tip": "Kyoto's famous spots get very crowded. Arriving at opening time is the best fix."
+    },
+    "food": {
+      "name": "Food Pilgrim",
+      "tagline": "If only you had two stomachs",
+      "desc": "You travel to eat, so go to Osaka and Fukuoka. In these cities, many small meals beat one expensive one.",
+      "traits": [
+        "Osaka: takoyaki and kushikatsu",
+        "Fukuoka: tonkotsu ramen and street stalls",
+        "Sapporo: miso ramen and soup curry",
+        "Tsukiji, Tokyo: breakfast at the outer market"
+      ],
+      "tip": "Popular places have long lines. Go an hour before mealtime."
+    }
+  },
+  "basis": "A 1979 interview study of why people take vacations found nine motives, including novelty, education, relaxation and social interaction. Those four gave us the idea for our types. Linking food with social interaction is our own idea. The temples, shrines and castle of ancient Kyoto are a UNESCO World Heritage site. The other places are our own picks. This quiz is for fun and is not a validated psychological test.",
+  "guide": [
+    {
+      "h": "If it's your second trip",
+      "p": [
+        "Seen the famous sights already? Add one smaller city this time. Staying in a single region, such as Kyushu or Hokuriku, means less time on trains."
+      ]
+    },
+    {
+      "h": "Do the math on rail passes",
+      "p": [
+        "A pass isn't always cheaper. Decide where you're going first, then compare it with the price of single tickets."
+      ]
+    },
+    {
+      "h": "Before you go",
+      "p": [
+        "Closing days, booking rules and entry procedures change. Check the official information before you leave."
+      ]
+    }
+  ]
+}
