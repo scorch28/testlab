@@ -1,0 +1,74 @@
+{
+  "name": "Q_여행풀",
+  "slug": "travel-korea",
+  "beat": 118,
+  "pin": "🔗 프로필 링크에 테스트 있음",
+  "scenes": [
+    {
+      "type": "slam",
+      "sec": 2.3,
+      "bright": true,
+      "img": "img/sleep.jpg",
+      "focus": "50% 45%",
+      "zoom": "1.0 1.1",
+      "text": "호떡 사 왔는데\n*얘 왜 이럼* ㅋㅋ"
+    },
+    {
+      "type": "slam",
+      "sec": 2.3,
+      "bright": true,
+      "img": "img/beach.jpg",
+      "focus": "48% 58%",
+      "zoom": "1.1 1.28",
+      "text": "바다 도착\n*1분 만에 기절*"
+    },
+    {
+      "type": "slam",
+      "sec": 1.8,
+      "theme": "yellow",
+      "emoji": "🤣",
+      "text": "아 이거\n*완전 걔잖아*",
+      "sub": ""
+    },
+    {
+      "type": "versus",
+      "sec": 3.6,
+      "rank": "둘이 여행 가면 *손절각*",
+      "a": {
+        "emoji": "🤤",
+        "name": "먹방러",
+        "line": "다음 집\n가자!!"
+      },
+      "b": {
+        "emoji": "🫠",
+        "name": "힐링족",
+        "line": "나 두고 가"
+      }
+    },
+    {
+      "type": "check",
+      "sec": 6.0,
+      "img": "img/beach.jpg",
+      "focus": "50% 60%",
+      "zoom": "1.15 1.25",
+      "first": 0.5,
+      "gap": 0.85,
+      "title": "혹시 *나도 방전형*?\n몇 개 해당? ㅋㅋ",
+      "items": [
+        "도착 1시간 만에 숙소 생각",
+        "일정 3개 넘으면 기절",
+        "카페에서 2시간째 앉아 있음",
+        "\"난 여기서 쉴게, 다녀와\""
+      ],
+      "out": "3개 이상 = 쉬러 간 거 맞음"
+    },
+    {
+      "type": "end",
+      "theme": "yellow",
+      "sec": 4.0,
+      "text": "*내 여행 유형*은\n4가지 중 뭘까?",
+      "sub": "프로필 링크 누르면\n1분 테스트 바로 나옴",
+      "btn": ""
+    }
+  ]
+}
