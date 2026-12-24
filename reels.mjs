@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
@@ -19,6 +19,9 @@ const FPS = 30, W = 1080, H = 1920;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 const font = pathToFileURL(path.join(ROOT, 'node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2')).href;
 
+const tmp = path.join(os.tmpdir(), `reels-${process.pid}`);
+const clips = []; // [start time, mono samples]
+
 // ---------- scenes ----------
 // data-t: seconds after the scene starts; data-fx: how the element arrives (pop | slam | left | right | none)
 const sfx = []; // [time, kind]
@@ -30,6 +33,18 @@ const scene = {
     // With a photo, the text sits at the top and the picture keeps moving in on `focus` (x% y%).
     if (s.img) return `<div class="photo" style="background-image:url('${pathToFileURL(path.join(path.dirname(path.resolve(file)), s.img)).href}');transform-origin:${s.focus}" data-zoom="${s.zoom}"></div><div class="shade ${s.bright ? 'light' : ''}"></div><div class="top">${el(0, 'slam', 'big', esc(s.text))}</div>`;
     return `<div class="mid ${s.theme || ''}">${el(0, 'slam', 'hit', `<div class="face">${s.emoji}</div><div class="big">${esc(s.text)}</div>`)}${s.sub ? el(s.subAt ?? 0.5, 'pop', 'sub', esc(s.sub)) : ''}</div>`;
+  },
+  // A video clip with its own sound. `texts`: [{ t, to, text }], times in seconds from the start of the scene.
+  clip(s) {
+    const src = path.join(path.dirname(path.resolve(file)), s.clip), dir = `${tmp}-f${clips.length}`;
+    fs.mkdirSync(dir);
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-t', String(s.sec), '-i', src, '-vf', `fps=${FPS},scale=${W}:${H}:flags=lanczos`, '-q:v', '3', path.join(dir, '%04d.jpg')]);
+    const pcm = execFileSync('ffmpeg', ['-loglevel', 'error', '-t', String(s.sec), '-i', src, '-f', 'f32le', '-ac', '1', '-ar', '44100', '-'], { maxBuffer: 1 << 28 });
+    clips.push([at, new Float32Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.length))]);
+    const n = fs.readdirSync(dir).length;
+    s.texts.forEach((x) => x.t > 0 && sfx.push([at + x.t, 'pop']));
+    return `<img class="film" data-dir="${pathToFileURL(dir).href}" data-n="${n}"><div class="shade light"></div>`
+      + s.texts.map((x) => `<div class="a top" data-t="${x.t}" data-end="${x.to}" data-fx="${x.t > 0 ? 'pop' : 'none'}"><div class="big">${esc(x.text)}</div></div>`).join('');
   },
   chat(s) {
     const rows = s.msgs.map((m, i) => {
@@ -73,6 +88,7 @@ em{font-style:normal;color:#ffe14d}
 .btn{background:#ffe14d;color:#101014;font-size:60px;font-weight:900;border-radius:44px;padding:42px 60px;margin-top:70px}
 .url{font-size:44px;font-weight:800;color:#ffe14d;margin-top:34px}
 .banner{position:absolute;left:0;right:0;top:210px;text-align:center;font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1.25;z-index:2}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo{position:absolute;inset:0;background-size:cover;background-position:center}.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.45) 38%,transparent 55%)}
 .shade.light{background:linear-gradient(rgba(0,0,0,.28),transparent 40%)}
 .top .big{-webkit-text-stroke:22px #101014;paint-order:stroke fill}
@@ -99,7 +115,8 @@ em{font-style:normal;color:#ffe14d}
 
 const js = `
 const ease = (p) => 1 - Math.pow(1 - p, 3);
-window.seek = (t) => {
+window.seek = async (t) => {
+  const wait = [];
   document.querySelector('.bar').style.width = (t / ${total} * 100) + '%';
   document.querySelectorAll('.s').forEach((s) => {
     const from = +s.dataset.from, on = t >= from - 1e-6 && t < +s.dataset.to - 1e-6;
@@ -109,7 +126,7 @@ window.seek = (t) => {
     s.querySelectorAll('.a').forEach((e) => {
       const d = t - from - e.dataset.t, fx = e.dataset.fx;
       const p = Math.min(1, Math.max(0, d / (fx === 'slam' ? 0.16 : 0.22))), k = ease(p);
-      const shown = d >= -1e-6;
+      const shown = d >= -1e-6 && !(t - from >= +e.dataset.end);
       e.style.opacity = shown ? 1 : 0;
       if (shown) bottom = Math.max(bottom, e.offsetTop + e.offsetHeight);
       if (shown && fx === 'slam' && d < 0.45) shake = Math.max(shake, 1 - d / 0.45);
@@ -119,11 +136,14 @@ window.seek = (t) => {
         : fx === 'pop' ? 'scale(' + (0.7 + 0.3 * k + 0.08 * Math.sin(p * Math.PI)) + ')' : '';
     });
     s.style.transform = 'translate(' + Math.sin(t * 95) * 16 * shake + 'px,' + Math.cos(t * 80) * 12 * shake + 'px)';
+    const film = s.querySelector('.film');
+    if (film) { film.src = film.dataset.dir + '/' + String(Math.min(+film.dataset.n, Math.floor((t - from) * ${FPS} + 1e-6) + 1)).padStart(4, '0') + '.jpg'; wait.push(film.decode()); }
     const ph = s.querySelector('.photo');
     if (ph) { const [z0, z1] = ph.dataset.zoom.split(' ').map(Number), d = t - from; ph.style.transform = 'scale(' + (z0 + (z1 - z0) * d / (+s.dataset.to - from) + 0.12 * (1 - ease(Math.min(1, d / 0.2)))) + ')'; }
     const roll = s.querySelector('.roll');
     if (roll) roll.style.top = Math.min(0, 1000 - bottom) + 'px';
   });
+  await Promise.all(wait);
 };`;
 
 // ---------- sound: made from scratch, so there is nothing to license ----------
@@ -139,6 +159,7 @@ const kinds = {
   whoosh: (t) => { let y = 0; add(t, 0.24, (x) => { y += 0.25 * (rnd() - y); return 0.9 * y * Math.sin(Math.PI * x / 0.24); }); },
 };
 sfx.forEach(([t, k]) => kinds[k](t));
+clips.forEach(([t, pcm]) => { const s = Math.round(t * SR); for (let i = 0; i < pcm.length && s + i < buf.length; i++) buf[s + i] += pcm[i]; });
 if (v.beat) for (let t = 0, i = 0; t < total; t += 60 / v.beat / 2, i++) {
   if (i % 2 === 0) add(t, 0.22, (x) => 0.3 * Math.sin(TAU * (50 * x + 4 * (1 - Math.exp(-x * 30)))) * Math.exp(-x * 14));
   add(t, 0.04, (x) => 0.06 * rnd() * Math.exp(-x * 90));
@@ -149,7 +170,6 @@ wav.writeUInt32LE(SR, 24); wav.writeUInt32LE(SR * 2, 28); wav.writeUInt16LE(2, 3
 buf.forEach((x, i) => wav.writeInt16LE(Math.round(Math.tanh(x) * 30000), 44 + i * 2));
 
 // ---------- render ----------
-const tmp = path.join(os.tmpdir(), `reels-${process.pid}`);
 fs.writeFileSync(`${tmp}.wav`, wav);
 fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body>${body}<div class="tag">${esc(v.tag)}</div><div class="bar"></div><script>${js}</script></body></html>`);
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -173,5 +193,6 @@ ff.stdin.end();
 const [code] = await done;
 await browser.close();
 for (const e of ['wav', 'html']) fs.rmSync(`${tmp}.${e}`, { force: true });
+clips.forEach((_, i) => fs.rmSync(`${tmp}-f${i}`, { recursive: true, force: true }));
 if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
 console.log(`${v.name}.mp4  ${total.toFixed(1)}s`);

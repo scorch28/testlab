@@ -1,0 +1,40 @@
+{
+  "name": "D_호떡",
+  "tag": "상황극 · AI로 만든 영상",
+  "beat": 0,
+  "scenes": [
+    {
+      "type": "clip",
+      "sec": 5.7,
+      "clip": "clips/hotteok.mp4",
+      "texts": [
+        {
+          "t": 0,
+          "to": 3.3,
+          "text": "여행 와서 기절한\n친구 *깨우는 법*"
+        },
+        {
+          "t": 3.6,
+          "to": 9,
+          "text": "*바로 살아남* ㅋㅋ"
+        }
+      ]
+    },
+    {
+      "type": "slam",
+      "sec": 2.0,
+      "theme": "red",
+      "emoji": "🤤",
+      "text": "힐링족인 줄\n알았는데\n*먹방러*였음",
+      "sub": ""
+    },
+    {
+      "type": "end",
+      "theme": "yellow",
+      "sec": 3.0,
+      "text": "이거 보고\n*생각난 애* 태그해",
+      "sub": "걔 여행 유형 확인하기 · 1분",
+      "btn": "프로필 링크"
+    }
+  ]
+}
