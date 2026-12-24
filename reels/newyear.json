@@ -10,7 +10,7 @@
       "img": "img/jan1.jpg",
       "focus": "52% 50%",
       "zoom": "1.12 1.24",
-      "text": "*1월 1일*\n내 친구"
+      "text": "1월 1일\n*갓생 산다던 애*"
     },
     {
       "type": "slam",
@@ -19,45 +19,45 @@
       "img": "img/jan4.jpg",
       "focus": "35% 38%",
       "zoom": "1.5 1.62",
-      "text": "*1월 4일*\n내 친구"
+      "text": "1월 4일\n*걔 근황* ㅋㅋㅋ"
     },
     {
       "type": "slam",
       "sec": 2.4,
       "bright": true,
       "img": "img/bike.jpg",
-      "focus": "66% 42%",
-      "zoom": "1.05 1.3",
-      "text": "큰맘 먹고 산\n*운동기구 상태*"
+      "focus": "55% 45%",
+      "zoom": "1.0 1.25",
+      "text": "할부 남은\n*고양이 침대*"
     },
     {
       "type": "slam",
       "sec": 1.7,
       "theme": "yellow",
-      "emoji": "🔥",
-      "text": "이런 애들\n*꼭 있음*",
+      "emoji": "🤣",
+      "text": "아 이거\n*완전 걔잖아*",
       "sub": ""
     },
     {
       "type": "versus",
       "sec": 3.4,
-      "rank": "너는 *어느 쪽*?",
+      "rank": "솔직히 *너는*?",
       "a": {
         "emoji": "🔥",
         "name": "불꽃형",
-        "line": "결제 3초\n운동 3일"
+        "line": "결제 3초컷\n운동 3일컷"
       },
       "b": {
         "emoji": "🐢",
         "name": "꾸준형",
-        "line": "말없이\n그냥 함"
+        "line": "말없이\n다 해놨음"
       }
     },
     {
       "type": "end",
       "theme": "yellow",
       "sec": 3.0,
-      "text": "1월 4일에\n*뻗을 애* 태그해",
+      "text": "*3일컷 날 애*\n소환해 ㅋㅋ",
       "sub": "새해 계획 유형 테스트 · 1분",
       "btn": "프로필 링크"
     }

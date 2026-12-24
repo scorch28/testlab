@@ -22,6 +22,9 @@ const font = pathToFileURL(path.join(ROOT, 'node_modules/pretendard/dist/web/var
 const tmp = path.join(os.tmpdir(), `reels-${process.pid}`);
 const clips = []; // [start time, mono samples]
 
+// *highlight* works within one line only; a pair split over lines would print the stars.
+for (const l of fs.readFileSync(file, 'utf8').split(/\r?\n|\\n/)) if ((l.match(/\*/g) || []).length % 2) throw new Error(`Unpaired * in: ${l.trim()}`);
+
 // ---------- scenes ----------
 // data-t: seconds after the scene starts; data-fx: how the element arrives (pop | slam | left | right | none)
 const sfx = []; // [time, kind]
