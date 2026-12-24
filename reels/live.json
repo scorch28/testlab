@@ -4,6 +4,7 @@
     "travel-japan": 8, "travel-shanghai": 9, "travel-thailand": 10, "travel-vietnam": 11, "travel-france": 12, "chat-style": 13, "chronotype": 14
   },
   "reels": [
+    { "cover": "travel-friend", "slug": "travel-korea", "hook": "호떡 사 왔는데 얘 왜 이럼 ㅋㅋ", "btn": "내 여행 유형 확인하기" },
     { "cover": "newyear", "slug": "newyear-plan", "hook": "1월 1일 갓생 산다던 애, 1월 4일 근황 ㅋㅋㅋ", "btn": "나는 며칠컷? 확인하기" }
   ]
 }
