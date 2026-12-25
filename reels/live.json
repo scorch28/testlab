@@ -18,6 +18,12 @@
   },
   "reels": [
     {
+      "cover": "city",
+      "slug": "money-rank",
+      "hook": "집 소득 1등, 서울 아님",
+      "btn": "우리 집 등수 확인하기"
+    },
+    {
       "cover": "money-rank",
       "slug": "money-rank",
       "hook": "40대 후반 연봉 6천, 몇 등?",
