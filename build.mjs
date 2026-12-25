@@ -13,6 +13,7 @@ const readJson = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'ut
 const site = readJson('site.config.json');
 const UI = readJson('src', 'ui.json');
 const withImages = !process.argv.includes('--no-img');
+const onlyNew = process.argv.includes('--new-img');
 // Small scripts are inlined so a tap never lands before its handler has loaded.
 const inline = (f) => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8').replace(/<\/script/gi, '<\\/script');
 
@@ -414,7 +415,7 @@ async function images() {
   const { chromium } = createRequire(import.meta.url)('playwright');
   const browser = await chromium.launch();
   const jobs = [];
-  const shot = (rel, opts) => jobs.push([rel, opts]);
+  const shot = (rel, opts) => { if (!onlyNew || !fs.existsSync(path.join(OUT, rel))) jobs.push([rel, opts]); };
   const sizes = { og: [1200, 630], sq: [1080, 1080], story: [1080, 1920] };
   for (const lang of LANGS) {
     const s = site.langs[lang];
@@ -456,8 +457,8 @@ async function images() {
 }
 
 // ---------- run ----------
-// A full build starts from an empty docs/; --no-img keeps the existing images.
-if (withImages) fs.rmSync(OUT, { recursive: true, force: true });
+// A full build starts from an empty docs/; --no-img keeps the existing images; --new-img only renders missing ones.
+if (withImages && !onlyNew) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 if (site.adsense) write('ads.txt', `google.com, ${site.adsense}, DIRECT, f08c47fec0942fa0\n`);
 for (const f of ['style.css', 'lang.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));

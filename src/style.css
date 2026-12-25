@@ -122,3 +122,13 @@ html[lang=th] body{word-break:normal}
 .golist b{display:block;font-size:15px;line-height:36px}
 .shots{display:flex;gap:6px;margin-top:6px}
 .shots img{width:72px;height:96px;object-fit:cover;border-radius:10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cards .opt{margin:0;text-align:center;padding:16px 8px;font-size:15px}
+.cards .opt:last-child:nth-child(odd){grid-column:1/-1}
+.q.slim{min-height:0;margin-top:22px}
+.hint{font-size:14px;color:var(--sub);margin-top:4px}
+#tool{scroll-margin-top:12px}
+.rname.huge{font-size:52px;color:var(--c)}
+.row b{flex:none}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+#tool>.bar{margin-top:22px}

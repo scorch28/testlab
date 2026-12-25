@@ -1,0 +1,7 @@
+{
+  "slug": "money-rank", "emoji": "💰", "color": "#a15c00", "bg": "#fff6e0", "published": "2026-12-25", "rank": 0.05,
+  "sources": [
+    { "label": "국가데이터처 (2026). 2024년 임금근로일자리 소득(보수) 결과. 통계표 7, 8.", "url": "https://mods.go.kr/boardDownload.es?bid=11113&list_no=443648&seq=1" },
+    { "label": "국가데이터처·한국은행·금융감독원 (2026). 2026년 가계금융복지조사 결과. 표 1-2, 통계표 8, 9.", "url": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=1" }
+  ]
+}
