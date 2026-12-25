@@ -76,7 +76,7 @@ const scene = {
     const tOut = t0 + s.items.length * gap + 0.2;
     if (s.out) sfx.push([at + tOut, 'boom']);
     const bg = s.img ? `<div class="photo" style="background-image:url('${pathToFileURL(path.join(path.dirname(path.resolve(file)), s.img)).href}');transform-origin:${s.focus || '50% 50%'}" data-zoom="${s.zoom || '1.05 1.15'}"></div><div class="dim"></div>` : '';
-    return `${bg}<div class="banner">${esc(s.title)}</div><div class="ck">${s.items.map((x, i) => el(t0 + i * gap, 'left', 'item', `<span class="box"></span><span>${esc(x)}</span>`)).join('')}${s.out ? el(tOut, 'slam', 'out', esc(s.out)) : ''}</div>`;
+    return `${bg}<div class="banner">${esc(s.title)}</div><div class="ck">${s.items.map((x, i) => el(t0 + i * gap, 'left', 'item', `${s.plain ? '' : '<span class="box"></span>'}${x.split('|').map((y) => `<span>${esc(y)}</span>`).join('')}`)).join('')}${s.out ? el(tOut, 'slam', 'out', esc(s.out)) : ''}${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}</div>`;
   },
   end(s) {
     sfx.push([at, 'ding'], [at + 0.8, 'pop']);
@@ -132,6 +132,8 @@ em{font-style:normal;color:#ffe14d}
 .check .banner{top:285px}
 .ck{position:absolute;left:60px;right:60px;top:575px}
 .item{display:flex;align-items:center;gap:28px;background:#fff;color:#101014;font-size:58px;font-weight:800;letter-spacing:-.03em;border-radius:34px;padding:30px 36px;margin-bottom:26px}
+.item span+span:last-child:not(.box+span){margin-left:auto;color:#e0162b}
+.note{margin-top:34px;text-align:center;font-size:38px;font-weight:600;color:#e6e6ec}
 .box{flex:none;width:62px;height:62px;border:7px solid #101014;border-radius:14px}
 .s.end{z-index:8}.pin{z-index:7}
 .pin{position:absolute;left:50%;top:1496px;transform:translateX(-50%);white-space:nowrap;font-size:52px;font-weight:900;color:#101014;background:#ffe14d;border:6px solid #101014;border-radius:40px;padding:18px 40px}

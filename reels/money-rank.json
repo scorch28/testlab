@@ -1,0 +1,71 @@
+{
+  "name": "R_연봉",
+  "slug": "money-rank",
+  "beat": 118,
+  "pin": "🔗 프로필 링크에 테스트 있음",
+  "scenes": [
+    {
+      "type": "slam",
+      "sec": 2.4,
+      "bright": true,
+      "img": "img/leave3.jpg",
+      "focus": "50% 68%",
+      "zoom": "1.0 1.14",
+      "text": "40대 후반\n*연봉 6천*, 몇 등?"
+    },
+    {
+      "type": "slam",
+      "sec": 2.2,
+      "bright": true,
+      "img": "img/leave3.jpg",
+      "focus": "50% 68%",
+      "zoom": "1.5 1.62",
+      "text": "100명 중\n*33~41등*"
+    },
+    {
+      "type": "slam",
+      "sec": 2.2,
+      "bright": true,
+      "img": "img/leave1.jpg",
+      "focus": "52% 60%",
+      "zoom": "1.0 1.12",
+      "text": "30대 초반이\n*똑같이 6천*이면?"
+    },
+    {
+      "type": "slam",
+      "sec": 2.0,
+      "bright": true,
+      "img": "img/leave1.jpg",
+      "focus": "52% 55%",
+      "zoom": "1.4 1.52",
+      "text": "100명 중\n*14~24등* ㅋㅋ"
+    },
+    {
+      "type": "check",
+      "plain": true,
+      "sec": 5.6,
+      "img": "img/leave3.jpg",
+      "focus": "50% 68%",
+      "zoom": "1.15 1.25",
+      "first": 0.4,
+      "gap": 0.7,
+      "title": "같은 *연봉 6천*인데\n나이마다 등수가 다름",
+      "items": [
+        "20대 후반|7~13등",
+        "30대 초반|14~24등",
+        "30대 후반|23~36등",
+        "40대 후반|33~41등"
+      ],
+      "out": "그럼 *나는* 몇 등?",
+      "note": "국가데이터처 통계 (2024년 12월 기준)"
+    },
+    {
+      "type": "end",
+      "theme": "yellow",
+      "sec": 4.0,
+      "text": "*내 연봉*은\n100명 중 몇 등?",
+      "sub": "프로필 링크 누르면\n카드만 골라서 바로 나옴",
+      "btn": ""
+    }
+  ]
+}

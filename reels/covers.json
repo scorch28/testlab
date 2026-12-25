@@ -1,0 +1,8 @@
+[
+  { "name": "travel-check", "bg": "#ff6a2b", "emoji": "🍜", "em": "#ffe14d", "text": "*먹으러*\n여행 가는 사람", "tag": "몇 개 해당?" },
+  { "name": "chat-check", "bg": "#6b3fe0", "emoji": "😡", "text": "*화났냐*는 말\n듣는 카톡", "tag": "몇 개 해당?" },
+  { "name": "newyear-check", "bg": "#0c8a5a", "emoji": "🗓️", "text": "*작심삼일*\n체크리스트", "tag": "몇 개 해당?" },
+  { "name": "chat", "img": "img/chat2.jpg", "text": "읽씹한 걔\n*떡볶이* 먹는 중" },
+  { "name": "travel-friend", "img": "img/beach.jpg", "text": "바다 도착\n*1분 만에 기절*" },
+  { "name": "money-rank", "img": "img/leave3.jpg", "focus": "50% 88%", "size": "150%", "text": "40대 후반\n*연봉 6천*, 몇 등?" }
+]
