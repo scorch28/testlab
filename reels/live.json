@@ -18,6 +18,12 @@
   },
   "reels": [
     {
+      "cover": "money-rank",
+      "slug": "money-rank",
+      "hook": "40대 후반 연봉 6천, 몇 등?",
+      "btn": "내 연봉 등수 확인하기"
+    },
+    {
       "cover": "travel-mix",
       "slug": "travel-korea",
       "hook": "호떡 사 왔는데 얘 왜 이럼 ㅋㅋ",
