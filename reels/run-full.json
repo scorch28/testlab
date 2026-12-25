@@ -1,0 +1,68 @@
+{
+  "name": "T_러닝",
+  "slug": "run-style",
+  "beat": 126,
+  "pin": "🔗 프로필 링크에 테스트 있음",
+  "scenes": [
+    {
+      "type": "slam",
+      "sec": 2.4,
+      "bright": true,
+      "img": "img/run2.jpg",
+      "focus": "58% 72%",
+      "zoom": "1.15 1.36",
+      "text": "10분 뛰고 뻗었다면\n*이거* 몰라서임"
+    },
+    {
+      "type": "slam",
+      "sec": 2.0,
+      "bright": true,
+      "img": "img/run1.jpg",
+      "focus": "50% 42%",
+      "zoom": "1.0 1.12",
+      "text": "보통 처음부터\n*풀악셀* 밟음 ㅋㅋ"
+    },
+    {
+      "type": "slam",
+      "sec": 2.6,
+      "bright": true,
+      "img": "img/run3.jpg",
+      "focus": "53% 22%",
+      "zoom": "1.0 1.12",
+      "text": "근데 평균 *71세*가\n*12주* 뛴 방법 있음"
+    },
+    {
+      "type": "slam",
+      "sec": 3.2,
+      "theme": "yellow",
+      "emoji": "🐢",
+      "text": "*1분* 뛰고\n*1분* 걷기",
+      "sub": "걷는 속도로 천천히\n2017년 해외 논문에 나온 방법"
+    },
+    {
+      "type": "check",
+      "sec": 5.6,
+      "img": "img/run2.jpg",
+      "focus": "58% 72%",
+      "zoom": "1.1 1.2",
+      "first": 0.4,
+      "gap": 0.75,
+      "title": "혹시 *나도 풀악셀*?\n몇 개 해당? ㅋㅋ",
+      "items": [
+        "시작 1분은 국가대표",
+        "3분 뒤 걷는 중",
+        "러닝화만 풀세트",
+        "다음 날 계단에서 비명"
+      ],
+      "out": "3개 이상 = 풀악셀형"
+    },
+    {
+      "type": "end",
+      "theme": "yellow",
+      "sec": 4.0,
+      "text": "*나한테 맞는*\n러닝은 뭘까?",
+      "sub": "프로필 링크 누르면\n4가지 중 하나 골라줌",
+      "btn": ""
+    }
+  ]
+}
