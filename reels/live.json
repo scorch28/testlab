@@ -18,6 +18,12 @@
   },
   "reels": [
     {
+      "cover": "leave-full",
+      "slug": "leave-2027",
+      "hook": "연차 2개로 9일 쉼, 이 날짜 모르면 손해",
+      "btn": "내 연차로 며칠 쉬는지 보기"
+    },
+    {
       "cover": "city",
       "slug": "money-rank",
       "hook": "집 소득 1등, 서울 아님",
