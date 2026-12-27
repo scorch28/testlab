@@ -18,6 +18,12 @@
   },
   "reels": [
     {
+      "cover": "reply",
+      "slug": "chat-style",
+      "hook": "카톡 답장 쓰다 지울 때, 성격 나옴 ㅋㅋ",
+      "btn": "내 카톡 말투 확인하기"
+    },
+    {
       "cover": "leave-full",
       "slug": "leave-2027",
       "hook": "연차 2개로 9일 쉼, 이 날짜 모르면 손해",
