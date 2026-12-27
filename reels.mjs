@@ -64,6 +64,15 @@ const scene = {
     }).join('');
     return `<div class="banner">${esc(s.banner)}</div><div class="log"><div class="roll">${rows}</div></div>`;
   },
+  // A chat where the reply is typed, deleted and typed again. `steps` run one after another:
+  // ["type", text] ["del"] ["wait", sec] ["send"] ["reply", text]. The length is worked out by planTyping.
+  typing(s) {
+    if (s.cut) sfx.push([at, 'boom']);
+    s.ev.forEach(([t, k]) => sfx.push([at + t, k]));
+    const rows = s.log.map((m) => el(m.t, m.t === 0 ? 'none' : m.me ? 'right' : 'left', `msg ${m.me ? 'r' : 'l'}`,
+      `${m.me ? '' : '<div class="av">🐰</div>'}<div class="bub" style="background:${m.me ? '#ffe14d' : '#fff'}">${esc(m.text)}</div>`)).join('');
+    return `<div class="banner">${esc(s.banner)}</div><div class="log">${rows}</div><div class="inp" data-st="${esc(JSON.stringify(s.st))}"><span class="tx"></span><i></i><b>➤</b></div>`;
+  },
   versus(s) {
     sfx.push([at, 'whoosh'], [at + 0.22, 'boom'], [at + 0.95, 'pop'], [at + 1.3, 'pop']);
     const side = (p, fx, c) => `<div class="side ${c}">${el(0, fx, 'face', p.emoji)}${el(0, fx, 'who', esc(p.name))}${el(c === 'x' ? 0.95 : 1.3, 'pop', 'line', esc(p.line))}</div>`;
@@ -83,8 +92,22 @@ const scene = {
     return `<div class="mid">${el(0, 'pop', 'big', esc(s.text))}${el(0.35, 'pop', 'sub', esc(s.sub))}${el(0.8, 'pop', 'btn', no ? `프로필 링크 → ${no}번` : esc(s.btn))}${el(0.8, 'pop', 'url', 'jjanbox.com')}</div>`;
   },
 };
+function planTyping(s) {
+  let t = s.start ?? 0.5, cur = s.pre || '';
+  s.st = [[0, cur]]; s.ev = []; s.log = [{ t: 0, text: s.ask }];
+  for (const [k, x] of s.steps) {
+    if (k === 'wait') t += x;
+    else if (k === 'type') for (const c of x) { cur += c; t += 1 / (s.cps || 13); s.st.push([t, cur]); s.ev.push([t, 'key']); }
+    else if (k === 'del') while (cur) { cur = [...cur].slice(0, -1).join(''); t += 1 / 24; s.st.push([t, cur]); s.ev.push([t, 'key']); }
+    else if (k === 'send') { t += 0.12; s.log.push({ t, me: true, text: cur }); s.st.push([t, cur = '']); s.ev.push([t, 'pop']); }
+    else if (k === 'reply') { s.log.push({ t, text: x }); s.ev.push([t, 'boom']); }
+    else throw new Error(`unknown typing step "${k}"`);
+  }
+  s.sec = Math.round((t + (s.hold ?? 1.1)) * FPS) / FPS;
+}
+v.scenes.filter((s) => s.type === 'typing').forEach(planTyping);
 const body = v.scenes.map((s) => {
-  const h = `<div class="s ${s.type} ${s.theme || ''}" data-from="${at}" data-to="${at + s.sec}">${scene[s.type](s)}</div>`;
+  const h = `<div class="s ${s.type} ${s.theme || ''}"${s.bg ? ` style="background:${s.bg}"` : ''} data-from="${at}" data-to="${at + s.sec}">${scene[s.type](s)}</div>`;
   at += s.sec; return h;
 }).join('');
 const total = at;
@@ -117,6 +140,10 @@ em{font-style:normal;color:#ffe14d}
 .av{font-size:100px;line-height:1.1;flex:none}
 .nm{font-size:34px;font-weight:700;color:#9a9aa6;margin-bottom:10px}
 .bub{display:inline-block;color:#101014;font-size:58px;font-weight:800;line-height:1.35;border-radius:38px;padding:26px 36px;text-align:left}
+.inp{position:absolute;left:50px;right:50px;top:1440px;min-height:128px;background:#fff;color:#101014;border-radius:64px;padding:26px 140px 26px 48px;font-size:58px;font-weight:800;line-height:76px;white-space:nowrap}
+.inp i{display:inline-block;width:6px;height:62px;background:#2563eb;vertical-align:-10px;margin-left:4px}
+.inp b{position:absolute;right:18px;top:16px;width:96px;height:96px;border-radius:50%;background:#ffe14d;font-size:50px;line-height:96px;text-align:center}
+.typing{color:#101014}.typing em{color:#d3122a}.typing .msg{margin-bottom:26px}.typing .log{top:470px;height:950px}.typing .bub{font-size:66px}.typing .av{font-size:120px}
 .stamp{width:max-content;margin:0 auto 34px;font-size:40px;font-weight:700;color:#c9c9d2;background:#26262e;border-radius:30px;padding:14px 34px}
 .out{width:max-content;margin:20px auto 0;font-size:66px;font-weight:900;background:#ff3b3b;border-radius:30px;padding:28px 48px}
 .rank{position:absolute;left:0;right:0;top:215px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-.04em}
@@ -166,6 +193,8 @@ window.seek = async (t) => {
     if (film) { film.src = film.dataset.dir + '/' + String(Math.min(+film.dataset.n, Math.floor((t - from) * ${FPS} + 1e-6) + 1)).padStart(4, '0') + '.jpg'; wait.push(film.decode()); }
     const ph = s.querySelector('.photo');
     if (ph) { const [z0, z1] = ph.dataset.zoom.split(' ').map(Number), d = t - from; ph.style.transform = 'scale(' + (z0 + (z1 - z0) * d / (+s.dataset.to - from) + 0.12 * (1 - ease(Math.min(1, d / 0.2)))) + ')'; }
+    const inp = s.querySelector('.inp');
+    if (inp) { let x = ''; for (const [a, b] of JSON.parse(inp.dataset.st)) if (a <= t - from + 1e-6) x = b; inp.firstChild.textContent = x; }
     const roll = s.querySelector('.roll');
     if (roll) roll.style.top = Math.min(0, 1000 - bottom) + 'px';
   });
@@ -180,6 +209,7 @@ const TAU = Math.PI * 2;
 const kinds = {
   boom: (t) => { add(t, 0.7, (x) => 0.85 * Math.sin(TAU * (45 * x + 9 * (1 - Math.exp(-x * 14)))) * Math.exp(-x * 6)); add(t, 0.12, (x) => 0.35 * rnd() * Math.exp(-x * 40)); },
   pop: (t) => add(t, 0.12, (x) => 0.45 * Math.sin(TAU * (520 * x + 2600 * x * x)) * Math.exp(-x * 32)),
+  key: (t) => add(t, 0.03, (x) => 0.16 * rnd() * Math.exp(-x * 160)),
   tick: (t) => add(t, 0.05, (x) => 0.4 * Math.sin(TAU * 1800 * x) * Math.exp(-x * 90)),
   ding: (t) => [880, 1318.5].forEach((f, i) => add(t + i * 0.09, 0.8, (x) => 0.3 * Math.sin(TAU * f * x) * Math.exp(-x * 5))),
   whoosh: (t) => { let y = 0; add(t, 0.24, (x) => { y += 0.25 * (rnd() - y); return 0.9 * y * Math.sin(Math.PI * x / 0.24); }); },
