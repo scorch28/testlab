@@ -6,7 +6,7 @@
   var pref = null;
   try { pref = localStorage.getItem('lang'); } catch (e) {}
   // Link-preview fetchers and search crawlers must see the page they asked for.
-  if (/bot|crawl|spider|slurp|yeti|daum|facebookexternalhit|kakaotalk|preview|whatsapp|telegram|line\//i.test(navigator.userAgent)) return;
+  if (/bot|mediapartners|google-inspectiontool|crawl|spider|slurp|yeti|daum|facebookexternalhit|kakaotalk|preview|whatsapp|telegram|line\//i.test(navigator.userAgent)) return;
   var want = pref;
   if (!want) {
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
