@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eeeffc">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#4b50c8;--bg:#eeeffc}</style>
@@ -86,12 +86,13 @@
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -100,7 +101,7 @@
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

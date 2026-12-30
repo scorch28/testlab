@@ -16,6 +16,7 @@
     document.getElementById('intro').hidden = true;
     root.hidden = false;
     picks = [];
+    if (window.track) track('quiz_start');
     show(0);
     window.scrollTo(0, 0);
   }
@@ -68,6 +69,7 @@
   }
 
   function go(best) {
+    if (window.track) track('quiz_finish');
     var qs = location.search ? location.search + '&me=1' : '?me=1';
     location.href = 'r/' + best + '/' + qs;
   }

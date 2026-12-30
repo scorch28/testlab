@@ -5,7 +5,7 @@
     "body": [
       {
         "p": [
-          "시행일: 2026년 12월 24일"
+          "시행일: 2026년 12월 30일"
         ]
       },
       {
@@ -19,13 +19,15 @@
         "h": "방문 통계",
         "p": [
           "어떤 페이지를 많이 보는지 알기 위해 Google 애널리틱스를 사용합니다. 이 과정에서 쿠키가 쓰이며 방문한 페이지, 대략적인 지역, 기기와 브라우저 종류, 들어온 경로 같은 정보가 Google에 전송되어 처리됩니다.",
+          "테스트를 시작했는지와 끝냈는지, 공유 버튼을 눌렀는지, 게임을 했는지와 게임 점수도 방문 통계에 함께 기록됩니다. 친구에게 보내는 게임 링크에는 점수가 들어 있습니다. 어떤 답을 골랐는지는 보내지 않습니다.",
           "Google이 정보를 다루는 방법은 https://policies.google.com/technologies/partner-sites 에서 볼 수 있습니다. 수집을 원하지 않으면 https://tools.google.com/dlpage/gaoptout 에서 차단 프로그램을 설치하거나 브라우저에서 쿠키를 끌 수 있습니다."
         ]
       },
       {
         "h": "기기에 저장하는 것",
         "p": [
-          "언어를 직접 고르면 다음에도 같은 언어로 보이도록 그 선택을 브라우저에 저장합니다. 브라우저의 사이트 데이터를 지우면 함께 지워집니다."
+          "언어를 직접 고르면 다음에도 같은 언어로 보이도록 그 선택을 브라우저에 저장합니다. 브라우저의 사이트 데이터를 지우면 함께 지워집니다.",
+          "게임 최고 기록도 브라우저에 저장합니다."
         ]
       },
       {
@@ -55,7 +57,7 @@
     "body": [
       {
         "p": [
-          "Effective December 24, 2026"
+          "Effective December 30, 2026"
         ]
       },
       {
@@ -69,13 +71,15 @@
         "h": "Visit statistics",
         "p": [
           "We use Google Analytics to see which pages are popular. It uses cookies and sends Google information such as the pages you visit, your approximate location, device and browser type, and how you arrived.",
+          "We also record whether a quiz was started and finished, whether the share button was tapped, and whether a game was played and its score. A game link you send to a friend contains your score. The answers you pick are not sent.",
           "See how Google handles this data at https://policies.google.com/technologies/partner-sites . To opt out, install the add-on at https://tools.google.com/dlpage/gaoptout or turn off cookies in your browser."
         ]
       },
       {
         "h": "Stored on your device",
         "p": [
-          "If you choose a language yourself, we save that choice in your browser so the site opens in it next time. Clearing the site data in your browser removes it."
+          "If you choose a language yourself, we save that choice in your browser so the site opens in it next time. Clearing the site data in your browser removes it.",
+          "Your best game score is also kept in your browser."
         ]
       },
       {
@@ -105,7 +109,7 @@
     "body": [
       {
         "p": [
-          "施行日:2026年12月24日"
+          "施行日:2026年12月30日"
         ]
       },
       {
@@ -119,13 +123,15 @@
         "h": "アクセス統計",
         "p": [
           "どのページがよく見られているかを知るために、Googleアナリティクスを使用しています。Cookieが使われ、閲覧したページ、おおよその地域、端末とブラウザの種類、訪問の経路などの情報がGoogleに送信され処理されます。",
+          "テストを始めたか、終えたか、共有ボタンを押したか、ゲームをしたかどうかとその点数も記録されます。友だちに送るゲームのリンクには点数が含まれます。選んだ答えは送信されません。",
           "Googleによる情報の扱いは https://policies.google.com/technologies/partner-sites で確認できます。収集を望まない場合は https://tools.google.com/dlpage/gaoptout からアドオンを入れるか、ブラウザでCookieを無効にしてください。"
         ]
       },
       {
         "h": "端末に保存するもの",
         "p": [
-          "言語を自分で選ぶと、次回も同じ言語で開くようにその選択をブラウザに保存します。ブラウザのサイトデータを消すと一緒に消えます。"
+          "言語を自分で選ぶと、次回も同じ言語で開くようにその選択をブラウザに保存します。ブラウザのサイトデータを消すと一緒に消えます。",
+          "ゲームの最高記録もブラウザに保存します。"
         ]
       },
       {
@@ -155,7 +161,7 @@
     "body": [
       {
         "p": [
-          "生效日期：2026年12月24日"
+          "生效日期：2026年12月30日"
         ]
       },
       {
@@ -169,13 +175,15 @@
         "h": "访问统计",
         "p": [
           "我们使用Google Analytics了解哪些页面受欢迎。它会使用Cookie，并向Google发送你访问的页面、大致位置、设备和浏览器类型，以及你从哪里来到本站等信息。",
+          "我们还会记录测试是否开始和完成、是否点了分享按钮，以及是否玩了游戏和游戏得分。发给朋友的游戏链接里包含你的得分。你选的答案不会被发送。",
           "Google如何处理这些数据，请看 https://policies.google.com/technologies/partner-sites 。如果不想被统计，可以安装 https://tools.google.com/dlpage/gaoptout 上的插件，或在浏览器里关闭Cookie。"
         ]
       },
       {
         "h": "保存在你设备上的信息",
         "p": [
-          "如果你自己选择了语言，我们会把这个选择保存在你的浏览器里，下次打开时就会直接用这种语言。在浏览器里清除本站数据，就能删除它。"
+          "如果你自己选择了语言，我们会把这个选择保存在你的浏览器里，下次打开时就会直接用这种语言。在浏览器里清除本站数据，就能删除它。",
+          "游戏最高分也保存在你的浏览器里。"
         ]
       },
       {
@@ -205,7 +213,7 @@
     "body": [
       {
         "p": [
-          "生效日期：2026 年 12 月 24 日"
+          "生效日期：2026 年 12 月 30 日"
         ]
       },
       {
@@ -219,13 +227,15 @@
         "h": "造訪統計",
         "p": [
           "我們使用 Google Analytics 了解哪些頁面受歡迎。它會使用 Cookie，並把你造訪的頁面、大概位置、裝置與瀏覽器類型，以及你從哪裡連過來等資訊傳送給 Google。",
+          "我們也會記錄測驗是否開始和完成、是否按了分享按鈕，以及是否玩了遊戲和遊戲分數。傳給朋友的遊戲連結裡包含你的分數。你選的答案不會被傳送。",
           "Google 如何處理這些資料，請見 https://policies.google.com/technologies/partner-sites 。如果不想被統計，可以安裝 https://tools.google.com/dlpage/gaoptout 的外掛程式，或在瀏覽器關閉 Cookie。"
         ]
       },
       {
         "h": "儲存在你裝置上的資料",
         "p": [
-          "如果你自己選了語言，我們會把這個選擇存在你的瀏覽器裡，下次就會用同樣的語言開啟。清除瀏覽器中的網站資料，就會一併刪除。"
+          "如果你自己選了語言，我們會把這個選擇存在你的瀏覽器裡，下次就會用同樣的語言開啟。清除瀏覽器中的網站資料，就會一併刪除。",
+          "遊戲最高分也存在你的瀏覽器裡。"
         ]
       },
       {
@@ -255,7 +265,7 @@
     "body": [
       {
         "p": [
-          "En vigor desde el 24 de diciembre de 2026"
+          "En vigor desde el 30 de diciembre de 2026"
         ]
       },
       {
@@ -269,13 +279,15 @@
         "h": "Estadísticas de visitas",
         "p": [
           "Usamos Google Analytics para ver qué páginas son populares. Utiliza cookies y envía a Google información como las páginas que visitas, tu ubicación aproximada, el tipo de dispositivo y navegador, y cómo llegaste.",
+          "También registramos si se empezó y se terminó un test, si se tocó el botón de compartir y si se jugó a un juego y con qué puntuación. El enlace de juego que envías a un amigo incluye tu puntuación. Las respuestas que eliges no se envían.",
           "Consulta cómo trata Google estos datos en https://policies.google.com/technologies/partner-sites . Para excluirte, instala el complemento de https://tools.google.com/dlpage/gaoptout o desactiva las cookies en tu navegador."
         ]
       },
       {
         "h": "Lo que se guarda en tu dispositivo",
         "p": [
-          "Si eliges un idioma por tu cuenta, guardamos esa elección en tu navegador para que el sitio se abra en ese idioma la próxima vez. Se elimina al borrar los datos del sitio en tu navegador."
+          "Si eliges un idioma por tu cuenta, guardamos esa elección en tu navegador para que el sitio se abra en ese idioma la próxima vez. Se elimina al borrar los datos del sitio en tu navegador.",
+          "Tu mejor puntuación en el juego también se guarda en tu navegador."
         ]
       },
       {
@@ -305,7 +317,7 @@
     "body": [
       {
         "p": [
-          "Em vigor a partir de 24 de dezembro de 2026"
+          "Em vigor a partir de 30 de dezembro de 2026"
         ]
       },
       {
@@ -319,13 +331,15 @@
         "h": "Estatísticas de visita",
         "p": [
           "Usamos o Google Analytics para ver quais páginas são populares. Ele usa cookies e envia ao Google informações como as páginas que você visita, sua localização aproximada, o tipo de aparelho e de navegador e como você chegou aqui.",
+          "Também registramos se um teste foi iniciado e concluído, se o botão de compartilhar foi tocado e se um jogo foi jogado e com que pontuação. O link de jogo que você envia a um amigo contém sua pontuação. As respostas que você escolhe não são enviadas.",
           "Veja como o Google trata esses dados em https://policies.google.com/technologies/partner-sites . Para não participar, instale o complemento disponível em https://tools.google.com/dlpage/gaoptout ou desative os cookies no seu navegador."
         ]
       },
       {
         "h": "Armazenado no seu aparelho",
         "p": [
-          "Se você escolher um idioma por conta própria, salvamos essa escolha no seu navegador para que o site abra nele da próxima vez. Limpar os dados do site no navegador apaga essa informação."
+          "Se você escolher um idioma por conta própria, salvamos essa escolha no seu navegador para que o site abra nele da próxima vez. Limpar os dados do site no navegador apaga essa informação.",
+          "Sua melhor pontuação no jogo também fica salva no navegador."
         ]
       },
       {
@@ -355,7 +369,7 @@
     "body": [
       {
         "p": [
-          "En vigueur à compter du 24 décembre 2026"
+          "En vigueur à compter du 30 décembre 2026"
         ]
       },
       {
@@ -369,13 +383,15 @@
         "h": "Statistiques de visite",
         "p": [
           "Nous utilisons Google Analytics pour savoir quelles pages plaisent le plus. Ce service utilise des cookies et envoie à Google des informations telles que les pages que vous consultez, votre position approximative, le type d'appareil et de navigateur, et la façon dont vous avez accédé au site.",
+          "Nous enregistrons aussi si un test a été commencé et terminé, si le bouton de partage a été utilisé, et si un jeu a été lancé ainsi que le score obtenu. Le lien de jeu envoyé à un ami contient votre score. Les réponses que vous choisissez ne sont pas envoyées.",
           "Pour savoir comment Google traite ces données, consultez https://policies.google.com/technologies/partner-sites . Pour vous y opposer, installez le module complémentaire disponible sur https://tools.google.com/dlpage/gaoptout ou désactivez les cookies dans votre navigateur."
         ]
       },
       {
         "h": "Données enregistrées sur votre appareil",
         "p": [
-          "Si vous choisissez vous-même une langue, nous enregistrons ce choix dans votre navigateur pour que le site s'ouvre dans cette langue la prochaine fois. Effacer les données du site dans votre navigateur le supprime."
+          "Si vous choisissez vous-même une langue, nous enregistrons ce choix dans votre navigateur pour que le site s'ouvre dans cette langue la prochaine fois. Effacer les données du site dans votre navigateur le supprime.",
+          "Votre meilleur score au jeu est également conservé dans votre navigateur."
         ]
       },
       {
@@ -405,7 +421,7 @@
     "body": [
       {
         "p": [
-          "Gültig ab 24. Dezember 2026"
+          "Gültig ab 30. Dezember 2026"
         ]
       },
       {
@@ -419,13 +435,15 @@
         "h": "Besuchsstatistik",
         "p": [
           "Mit Google Analytics sehen wir, welche Seiten beliebt sind. Der Dienst verwendet Cookies und übermittelt Google Informationen wie die Seiten, die du besuchst, deinen ungefähren Standort, Geräte- und Browsertyp und wie du hergefunden hast.",
+          "Wir erfassen auch, ob ein Test gestartet und beendet wurde, ob der Teilen-Button angetippt wurde und ob ein Spiel gespielt wurde, samt Punktzahl. Ein Spiellink, den du an Freunde schickst, enthält deine Punktzahl. Deine Antworten werden nicht übertragen.",
           "Wie Google mit diesen Daten umgeht, steht unter https://policies.google.com/technologies/partner-sites . Wenn du das nicht möchtest, installiere das Add-on unter https://tools.google.com/dlpage/gaoptout oder schalte Cookies in deinem Browser aus."
         ]
       },
       {
         "h": "Auf deinem Gerät gespeichert",
         "p": [
-          "Wenn du selbst eine Sprache auswählst, speichern wir das in deinem Browser, damit die Seite beim nächsten Mal in dieser Sprache startet. Löschst du die Websitedaten im Browser, ist auch das weg."
+          "Wenn du selbst eine Sprache auswählst, speichern wir das in deinem Browser, damit die Seite beim nächsten Mal in dieser Sprache startet. Löschst du die Websitedaten im Browser, ist auch das weg.",
+          "Auch deine beste Punktzahl im Spiel wird in deinem Browser gespeichert."
         ]
       },
       {
@@ -455,7 +473,7 @@
     "body": [
       {
         "p": [
-          "24 दिसंबर 2026 से लागू"
+          "30 दिसंबर 2026 से लागू"
         ]
       },
       {
@@ -469,13 +487,15 @@
         "h": "विज़िट के आँकड़े",
         "p": [
           "कौन से पेज ज़्यादा देखे जाते हैं, ये जानने के लिए हम Google Analytics इस्तेमाल करते हैं। ये कुकीज़ इस्तेमाल करता है और Google को ऐसी जानकारी भेजता है: आप कौन से पेज देखते हैं, आपकी अनुमानित लोकेशन, डिवाइस और ब्राउज़र का टाइप, और आप यहाँ तक कैसे पहुँचे।",
+          "हम ये भी रिकॉर्ड करते हैं कि टेस्ट शुरू और पूरा हुआ या नहीं, शेयर बटन दबाया गया या नहीं, और गेम खेला गया या नहीं और उसका स्कोर क्या था। दोस्त को भेजे गए गेम लिंक में आपका स्कोर होता है। आपके चुने हुए जवाब नहीं भेजे जाते।",
           "Google इस डेटा का क्या करता है, यहाँ देखें: https://policies.google.com/technologies/partner-sites . इससे बाहर रहना हो तो ये ऐड-ऑन इंस्टॉल करें: https://tools.google.com/dlpage/gaoptout या अपने ब्राउज़र में कुकीज़ बंद कर दें।"
         ]
       },
       {
         "h": "आपके डिवाइस पर क्या सेव होता है",
         "p": [
-          "अगर आप खुद कोई भाषा चुनते हैं, तो हम उसे आपके ब्राउज़र में सेव कर देते हैं ताकि अगली बार साइट उसी भाषा में खुले। ब्राउज़र में साइट का डेटा क्लियर करने पर ये हट जाता है।"
+          "अगर आप खुद कोई भाषा चुनते हैं, तो हम उसे आपके ब्राउज़र में सेव कर देते हैं ताकि अगली बार साइट उसी भाषा में खुले। ब्राउज़र में साइट का डेटा क्लियर करने पर ये हट जाता है।",
+          "गेम का आपका सबसे अच्छा स्कोर भी आपके ब्राउज़र में ही सेव होता है।"
         ]
       },
       {
@@ -505,7 +525,7 @@
     "body": [
       {
         "p": [
-          "มีผลตั้งแต่วันที่ 24 ธันวาคม 2026"
+          "มีผลตั้งแต่วันที่ 30 ธันวาคม 2026"
         ]
       },
       {
@@ -519,13 +539,15 @@
         "h": "สถิติการเข้าชม",
         "p": [
           "เราใช้ Google Analytics เพื่อดูว่าหน้าไหนได้รับความนิยม บริการนี้ใช้คุกกี้และส่งข้อมูลให้ Google เช่น หน้าที่คุณเข้าชม ตำแหน่งโดยประมาณ ประเภทอุปกรณ์และเบราว์เซอร์ และคุณเข้ามาจากทางไหน",
+          "เรายังบันทึกว่ามีการเริ่มและทำแบบทดสอบจนจบหรือไม่ มีการกดปุ่มแชร์หรือไม่ และมีการเล่นเกมหรือไม่พร้อมคะแนน ลิงก์เกมที่ส่งให้เพื่อนจะมีคะแนนของคุณอยู่ด้วย คำตอบที่คุณเลือกจะไม่ถูกส่ง",
           "ดูวิธีที่ Google จัดการข้อมูลนี้ได้ที่ https://policies.google.com/technologies/partner-sites หากไม่ต้องการให้เก็บข้อมูล ติดตั้งส่วนเสริมได้ที่ https://tools.google.com/dlpage/gaoptout หรือปิดคุกกี้ในเบราว์เซอร์"
         ]
       },
       {
         "h": "ข้อมูลที่เก็บบนอุปกรณ์ของคุณ",
         "p": [
-          "ถ้าคุณเลือกภาษาเอง เราจะบันทึกตัวเลือกนั้นไว้ในเบราว์เซอร์ของคุณ เพื่อให้ครั้งหน้าเปิดเว็บเป็นภาษานั้น หากล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ ค่านี้จะถูกลบไปด้วย"
+          "ถ้าคุณเลือกภาษาเอง เราจะบันทึกตัวเลือกนั้นไว้ในเบราว์เซอร์ของคุณ เพื่อให้ครั้งหน้าเปิดเว็บเป็นภาษานั้น หากล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ ค่านี้จะถูกลบไปด้วย",
+          "คะแนนเกมที่ดีที่สุดของคุณก็เก็บไว้ในเบราว์เซอร์เช่นกัน"
         ]
       },
       {

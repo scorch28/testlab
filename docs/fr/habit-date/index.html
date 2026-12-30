@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebf8f1">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#16824f;--bg:#ebf8f1}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">Partager mon résultat</button>
 <button class="btn line" id="copy" type="button">Copier le lien</button>
 </div>
+
 <h2>À tester ensuite</h2><div class="all"><a href="/fr/leave-2027/"><span>🏝️</span>Ponts 2027 : le bon calcul</a><a href="/fr/who-exercise/"><span>🏃</span>Je bouge assez pour l'OMS ?</a><a href="/fr/chat-style/"><span>💬</span>Quel est ton style de textos ?</a></div>
 </div>
 <div class="card read"><h2>Un jour raté, ce n'est pas la fin</h2><p>Dans la même étude, rater un seul jour ne gênait pas sérieusement la formation de l'habitude. Si tu sautes le sport le 4 janvier, fais-le le 5. En revanche, les personnes qui sautaient souvent des jours n'ont pas réussi à prendre l'habitude.</p><h2>Comment l'aider à s'installer</h2><p>Accroche-la à un truc que tu fais déjà tous les jours. Les participants liaient le nouveau comportement à un repère quotidien, comme « après le déjeuner ».</p><p>Commence ridiculement petit. Un verre d'eau ou une pompe, ça suffit. Le faire tous les jours passe avant le faire en grand.</p><h2>Et les fameux 21 jours ?</h2><p>« Il faut 21 jours » : on le répète partout, mais ça ne colle pas aux chiffres de cette étude. Si c'est encore dur au bout de trois semaines, c'est normal, pas un manque de volonté.</p>
@@ -164,12 +165,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -178,7 +180,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

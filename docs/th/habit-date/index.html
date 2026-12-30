@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebf8f1">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#16824f;--bg:#ebf8f1}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">แชร์ผล</button>
 <button class="btn line" id="copy" type="button">คัดลอกลิงก์</button>
 </div>
+
 <h2>ลองอันนี้ต่อ</h2><div class="all"><a href="/th/who-exercise/"><span>🏃</span>ขยับพอตามเกณฑ์ WHO ไหม?</a><a href="/th/chat-style/"><span>💬</span>คุณเป็นสายไหนเวลาแชต?</a><a href="/th/chronotype/"><span>🦉</span>คนตื่นเช้า หรือมนุษย์กลางคืน?</a></div>
 </div>
 <div class="card read"><h2>พลาดวันเดียว ยังไม่จบ</h2><p>ในงานวิจัยเดียวกัน การขาดไปวันเดียวไม่ได้กระทบการสร้างนิสัยอย่างจริงจัง ถ้าโดดออกกำลังกายวันที่ 4 มกราคม ก็ทำวันที่ 5 มกราคม แต่คนที่ขาดบ่อยๆ สร้างนิสัยนั้นไม่สำเร็จ</p><h2>ทำยังไงให้ติดง่ายขึ้น</h2><p>ผูกมันไว้กับสิ่งที่ทำทุกวันอยู่แล้ว ผู้เข้าร่วมงานวิจัยผูกพฤติกรรมใหม่กับสัญญาณที่เกิดวันละครั้ง เช่น “หลังมื้อเที่ยง”</p><p>เริ่มให้เล็กจนน่าขำ น้ำแก้วเดียวหรือวิดพื้นครั้งเดียวก็พอ ทำทุกวันมาก่อนทำเยอะ</p><h2>แล้วที่ว่า 21 วันล่ะ?</h2><p>ใครๆ ก็พูดว่า “ใช้เวลา 21 วัน” แต่ไม่ตรงกับตัวเลขในงานวิจัยนี้ ถ้าผ่านไป 3 สัปดาห์แล้วยังรู้สึกยาก นั่นเป็นเรื่องปกติ ไม่ใช่เพราะใจไม่แข็งพอ</p>
@@ -164,12 +165,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -178,7 +180,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

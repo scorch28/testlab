@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e6f6f9">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#007a90;--bg:#e6f6f9}</style>
@@ -47,6 +47,7 @@
 <button class="btn" id="share" type="button">Ergebnis teilen</button>
 <button class="btn line" id="copy" type="button">Link kopieren</button>
 </div>
+
 <h2>Probier auch die hier</h2><div class="all"><a href="/de/who-exercise/"><span>🏃</span>Genug Bewegung für die WHO?</a><a href="/de/chat-style/"><span>💬</span>Welcher Chat-Typ bist du?</a><a href="/de/chronotype/"><span>🦉</span>Lerche oder Nachteule?</a></div>
 </div>
 <div class="card read"><h2>2027 lohnt sich das hier</h2><p>2027 fallen vier der neun bundesweiten Feiertage aufs Wochenende. Umso wichtiger ist Ostern: Nimmst du die vier Tage vor Karfreitag frei, hast du vom 20. bis 29. März zehn Tage am Stück.</p><p>Der klassische Brückentag ist der 7. Mai nach Christi Himmelfahrt: ein Urlaubstag, vier Tage frei. In Ländern mit Fronleichnam klappt das am 28. Mai noch einmal.</p><h2>Früh absprechen</h2><p>Brückentage wollen alle. Klär sie früh mit deinem Team und schau, ob dein Betrieb an manchen Tagen ohnehin zumacht. Heiligabend und Silvester sind keine gesetzlichen Feiertage. Beide fallen 2027 auf einen Freitag.</p><h2>So rechnen wir</h2><p>Samstage, Sonntage und Feiertage zählen als frei. Dazu kommen deine Urlaubstage, und wir suchen den längsten freien Zeitraum. Überschneidungen zeigen wir nur einmal, vergangene Tage fallen weg. Schulferien sind nicht berücksichtigt.</p>
@@ -202,12 +203,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -216,7 +218,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

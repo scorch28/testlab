@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#edf2ff">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#2459d6;--bg:#edf2ff}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">Share my result</button>
 <button class="btn line" id="copy" type="button">Copy link</button>
 </div>
+
 <h2>Try these next</h2><div class="all"><a href="/en/chat-style/"><span>💬</span>What's Your Texting Style?</a><a href="/en/chronotype/"><span>🦉</span>Early Bird or Night Owl?</a><a href="/en/newyear-plan/"><span>🌅</span>What's Your New Year's Resolution Type?</a></div>
 </div>
 <div class="card read"><h2>Moderate or vigorous?</h2><p>If you can talk but not sing while doing it, it is usually moderate. If you can only get out a few words, it's vigorous. Brisk walking and easy cycling tend to be moderate. Running and skipping rope are closer to vigorous.</p><h2>150 minutes is closer than it sounds</h2><p>Thirty minutes on five days gets you there. Walking one stop of your commute at a brisk pace counts too. You don't have to do it all at once.</p><h2>Before you start</h2><p>This calculator does not diagnose anything. If you have a health condition, are pregnant or haven't exercised for a long time, talk to a medical professional before turning up the intensity. Recommendations differ for children and for people aged 65 and over.</p>
@@ -169,12 +170,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -183,7 +185,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff6e0">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#a15c00;--bg:#fff6e0}</style>
@@ -41,6 +41,7 @@
 <button class="btn" id="share" type="button">결과 공유하기</button>
 <button class="btn line" id="copy" type="button">링크 복사</button>
 </div>
+
 <h2>이것도 해보세요</h2><div class="all"><a href="/travel-korea/"><span>🧳</span>내 취향에 맞는 국내여행은?</a><a href="/travel-shanghai/"><span>🏙️</span>내 취향에 맞는 상하이 여행은?</a><a href="/travel-thailand/"><span>🐘</span>내 취향에 맞는 태국 여행은?</a></div>
 </div>
 <div class="card read"><h2>월급이 가장 높은 나이는?</h2><p>평균 월 소득은 40대 후반이 474만원으로 가장 높았습니다. 그런데 한가운데 있는 사람의 월 소득은 30대 후반이 372만원, 40대 초반이 389만원, 40대 후반이 368만원입니다. 40대 후반부터는 많이 받는 사람과 적게 받는 사람의 차이가 벌어진다는 뜻입니다.</p><h2>평균보다 적어도 놀라지 마세요</h2><p>전체 직장인의 평균 월 소득은 375만원이지만 한가운데는 288만원입니다. 아주 많이 받는 사람들이 평균을 끌어올리기 때문입니다. 내 위치를 볼 때는 가운데 값이 더 알맞습니다.</p><h2>혼자 사는 집과 4명이 사는 집은 다릅니다</h2><p>재산의 가운데 값은 혼자 사는 집이 8,100만원, 3명이 사는 집이 4억 450만원, 4명이 사는 집이 4억 8,184만원입니다. 버는 사람 수와 나이가 다르니, 비슷한 집끼리 견주는 편이 공평합니다.</p>
@@ -228,12 +229,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -242,7 +244,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

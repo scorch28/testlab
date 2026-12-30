@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebf8f1">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#16824f;--bg:#ebf8f1}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">रिज़ल्ट शेयर करें</button>
 <button class="btn line" id="copy" type="button">लिंक कॉपी करें</button>
 </div>
+
 <h2>अब ये ट्राई करें</h2><div class="all"><a href="/hi/who-exercise/"><span>🏃</span>क्या मेरी एक्सरसाइज़ WHO लायक है?</a><a href="/hi/chat-style/"><span>💬</span>आपका चैटिंग स्टाइल क्या है?</a><a href="/hi/chronotype/"><span>🦉</span>अर्ली बर्ड या नाइट आउल?</a></div>
 </div>
 <div class="card read"><h2>एक दिन छूटा तो खेल खत्म नहीं</h2><p>उसी स्टडी में, सिर्फ़ एक दिन छूटने से आदत बनने पर कोई बड़ा असर नहीं पड़ा। 4 जनवरी का वर्कआउट छूट जाए तो 5 जनवरी को कर लीजिए। हाँ, जो लोग बार-बार छोड़ते रहे, उनकी आदत नहीं बन पाई।</p><h2>आदत पक्की कैसे करें</h2><p>इसे किसी ऐसे काम से जोड़ दीजिए जो आप पहले से रोज़ करते हैं। स्टडी में लोगों ने नई आदत को दिन में एक बार आने वाले इशारे से जोड़ा था, जैसे “लंच के बाद”।</p><p>शुरुआत इतनी छोटी रखिए कि हँसी आ जाए। एक गिलास पानी या एक पुश-अप काफ़ी है। पहले रोज़ करना, फिर ज़्यादा करना।</p><h2>और वो 21 दिन वाली बात?</h2><p>“21 दिन लगते हैं” ये हर जगह सुनने को मिलता है, पर इस स्टडी के आँकड़ों से मेल नहीं खाता। तीन हफ़्ते बाद भी मुश्किल लगे तो ये नॉर्मल है, विलपावर की कमी नहीं।</p>
@@ -164,12 +165,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -178,7 +180,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

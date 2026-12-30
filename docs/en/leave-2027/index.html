@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e6f6f9">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#007a90;--bg:#e6f6f9}</style>
@@ -47,6 +47,7 @@
 <button class="btn" id="share" type="button">Share my result</button>
 <button class="btn line" id="copy" type="button">Copy link</button>
 </div>
+
 <h2>Try these next</h2><div class="all"><a href="/en/who-exercise/"><span>🏃</span>Do I Move Enough for the WHO?</a><a href="/en/chat-style/"><span>💬</span>What's Your Texting Style?</a><a href="/en/chronotype/"><span>🦉</span>Early Bird or Night Owl?</a></div>
 </div>
 <div class="card read"><h2>Where to spend PTO in 2027</h2><p>The end of the year is the big one. Christmas is observed on Friday, December 24, and New Year's Day 2028 on Friday, December 31. Take the four days in between and you're off from December 24 to January 2: 10 days.</p><p>Thanksgiving is the easy win. Take Friday, November 26, for four days off. If your company already gives you that Friday, you don't need to spend anything.</p><h2>Check your company's list</h2><p>Columbus Day, Veterans Day and Juneteenth are working days at many private companies, and some follow a different rule when a holiday lands on a weekend. Compare the dates with your own holiday calendar before you book.</p><h2>How it works</h2><p>We count Saturdays, Sundays and federal holidays as days off, add your PTO, and find the longest stretch. Overlapping stretches are shown once and past dates are left out. State holidays and school breaks aren't included.</p>
@@ -202,12 +203,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -216,7 +218,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

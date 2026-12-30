@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#edf2ff">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#2459d6;--bg:#edf2ff}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">Partager mon résultat</button>
 <button class="btn line" id="copy" type="button">Copier le lien</button>
 </div>
+
 <h2>À tester ensuite</h2><div class="all"><a href="/fr/chat-style/"><span>💬</span>Quel est ton style de textos ?</a><a href="/fr/chronotype/"><span>🦉</span>Tu es du matin ou du soir ?</a><a href="/fr/newyear-plan/"><span>🌅</span>Bonnes résolutions : quel est ton profil ?</a></div>
 </div>
 <div class="card read"><h2>Modéré ou intense ?</h2><p>Si tu peux parler mais pas chanter pendant l'effort, c'est en général modéré. Si tu n'arrives à sortir que quelques mots, c'est intense. La marche rapide et le vélo tranquille sont plutôt modérés. La course et la corde à sauter sont plus proches de l'intense.</p><h2>150 minutes, c'est moins loin qu'on croit</h2><p>Trente minutes, cinq jours par semaine, et tu y es. Faire un arrêt de ton trajet à pied, d'un bon pas, ça compte aussi. Pas besoin de tout faire d'un coup.</p><h2>Avant de te lancer</h2><p>Ce calculateur ne pose aucun diagnostic. En cas de problème de santé, de grossesse ou de long arrêt du sport, parles-en à un professionnel de santé avant d'augmenter l'intensité. Les recommandations sont différentes pour les enfants et pour les personnes de 65 ans et plus.</p>
@@ -169,12 +170,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -183,7 +185,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

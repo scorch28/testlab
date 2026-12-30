@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebf8f1">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#16824f;--bg:#ebf8f1}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">Share my result</button>
 <button class="btn line" id="copy" type="button">Copy link</button>
 </div>
+
 <h2>Try these next</h2><div class="all"><a href="/en/leave-2027/"><span>🏝️</span>2027 PTO Calculator (US)</a><a href="/en/who-exercise/"><span>🏃</span>Do I Move Enough for the WHO?</a><a href="/en/chat-style/"><span>💬</span>What's Your Texting Style?</a></div>
 </div>
 <div class="card read"><h2>One missed day isn't the end</h2><p>In the same study, missing a single day did not seriously affect how the habit formed. If you skip a workout on January 4, do it on January 5. People who skipped often, however, did not manage to build the habit.</p><h2>How to help it stick</h2><p>Attach it to something you already do every day. Participants linked the new behavior to a once-a-day cue, such as &quot;after lunch&quot;.</p><p>Start laughably small. One glass of water or one push-up is enough. Doing it daily comes before doing it big.</p><h2>What about 21 days?</h2><p>&quot;It takes 21 days&quot; is repeated everywhere, but it doesn't match the figures in this study. If it still feels hard after three weeks, that's normal, not a lack of willpower.</p>
@@ -164,12 +165,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -178,7 +180,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

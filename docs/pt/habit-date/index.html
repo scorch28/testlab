@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebf8f1">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#16824f;--bg:#ebf8f1}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">Compartilhar resultado</button>
 <button class="btn line" id="copy" type="button">Copiar link</button>
 </div>
+
 <h2>Faça estes também</h2><div class="all"><a href="/pt/who-exercise/"><span>🏃</span>Eu me mexo o bastante para a OMS?</a><a href="/pt/chat-style/"><span>💬</span>Qual é o seu estilo no WhatsApp?</a><a href="/pt/chronotype/"><span>🦉</span>Você é do dia ou da noite?</a></div>
 </div>
 <div class="card read"><h2>Falhar um dia não é o fim</h2><p>No mesmo estudo, perder um único dia não atrapalhou seriamente a formação do hábito. Se você faltar ao treino em 4 de janeiro, treine no dia 5. Já quem falhava com frequência não conseguiu criar o hábito.</p><h2>Como ajudar o hábito a pegar</h2><p>Grude o hábito em algo que você já faz todo dia. Os participantes ligaram o novo comportamento a um gatilho que acontece uma vez por dia, como &quot;depois do almoço&quot;.</p><p>Comece com algo tão pequeno que dê até vontade de rir. Um copo d'água ou uma flexão já basta. Fazer todo dia vem antes de fazer muito.</p><h2>E os famosos 21 dias?</h2><p>&quot;Leva 21 dias&quot; é repetido por toda parte, mas não bate com os números deste estudo. Se depois de três semanas ainda estiver difícil, isso é normal, não é falta de força de vontade.</p>
@@ -164,12 +165,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -178,7 +180,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

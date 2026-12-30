@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e6f6f9">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#007a90;--bg:#e6f6f9}</style>
@@ -47,6 +47,7 @@
 <button class="btn" id="share" type="button">分享结果</button>
 <button class="btn line" id="copy" type="button">复制链接</button>
 </div>
+
 <h2>再玩玩这些</h2><div class="all"><a href="/zh/who-exercise/"><span>🏃</span>你的运动量达标了吗？</a><a href="/zh/chat-style/"><span>💬</span>你的微信聊天是哪一型？</a><a href="/zh/chronotype/"><span>🦉</span>早鸟还是夜猫子？</a></div>
 </div>
 <div class="card read"><h2>2027年请假，先看这里</h2><p>春节最长。2月5日到13日放9天，前面2月4日请1天，就能连休10天。注意1月31日和2月14日两个周日要上班。</p><p>端午节和中秋节都在周三，各放1天，没有调休。前面请周一、周二，或者后面请周四、周五，请2天就能连休5天。</p><h2>怎么算的</h2><p>周六、周日和法定放假日算休息，调休上班的周末算工作日，再接上你选的年假天数，找出最长的连休。重叠的时间段只显示一个，已经过去的日子会去掉。</p><h2>单双休、大小周请注意</h2><p>这里按双休计算。如果你是单休、大小周或轮班，结果会不一样。提交申请前先看看单位的安排。学生的寒暑假以学校通知为准。</p>
@@ -202,12 +203,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -216,7 +218,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

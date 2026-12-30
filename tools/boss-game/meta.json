@@ -1,0 +1,6 @@
+{
+  "slug": "boss-game", "emoji": "🕹️", "color": "#5b3fd6", "bg": "#efebff", "published": "2026-12-30", "rank": 0.01, "game": true,
+  "sources": [
+    { "label": "국가데이터처 (2026). 2024년 임금근로일자리 소득(보수) 결과. 전체 직장인의 월 소득 가운데 값 288만원.", "url": "https://mods.go.kr/boardDownload.es?bid=11113&list_no=443648&seq=1" }
+  ]
+}

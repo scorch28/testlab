@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e6f6f9">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#007a90;--bg:#e6f6f9}</style>
@@ -47,6 +47,7 @@
 <button class="btn" id="share" type="button">결과 공유하기</button>
 <button class="btn line" id="copy" type="button">링크 복사</button>
 </div>
+
 <h2>이것도 해보세요</h2><div class="all"><a href="/who-exercise/"><span>🏃</span>내 운동량, WHO 기준 몇 점?</a><a href="/chat-style/"><span>💬</span>내 카톡 말투 유형 테스트</a><a href="/chronotype/"><span>🦉</span>아침형? 저녁형? 생체시계 테스트</a></div>
 </div>
 <div class="card read"><h2>2027년 연차, 여기부터 보세요</h2><p>가장 큰 기회는 추석입니다. 추석 연휴가 9월 14일 화요일부터 16일 목요일까지라, 월요일 13일과 금요일 17일에 연차를 쓰면 9월 11일부터 19일까지 9일을 이어서 쉽니다.</p><p>5월도 좋습니다. 노동절 대체공휴일이 월요일 3일이고 어린이날이 수요일 5일이라, 화요일 4일 하루만 쓰면 5월 1일부터 5일까지 5일을 쉽니다.</p><p>설 연휴는 2월 6일 토요일부터 9일 화요일까지입니다. 앞 금요일이나 뒤 수요일에 하루를 붙이면 5일이 됩니다.</p><h2>계산 방법</h2><p>토요일과 일요일, 관공서 공휴일을 쉬는 날로 보고, 고른 만큼의 연차를 이어 붙여 가장 길게 쉬는 기간을 찾습니다. 서로 겹치는 기간은 하나만 보여드리고, 이미 지난 날짜는 뺍니다.</p><h2>회사마다 다를 수 있어요</h2><p>교대 근무를 하거나 주말에 일하면 결과가 맞지 않습니다. 회사 규모나 근로 계약에 따라 공휴일에 쉬는지도 다를 수 있으니, 연차를 내기 전에 회사 일정을 확인하세요.</p>
@@ -202,12 +203,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -216,7 +218,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

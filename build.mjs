@@ -92,7 +92,7 @@ function validate(t) {
 
 // ---------- analytics ----------
 // Counts visits on the live host only, so local previews stay out of the numbers.
-const ga = site.ga ? `<script>if(location.hostname===${JSON.stringify(new URL(site.url).hostname)}){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${site.ga}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.ga}')}</script>` : '';
+const ga = site.ga ? `<script>if(location.hostname===${JSON.stringify(new URL(site.url).hostname)}){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${site.ga}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.ga}');window.track=function(n,p){gtag('event',n,p||{})}}</script>` : '';
 
 // ---------- ads ----------
 // AdSense ownership check and Auto ads. Where ads appear is set in the AdSense console, not here.
@@ -329,17 +329,19 @@ function toolPage(c, lang) {
     desc: x.desc,
     image: abs(lang, `${rel}img/cover-og.png`),
     color: c.color, bg: c.bg,
+    // A game starts at once, so its board sits right under the title.
     body: `<div class="card">
-<div class="big">${c.emoji}</div>
-<h1>${esc(x.title)}</h1>
-<p class="lead">${esc(x.desc)}</p>
+${c.game ? '' : `<div class="big">${c.emoji}</div>
+`}<h1>${esc(x.title)}</h1>
+${c.game ? '' : `<p class="lead">${esc(x.desc)}</p>
 ${citeLine(c, lang)}
-<div id="tool"></div>
+`}<div id="tool"></div>
 <div id="out" aria-live="polite" hidden></div>
 <div class="share" id="sharebox" hidden>
 <button class="btn" id="share" type="button">${u.share}</button>
 <button class="btn line" id="copy" type="button">${u.copy}</button>
 </div>
+${c.game ? citeLine(c, lang) : ''}
 ${othersList(c.slug, lang)}
 </div>
 ${readCard(c, lang)}`,

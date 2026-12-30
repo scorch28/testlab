@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#edf2ff">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#2459d6;--bg:#edf2ff}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">分享結果</button>
 <button class="btn line" id="copy" type="button">複製連結</button>
 </div>
+
 <h2>接著玩這些</h2><div class="all"><a href="/zh-tw/chat-style/"><span>💬</span>你的傳訊息風格是哪一型？</a><a href="/zh-tw/chronotype/"><span>🦉</span>你是早鳥還是夜貓子？</a><a href="/zh-tw/newyear-plan/"><span>🌅</span>你的新年目標是哪一型？</a></div>
 </div>
 <div class="card read"><h2>中等強度還是高強度？</h2><p>做的時候能講話但沒辦法唱歌，通常就是中等強度。只能擠出幾個字，就是高強度。快走和輕鬆騎腳踏車多半是中等強度，跑步和跳繩比較接近高強度。</p><h2>150 分鐘沒有想像中遠</h2><p>一天 30 分鐘，做五天就達標。通勤時用快走走完一站的距離，也算在內。不用一次做完。</p><h2>開始之前</h2><p>這個計算機不做任何診斷。如果你有健康問題、懷孕中，或很久沒運動，提高強度前請先諮詢醫療專業人員。兒童和 65 歲以上的人，建議內容有所不同。</p>
@@ -169,12 +170,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -183,7 +185,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

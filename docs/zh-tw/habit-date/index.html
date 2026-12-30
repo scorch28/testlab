@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebf8f1">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#16824f;--bg:#ebf8f1}</style>
@@ -51,6 +51,7 @@
 <button class="btn" id="share" type="button">分享結果</button>
 <button class="btn line" id="copy" type="button">複製連結</button>
 </div>
+
 <h2>接著玩這些</h2><div class="all"><a href="/zh-tw/leave-2027/"><span>🏝️</span>2027 台灣請假攻略計算機</a><a href="/zh-tw/who-exercise/"><span>🏃</span>我的運動量，WHO 給過嗎？</a><a href="/zh-tw/chat-style/"><span>💬</span>你的傳訊息風格是哪一型？</a></div>
 </div>
 <div class="card read"><h2>漏一天，不等於結束</h2><p>在同一項研究中，只漏掉一天，對習慣的養成沒有嚴重影響。1 月 4 日沒運動，1 月 5 日再做就好。不過，經常漏掉的人就沒能養成習慣。</p><h2>怎麼讓習慣黏住你</h2><p>把它接在你每天本來就會做的事後面。研究參與者會把新行為和一天一次的提示連在一起，例如「吃完午餐後」。</p><p>從小到好笑的程度開始。一杯水、一下伏地挺身就夠了。先求每天做，再求做得多。</p><h2>那 21 天的說法呢？</h2><p>「21 天養成習慣」到處都聽得到，但和這項研究的數字對不上。如果過了三週還是覺得難，那很正常，不是你意志力不夠。</p>
@@ -164,12 +165,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -178,7 +180,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');

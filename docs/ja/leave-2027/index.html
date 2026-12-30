@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e6f6f9">
 <link rel="stylesheet" href="/assets/style.css">
-<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE')}</script>
+<script>if(location.hostname==="jjanbox.com"){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TVF9YS2XCE';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TVF9YS2XCE');window.track=function(n,p){gtag('event',n,p||{})}}</script>
 <meta name="google-adsense-account" content="ca-pub-8681806972710655">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8681806972710655" crossorigin="anonymous"></script>
 <style>:root{--c:#007a90;--bg:#e6f6f9}</style>
@@ -47,6 +47,7 @@
 <button class="btn" id="share" type="button">結果をシェア</button>
 <button class="btn line" id="copy" type="button">リンクをコピー</button>
 </div>
+
 <h2>こちらもどうぞ</h2><div class="all"><a href="/ja/who-exercise/"><span>🏃</span>あなたの運動量、WHO基準で何点?</a><a href="/ja/chat-style/"><span>💬</span>あなたのLINEの話し方タイプ診断</a><a href="/ja/chronotype/"><span>🦉</span>朝型?夜型?体内時計診断</a></div>
 </div>
 <div class="card read"><h2>2027年の有給、まずはここ</h2><p>いちばんお得なのはゴールデンウィークです。4月29日が木曜なので、30日の金曜に1日使うだけで4月29日から5月5日まで7連休。5月6日と7日も足せば、有給3日で11連休になります。</p><p>9月のシルバーウィークは、20日の月曜と23日の木曜が祝日です。21日と22日に使えば6連休、24日も足すと9連休です。</p><h2>お盆と年末年始は会社しだい</h2><p>山の日は8月11日の水曜です。お盆の夏季休業がある会社なら、その前後に有給をつなげるともっと長く休めます。この計算機には会社の休みが入っていないので、実際の連休は結果より長くなるかもしれません。</p><h2>計算方法</h2><p>土日と祝日を休みとみなし、選んだ日数の有給をつなげて、いちばん長く休める期間を探します。重なる期間はひとつだけ表示し、過ぎた日は除きます。シフト勤務の人や土日に働く人には合わないことがあります。</p>
@@ -202,12 +203,13 @@ function tool(run) {
     setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
   function copy() {
+    if (window.track) track('share_tap', { method: 'copy' });
     var done = function () { say(S.copied); };
-    if (navigator.clipboard) navigator.clipboard.writeText(S.url).then(done, fallback);
+    if (navigator.clipboard) navigator.clipboard.writeText(S.copy || S.url).then(done, fallback);
     else fallback();
     function fallback() {
       var t = document.createElement('textarea');
-      t.value = S.url;
+      t.value = S.copy || S.url;
       document.body.appendChild(t);
       t.select();
       try { document.execCommand('copy'); done(); } catch (e) { say(S.url); }
@@ -216,7 +218,7 @@ function tool(run) {
   }
   var shareBtn = document.getElementById('share');
   if (shareBtn) shareBtn.onclick = function () {
-    if (navigator.share) navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {});
+    if (navigator.share) { if (window.track) track('share_tap', { method: 'share' }); navigator.share({ title: S.title, text: S.text, url: S.url }).catch(function () {}); }
     else copy();
   };
   var copyBtn = document.getElementById('copy');
