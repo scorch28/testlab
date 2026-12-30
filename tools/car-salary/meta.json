@@ -1,0 +1,38 @@
+{
+  "slug": "car-salary",
+  "emoji": "🚘",
+  "color": "#b3261e",
+  "bg": "#ffece8",
+  "published": "2026-12-30",
+  "rank": 0.02,
+  "sources": [
+    {
+      "label": "Chase. What is the 20/4/10 rule for car buying? (소득의 10% 기준)",
+      "url": "https://www.chase.com/personal/auto/education/buying/what-is-the-20-4-10-rule-for-car-buying"
+    },
+    {
+      "label": "기아, 현대자동차, 테슬라 공식 가격표와 다나와 자동차 (2026년 12월 확인).",
+      "url": "https://auto.danawa.com/auto/"
+    },
+    {
+      "label": "한국교통안전공단. 2025년 자동차 주행거리 분석 (비사업용 하루 평균 30.8km).",
+      "url": "https://www.newspim.com/news/view/20260701000206"
+    },
+    {
+      "label": "오피넷 집계 보도. 2026년 12월 26일 전국 평균 휘발유 1,807원.",
+      "url": "https://www.thekorean.today/64068"
+    },
+    {
+      "label": "공공 급속충전 요금 개편 보도 (100~200kW 1kWh당 348.4원, 2026년 8월부터).",
+      "url": "https://www.fnnews.com/news/202607010926433559"
+    },
+    {
+      "label": "보험개발원 집계. 2025년 개인용 자동차보험 1대당 평균 68만원.",
+      "url": "https://view.asiae.co.kr/article/2026042110484629589"
+    },
+    {
+      "label": "지방세법 제127조, 제151조. 국가법령정보센터.",
+      "url": "https://www.law.go.kr/법령/지방세법/제127조"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -64,8 +65,8 @@ for (const c of contents) {
   if ([...LANGS, 'assets', 'about', 'privacy', 'contact', 'go'].includes(c.slug)) fail('slug collides with a reserved folder name');
   if (contents.filter((o) => o.slug === c.slug).length > 1) fail('duplicate slug');
   if (!c.text[DEF]) fail(`missing ${DEF}.json`);
-  if (!c.sources || !c.sources.length) fail('sources are required');
-  for (const l of c.langs) if (!c.text[l].cite || !c.text[l].basis || !c.text[l].guide) fail(`${l}: cite, basis and guide are required`);
+  if (!c.game && (!c.sources || !c.sources.length)) fail('sources are required');
+  for (const l of c.langs) if (!c.text[l].cite || (!c.game && !c.text[l].basis) || !c.text[l].guide) fail(`${l}: cite, basis and guide are required`);
 }
 for (const t of tests) validate(t);
 
@@ -101,7 +102,7 @@ const ads = site.adsense ? `<meta name="google-adsense-account" content="ca-${si
 
 // ---------- page shell ----------
 // rel: path under the language root ("", "slug/", "slug/r/key/"); langs: languages this page exists in.
-function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg, plain }) {
+function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg, plain, head = '', bodyClass, before = '' }) {
   const s = site.langs[lang];
   const u = UI[lang];
   const alt = Object.fromEntries(langs.map((l) => [l, href(l, rel)]));
@@ -136,9 +137,10 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, rel)}">
 ${ga}
 ${plain ? '<meta name="robots" content="noindex">' : ads}
 ${color ? `<style>:root{--c:${color};--bg:${bg}}</style>` : ''}
+${head}
 </head>
-<body>
-<div class="wrap">
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+${before}<div class="wrap">
 <div class="top"><a class="home" href="${href(lang, '')}">${esc(s.name)}</a><span>${esc(s.tagline)}</span></div>
 ${body}
 ${switcher}
@@ -317,6 +319,30 @@ ${sourceBox(t, lang)}
   }));
 }
 
+// ---------- games ----------
+// tools/<slug>/game/: main.js is bundled, game.html fills the first screen, and the site's usual blocks follow below it.
+function gamePage(c, lang) {
+  const x = c.text[lang], rel = `${c.slug}/`, src = path.join(ROOT, 'tools', c.slug, 'game'), out = path.join(OUT, pre(lang), c.slug);
+  const { buildSync } = createRequire(import.meta.url)('esbuild');
+  fs.mkdirSync(path.join(out, 'img'), { recursive: true });
+  const js = buildSync({ entryPoints: [path.join(src, 'main.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', write: false, legalComments: 'none' }).outputFiles[0].contents;
+  const v = createHash('sha1').update(js).update(fs.readFileSync(path.join(src, 'game.css'))).digest('hex').slice(0, 8);
+  fs.writeFileSync(path.join(out, 'game.js'), js);
+  for (const f of ['game.css', 'font.woff2']) fs.copyFileSync(path.join(src, f), path.join(out, f));
+  fs.copyFileSync(path.join(src, 'cover.jpg'), path.join(out, 'img', 'cover.jpg'));
+  write(`${pre(lang)}${rel}index.html`, page({
+    lang, langs: c.langs, rel, color: c.color, bg: c.bg,
+    title: `${x.title} | ${site.langs[lang].name}`, desc: x.desc, image: abs(lang, `${rel}img/cover.jpg?v=${v}`),
+    head: `<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="game.css?v=${v}">`,
+    bodyClass: 'play', before: fs.readFileSync(path.join(src, 'game.html'), 'utf8'),
+    body: `<div class="card read">${x.guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
+${othersList(c.slug, lang)}</div>`,
+    scripts: `<script>window.SHARE=${json({ url: abs(lang, rel), title: x.title, text: x.desc, copied: UI[lang].copied })}</script>
+<script>${inline('share.js')}</script>
+<script src="game.js?v=${v}"></script>`,
+  }));
+}
+
 // ---------- calculators ----------
 function toolPage(c, lang) {
   const x = c.text[lang];
@@ -329,19 +355,17 @@ function toolPage(c, lang) {
     desc: x.desc,
     image: abs(lang, `${rel}img/cover-og.png`),
     color: c.color, bg: c.bg,
-    // A game starts at once, so its board sits right under the title.
     body: `<div class="card">
-${c.game ? '' : `<div class="big">${c.emoji}</div>
-`}<h1>${esc(x.title)}</h1>
-${c.game ? '' : `<p class="lead">${esc(x.desc)}</p>
+<div class="big">${c.emoji}</div>
+<h1>${esc(x.title)}</h1>
+<p class="lead">${esc(x.desc)}</p>
 ${citeLine(c, lang)}
-`}<div id="tool"></div>
+<div id="tool"></div>
 <div id="out" aria-live="polite" hidden></div>
 <div class="share" id="sharebox" hidden>
 <button class="btn" id="share" type="button">${u.share}</button>
 <button class="btn line" id="copy" type="button">${u.copy}</button>
 </div>
-${c.game ? citeLine(c, lang) : ''}
 ${othersList(c.slug, lang)}
 </div>
 ${readCard(c, lang)}`,
@@ -435,7 +459,7 @@ async function images() {
       }
     }
   }
-  for (const c of tools) for (const lang of c.langs) {
+  for (const c of tools.filter((t) => !t.game)) for (const lang of c.langs) {
     const x = c.text[lang];
     shot(`${pre(lang)}${c.slug}/img/cover-og.png`, { lang, bg: c.bg, color: c.color, w: 1200, h: 630, kicker: `※ ${x.cite}`, emoji: c.emoji, name: x.title, tagline: x.desc, foot: host });
   }
@@ -476,7 +500,7 @@ for (const lang of LANGS) {
     urls.push(abs(lang, `${t.slug}/`));
     for (const key of t.order) { resultPage(t, lang, key); urls.push(abs(lang, `${t.slug}/r/${key}/`)); }
   }
-  for (const c of tools.filter((x) => x.text[lang])) { toolPage(c, lang); urls.push(abs(lang, `${c.slug}/`)); }
+  for (const c of tools.filter((x) => x.text[lang])) { (c.game ? gamePage : toolPage)(c, lang); urls.push(abs(lang, `${c.slug}/`)); }
   for (const p of PAGES) { docPage(p, lang); urls.push(abs(lang, `${p}/`)); }
 }
 goPage();

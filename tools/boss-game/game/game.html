@@ -1,0 +1,33 @@
+<section id="game" data-on="menu" aria-label="칼퇴런 게임">
+<canvas id="view"></canvas>
+<div id="flash"></div><div class="edge"></div><div class="wind"></div>
+<div id="load"><b>칼퇴런</b><span>퇴근 준비 중…</span></div>
+<div id="menu" hidden>
+<div class="mbar"><a href="/" class="chip">짠박스</a><span class="chip"><i class="c"></i><b id="m-coin">0</b></span><button class="chip mute" type="button">🔊</button></div>
+<div class="logo"><h1><span>칼</span><span>퇴</span><span>런</span></h1><p>부장님이 쫓아온다</p></div>
+<div class="foot">
+<p id="m-vs" hidden></p>
+<div class="who"><button id="prev" type="button" aria-label="이전 캐릭터">‹</button><div><b id="m-name"></b><div id="dots"></div></div><button id="next" type="button" aria-label="다음 캐릭터">›</button></div>
+<button id="go" class="go" type="button">칼퇴 시작</button>
+<p class="sub" id="m-best"></p>
+</div></div>
+<div id="hud" hidden>
+<div class="top3"><div class="dist"><b id="dist">0</b><small>m</small><em id="goal"></em></div><div class="right"><span class="chip"><i class="c"></i><b id="coin">0</b></span><button id="pause" class="chip" type="button" aria-label="잠시 멈춤">Ⅱ</button></div></div>
+<div id="week"><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div>
+<div class="pows"><span id="p-dash" hidden>☕</span><span id="p-magnet" hidden>🧲</span><span id="p-shield" hidden>🏖️</span></div>
+<div id="note" aria-live="polite"></div>
+<div id="tip"><b class="touch">화면을 밀어서 움직여요</b><b class="keys">방향키로 움직여요</b><span>← → 옆으로 &nbsp; ↑ 점프 &nbsp; ↓ 구르기</span></div>
+</div>
+<div id="paused" class="sheet" hidden><div class="panel"><h2>잠깐 멈춤</h2><button id="resume" class="go" type="button">계속 도망가기</button><div class="two"><button class="btn2 mute" type="button">🔊</button><button id="quit" class="btn2" type="button">처음으로</button></div></div></div>
+<div id="over" class="sheet" hidden><div class="panel">
+<p class="why" id="r-why"></p>
+<p class="score"><b id="r-m">0</b>m <span id="r-new" hidden>신기록!</span></p>
+<p class="rank" id="r-rank"></p>
+<p id="r-vs" hidden></p>
+<div class="stats"><div><small>버틴 날</small><b id="r-day"></b></div><div><small>모은 월급</small><b><i class="c"></i><span id="r-coin"></span></b></div><div><small>최고 기록</small><b id="r-best"></b></div></div>
+<button id="revive" class="go rev" type="button">연차 쓰고 이어서 달리기 <span><i class="c"></i>30</span></button>
+<button id="again" class="go" type="button">한 판 더</button>
+<button id="share" class="go dare" type="button">친구한테 도전장 보내기</button>
+<div class="two"><button id="copy" class="btn2" type="button">링크 복사</button><button id="home" class="btn2" type="button">캐릭터 바꾸기</button></div>
+</div></div>
+</section>

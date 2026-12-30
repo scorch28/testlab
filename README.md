@@ -45,7 +45,9 @@
 
 ## 게임
 
-- `tools/<slug>/meta.json` 에 `"game": true` 를 넣으면 제목 바로 아래에서 시작한다 (예: `tools/boss-game`). 도전장 링크는 `?vs=점수` 이고, 받은 사람은 프로필을 거치지 않고 바로 시작한다.
+- `tools/<slug>/meta.json` 에 `"game": true` 를 넣으면 `game/` 폴더의 `game.html`, `game.css`, `main.js` 가 첫 화면을 꽉 채우는 게임 페이지가 된다. `main.js` 는 빌드할 때 하나로 묶인다(`npm install` 필요). 카톡 미리보기 그림은 `game/cover.jpg`.
+- 칼퇴런(`tools/boss-game`, three.js): 무대와 장애물은 `world.js`, 캐릭터는 `actors.js`, 소리는 `audio.js`. 장애물은 `THINGS` 에, 캐릭터는 `SKINS` 에 한 줄 추가하면 나온다. 글씨는 `font.woff2` 에 들어 있는 글자만 예쁘게 나오므로 새 글자를 쓰면 글꼴 파일을 다시 만든다(Jua, OFL).
+- 도전장 링크는 `?m=거리&s=코스번호`. 받은 사람은 프로필을 거치지 않고 똑같은 코스에서 바로 시작한다. 코스 규칙(`course`)을 바꾸면 예전 도전장의 코스도 바뀐다.
 - 방문 통계 이벤트: `quiz_start`, `quiz_finish`, `share_tap`, `game_start`, `game_over`, `challenge_open`. 고른 답은 보내지 않는다.
 
 ## 다음 아이디어
@@ -78,3 +80,11 @@
 - 영상만 봐도 쓸모가 끝나야 한다. 링크는 마지막에 덤으로 안내한다.
 - 형식만 참고한다. 남의 문구, 사진, 장면은 베끼지 않는다. 성격 풀이는 재미용이라고 화면에 적는다.
 - 답장을 쓰다 지우는 화면은 `typing` 장면으로 만든다 (예: `reels/reply.json`).
+
+## 공개 대기 (확인받기 전)
+
+원본은 저장소에 있지만 `docs/` 에는 아직 없는 것. 빌드하면 `docs/` 에 함께 생기니, 확인받지 않은 것은 `git checkout origin/main -- docs/<slug>` 로 되돌리거나 폴더를 지우고 올린다.
+
+- `tools/car-salary`, `tools/car-tax-2027`
+- `tools/boss-game` 새 버전(칼퇴런). 지금 공개된 것은 예전 버전.
+- `proto/dont-look`, `proto/no-laugh`: 카메라 게임 시험판.

@@ -15,7 +15,9 @@
     "chat-style": 13,
     "chronotype": 14,
     "money-rank": 15,
-    "boss-game": 16
+    "boss-game": 16,
+    "car-salary": 17,
+    "car-tax-2027": 18
   },
   "reels": [
     {
