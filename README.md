@@ -85,6 +85,5 @@
 
 원본은 저장소에 있지만 `docs/` 에는 아직 없는 것. 빌드하면 `docs/` 에 함께 생기니, 확인받지 않은 것은 `git checkout origin/main -- docs/<slug>` 로 되돌리거나 폴더를 지우고 올린다.
 
-- `tools/car-salary`, `tools/car-tax-2027`
 - `tools/boss-game` 새 버전(칼퇴런). 지금 공개된 것은 예전 버전.
 - `proto/dont-look`, `proto/no-laugh`: 카메라 게임 시험판.

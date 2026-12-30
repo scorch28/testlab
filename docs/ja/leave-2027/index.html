@@ -114,6 +114,7 @@ function tool(run) {
     say: function (m) { var s = document.getElementById('toast'); s.textContent = m; s.classList.add('on'); setTimeout(function () { s.classList.remove('on'); }, 1800); },
     share: function (text) { window.SHARE.text = text; shareBox.hidden = false; },
     result: function (draw) {
+      if (window.track) track('tool_result');
       out.innerHTML = ''; out.hidden = false; shareBox.hidden = true;
       draw({
         add: function (cls, text) { out.appendChild(el('div', { className: cls }, text)); },
