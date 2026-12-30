@@ -19,6 +19,12 @@
   },
   "reels": [
     {
+      "cover": "pay-middle",
+      "slug": "money-rank",
+      "hook": "나이별 연봉, 딱 중간은 얼마?",
+      "btn": "내 연봉은 또래 중 몇 등?"
+    },
+    {
       "cover": "reply",
       "slug": "chat-style",
       "hook": "카톡 답장 쓰다 지울 때, 성격 나옴 ㅋㅋ",
