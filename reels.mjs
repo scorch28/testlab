@@ -112,10 +112,12 @@ const body = v.scenes.map((s) => {
 }).join('');
 const total = at;
 
-const css = `
+// On Windows the emoji come from this package, so videos made on any machine look alike.
+const emoji = path.join(ROOT, 'node_modules/@fontsource/noto-color-emoji/index.css');
+const css = `${fs.existsSync(emoji) ? `@import url("${pathToFileURL(emoji).href}");` : ''}
 @font-face{font-family:P;src:url("${font}") format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#101014;color:#fff;font-family:P,sans-serif;word-break:keep-all;overflow:hidden}
+body{background:#101014;color:#fff;font-family:P,"Noto Color Emoji",sans-serif;word-break:keep-all;overflow:hidden}
 em{font-style:normal;color:#ffe14d}
 .s{position:absolute;inset:0;visibility:hidden}
 .s.red{background:#e0262b}.s.yellow{background:#ffd91a;color:#101014}.yellow em{color:#e0162b}.yellow .sub{color:#3a3a10}.s.red .sub{color:#fff}

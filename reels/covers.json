@@ -83,16 +83,14 @@
   },
   {
     "name": "car-loan",
-    "bg": "#6a1b4d",
-    "emoji": "💸",
-    "text": "남편이 *880만원*\n날릴 뻔함",
-    "tag": "돈 새는 남편 2화"
+    "img": "img/couple2.jpg",
+    "focus": "50% 60%",
+    "text": "남편이 *880만원*\n날릴 뻔함"
   },
   {
     "name": "car-poor",
-    "bg": "#1b1f3b",
-    "emoji": "🍜",
-    "text": "연봉 4천에\n*그랜저* 산 남편",
-    "tag": "돈 새는 남편 3화"
+    "img": "img/couple3.jpg",
+    "focus": "50% 60%",
+    "text": "연봉 4천에\n*그랜저* 산 남편"
   }
 ]

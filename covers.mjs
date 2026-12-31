@@ -16,7 +16,9 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
 const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 const tmp = path.join(os.tmpdir(), `cover-${process.pid}.html`);
+const only = process.argv.slice(3); // names after outDir: make just those covers
 for (const c of JSON.parse(fs.readFileSync(path.join(ROOT, 'reels/covers.json'), 'utf8'))) {
+  if (only.length && !only.includes(c.name)) continue;
   fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:P;src:url("${url('node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2')}") format("woff2");font-weight:100 900}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;word-break:keep-all;background:${c.bg || '#000'};color:${c.ink || '#fff'};text-align:center}

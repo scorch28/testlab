@@ -6,9 +6,11 @@
   "scenes": [
     {
       "type": "slam",
-      "sec": 1.5,
-      "bg": "#6a1b4d",
-      "emoji": "💸😇",
+      "sec": 1.7,
+      "bright": true,
+      "img": "img/couple2.jpg",
+      "focus": "50% 52%",
+      "zoom": "1.0 1.2",
       "text": "남편이 *880만원*\n날릴 뻔함"
     },
     {
