@@ -132,19 +132,3 @@ html[lang=th] body{word-break:normal}
 .row b{flex:none}
 .cards.three{grid-template-columns:repeat(3,1fr)}
 #tool>.bar{margin-top:22px}
-.stage{position:relative;margin-top:16px;border-radius:20px;overflow:hidden;background:#dfe8f5;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline-offset:3px}
-.stage svg{display:block;width:100%;height:auto;pointer-events:none}
-.stage .hud{position:absolute;right:14px;top:10px;text-align:right;line-height:1.2;z-index:1}
-.stage .hud b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em}
-.stage .hud small{font-size:13px;font-weight:700;color:#4a5568}
-.stage :is(.face,.q,.play){visibility:hidden}
-.stage.look .face,.stage.warn .q,.stage.holding .play{visibility:visible}
-.stage.look .back,.stage.holding .work{visibility:hidden}
-.stage.warn .boss{transform:translateX(4px)}
-.stage.holding{box-shadow:0 0 0 4px var(--c)}
-.stage.caught{box-shadow:0 0 0 6px #e02d2d}
-.stage .msg{position:absolute;left:0;right:0;bottom:0;padding:16px 12px;text-align:center;background:rgba(20,16,40,.88);color:#fff;pointer-events:none}
-.stage .msg b{display:block;font-size:23px;line-height:1.35;white-space:pre-line}
-.stage .msg span{display:block;margin-top:6px;font-size:16px;font-weight:700;color:#ffd23f}
-.stage.caught .msg{background:#e02d2d}
-.stage.caught .msg b{font-size:36px}
