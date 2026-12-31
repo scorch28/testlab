@@ -14,7 +14,7 @@ button:disabled{opacity:.5}button:focus-visible,select:focus-visible,input:focus
 .row{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff;border:2px solid #c4d3e2;padding:8px 14px;min-height:44px;border-radius:99px;font-size:15px}.chip[aria-pressed=true]{background:#17263a;border-color:#17263a;color:#fff}
 input,select{width:100%;padding:12px;border:2px solid #c4d3e2;border-radius:12px;background:#fff;color:inherit;min-height:48px}.add{display:grid;grid-template-columns:1fr 96px 74px;gap:8px}.add button{background:#17263a;color:#fff;padding:0}
 ul{list-style:none;padding:0;margin:10px 0}li{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:4px 4px 4px 14px;margin-bottom:6px}li button{background:none;color:#64748b;min-width:48px;padding:0}
-#msg{min-height:26px;margin:10px 0;font-weight:700;color:#17263a}label{font-weight:700;font-size:14px;display:block;margin:12px 0 5px}.note{font-size:14px}#lab{background:#fff7d6;border:2px dashed #d9a400;border-radius:16px;padding:14px;margin:12px 0}#lab p{margin:4px 0 6px}#labout{font-weight:700;margin-top:8px}.day{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px}.day b{display:block;margin-bottom:8px}.th{display:flex;gap:6px;margin-bottom:8px;min-height:72px}.th canvas{width:72px;height:72px;border-radius:10px;flex:none}
+#msg{min-height:26px;margin:10px 0;font-weight:700;color:#17263a}label{font-weight:700;font-size:14px;display:block;margin:12px 0 5px}.note{font-size:14px}.day{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px}.day b{display:block;margin-bottom:8px}.day .chip{padding:8px 13px}.day .row{margin-bottom:8px}.day.skip{opacity:.5}.th{display:flex;gap:6px;margin-bottom:8px;min-height:72px}.th canvas{width:72px;height:72px;border-radius:10px;flex:none}
 </style>
 <main>
 <h1>이동경로 영상제작소</h1>
@@ -23,12 +23,10 @@ ul{list-style:none;padding:0;margin:10px 0}li{display:flex;justify-content:space
 <h2 style="margin-top:14px">뭐가 궁금해요?</h2><div class="modes" id="mode"></div>
 <canvas id="cv" width="720" height="1280" role="img" aria-label="이동 경로 지도 영상"></canvas>
 <div id="msg" role="status">지금은 예시예요. 내 걸로 바꿔보세요.</div>
-<div id="lab"><b>🧪 사진 1장만 시험</b><p class="note">위치가 있는 사진 1장을 골라주세요. 두 버튼을 한 번씩만요.</p><button class="sec" id="t1">시험 1</button><button class="sec" id="t2">시험 2</button><div id="labout" role="status"></div></div>
-<input type="file" id="f1" accept="image/*,application/octet-stream" hidden><input type="file" id="f2" accept="*/*" hidden>
 <button class="main" id="folder">📷 카메라 폴더 통째로 읽기</button>
 <button class="sec" id="pick">폴더가 안 열리면: 파일에서 전체 선택</button>
 <input type="file" id="files" accept="image/*,application/octet-stream" multiple hidden><input type="file" id="dir" webkitdirectory hidden>
-<div id="ask" hidden><h2>어디 갔던 날이에요?</h2><p class="note">사진이 몰린 날만 골랐어요. 기억나는 곳만 적으면 돼요.</p><div id="days"></div><button class="main" id="askok">이대로 영상 만들기</button></div>
+<div id="ask" hidden><h2>어디 갔던 날이에요?</h2><p class="note">사진이 몰린 날만 골랐어요. 누르기만 하면 돼요. 안 누른 날은 빠져요.</p><div id="days"></div><button class="main" id="askok">이대로 영상 만들기</button></div>
 <div id="filters"><h2>골라서 보기</h2>
 <div class="row" id="when"></div><div class="row" id="where" style="margin-top:8px"></div></div>
 <h2>지도 분위기</h2><div class="row" id="theme"></div>
@@ -106,25 +104,23 @@ ul{list-style:none;padding:0;margin:10px 0}li{display:flex;justify-content:space
     ks.forEach(function (k) { if (by[k].length < lim) return; var l = o[o.length - 1]; if (l && k - l.end <= 1.6 * 864e5) { l.end = k; l.f = l.f.concat(by[k]); } else o.push({ t: k, end: k, f: by[k].slice() }); });
     return { year: year, list: o.sort(function (a, b) { return b.f.length - a.f.length; }).slice(0, 15).sort(function (a, b) { return a.t - b.t; }) };
   }
-  var found = null;
+  var found = null, POP = ['제주', '부산', '강릉', '속초', '경주', '여수', '전주', '가평'];
+  function chipsFor(b) { b.q.textContent = ''; var v = b.input.value.trim(); POP.slice(0, 10).forEach(function (n) { var c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = n; c.setAttribute('aria-pressed', v === n); c.onclick = function () { b.input.value = b.input.value === n ? '' : n; chipsFor(b); }; b.q.appendChild(c); }); }
   function days(list) {
     found = bursts(list); if (!found.list.length) return false; var box = $('days'); box.textContent = ''; $('ask').hidden = false;
     found.list.forEach(function (b, i) {
       var d = document.createElement('div'), h = document.createElement('b'), th = document.createElement('div'), n = document.createElement('input'), a = new Date(b.t), z = new Date(b.end); d.className = 'day'; th.className = 'th';
-      h.textContent = (a.getMonth() + 1) + '월 ' + a.getDate() + '일' + (b.end > b.t ? ' ~ ' + (z.getMonth() + 1) + '월 ' + z.getDate() + '일' : '') + ' · 사진 ' + b.f.length + '장'; n.setAttribute('list', 'names'); n.placeholder = '도시 이름 (모르면 비워두세요)'; n.setAttribute('aria-label', h.textContent + ' 간 곳'); n.autocomplete = 'off'; b.input = n;
-      d.appendChild(h); d.appendChild(th); d.appendChild(n); box.appendChild(d); b.th = th;
+      h.textContent = (a.getMonth() + 1) + '월 ' + a.getDate() + '일' + (b.end > b.t ? ' ~ ' + (z.getMonth() + 1) + '월 ' + z.getDate() + '일' : '') + ' · 사진 ' + b.f.length + '장'; n.setAttribute('list', 'names'); n.placeholder = '여기 없으면 직접 입력'; n.setAttribute('aria-label', h.textContent + ' 간 곳'); n.autocomplete = 'off'; b.input = n;
+      var q = document.createElement('div'); q.className = 'row'; b.q = q; b.d = d; n.onchange = function () { var v = n.value.trim(); if (v && T.find(v)) { if (POP.indexOf(v) < 0) POP.unshift(v); } found.list.forEach(chipsFor); }; d.appendChild(h); d.appendChild(th); d.appendChild(q); d.appendChild(n); box.appendChild(d); b.th = th; chipsFor(b);
     });
-    say('사진에서 위치는 못 받았지만, 사진이 몰린 날 ' + found.list.length + '번을 찾았어요. 아래에 어디였는지만 적어주세요. [' + how + ']'); $('ask').scrollIntoView({ behavior: 'smooth' }); thumbs(found.list); return true;
+    say('사진에서 위치는 못 받았지만, 사진이 몰린 날 ' + found.list.length + '번을 찾았어요. 아래에 어디였는지만 눌러주세요.'); $('ask').scrollIntoView({ behavior: 'smooth' }); thumbs(found.list); return true;
   }
   async function thumbs(l) { for (var b of l) { var pick = [0, .5, .95].map(function (q) { return b.f[Math.floor(b.f.length * q)]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }); for (var h of pick) { try { var f = h.getFile ? await h.getFile() : h, im = await createImageBitmap(f, { resizeWidth: 144 }), c = document.createElement('canvas'); c.width = c.height = 144; var s = Math.min(im.width, im.height); c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 144, 144); im.close(); b.th.appendChild(c); } catch (e) {} } if (!b.th.children.length) b.th.remove(); } }
   $('askok').onclick = function () {
     var bad = [], o = []; found.list.forEach(function (b) { var n = b.input.value.trim(); if (!n) return; var p = T.find(n); if (!p) return bad.push(n); if (n === S.home) return; o.push({ n: n, lat: p.lat, lon: p.lon, kr: p.kr, t: new Date(b.t), end: new Date(b.end) }); });
-    if (bad.length) return say(bad.join(', ') + '은(는) 못 찾았어요. 목록에 나오는 이름으로 골라주세요.'), $('msg').scrollIntoView({ block: 'center' }); if (!o.length) return say('한 곳만이라도 적어주세요.'), $('msg').scrollIntoView({ block: 'center' });
+    if (bad.length) return say(bad.join(', ') + '은(는) 못 찾았어요. 목록에 나오는 이름으로 골라주세요.'), $('msg').scrollIntoView({ block: 'center' }); if (!o.length) return say('한 곳만이라도 눌러주세요.'), $('msg').scrollIntoView({ block: 'center' });
     Y = found.year; S.v = o; S.mine = 1; S.when = S.where = 'all'; S.custom = false; auto(); sync(); say(o.length + '곳을 넣었어요!'); play(); cv.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
-  [1, 2].forEach(function (k) { $('t' + k).onclick = function () { $('f' + k).click(); }; $('f' + k).onchange = async function () { var f = this.files[0]; if (!f) return; var r = await Photos.read(f), l = document.createElement('div'), at = r.lat != null && T.place(r.lat, r.lon); l.textContent = '시험 ' + k + ': ' + (at ? '✅ 위치 있음! ' + at.n : r.fail ? '❌ 열기 실패 ' + r.fail : r.slot ? '❌ 위치가 지워져 있음' : '❌ 이 사진엔 위치 칸이 없음') + ' (' + (f.type || '종류 모름') + ')'; $('labout').appendChild(l); this.value = ''; }; });
-  if (APP) $('lab').hidden = true;
-
   $('folder').onclick = async function () {
     if (APP) { lock(true); say('갤러리를 여는 중이에요…'); APP.scan(); return; }
     if (window.showDirectoryPicker) { try { var d = await showDirectoryPicker({ id: 'trip', startIn: 'pictures' }); how = '폴더 열기'; say('사진을 찾고 있어요…'); return took(await Photos.walk(d, [])); } catch (e) { if (e.name === 'AbortError') return say('폴더를 고르지 않았어요.'); how = '폴더 올리기, ' + e.name; } } else how = '폴더 올리기';
