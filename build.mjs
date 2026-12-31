@@ -509,6 +509,9 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `);
+// a hidden trial page: not linked, not in the sitemap, noindex
+fs.mkdirSync(path.join(OUT, 'trip-map'), { recursive: true });
+for (const f of ['index.html', 'mapdata.js', 'mp4-muxer.js', 'mp4-muxer.LICENSE.txt', 'engine.js', 'photos.js']) fs.copyFileSync(path.join(ROOT, 'proto/trip-map', f), path.join(OUT, 'trip-map', f));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 if (withImages) await images();
 console.log(`built ${tests.length} quiz(zes) and ${tools.length} calculator(s) in ${LANGS.length} language(s), ${urls.length} pages${withImages ? ', images rendered' : ''}`);

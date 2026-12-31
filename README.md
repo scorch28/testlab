@@ -87,3 +87,4 @@
 
 - `tools/boss-game` 새 버전(칼퇴런). 지금 공개된 것은 예전 버전.
 - `proto/dont-look`, `proto/no-laugh`: 카메라 게임 시험판.
+- `proto/trip-map`: 이동경로 영상 시험판. `/trip-map/` 에 숨은 페이지(noindex, 링크 없음)로 복사된다. 정식 공개 전에는 첫 화면과 sitemap에 넣지 않는다.
