@@ -89,7 +89,7 @@ const scene = {
   },
   end(s) {
     sfx.push([at, 'ding'], [at + 0.8, 'pop']);
-    return `<div class="mid">${el(0, 'pop', 'big', esc(s.text))}${el(0.35, 'pop', 'sub', esc(s.sub))}${el(0.8, 'pop', 'btn', no ? `프로필 링크 → ${no}번` : esc(s.btn))}${el(0.8, 'pop', 'url', 'jjanbox.com')}</div>`;
+    return `<div class="mid">${el(0, 'pop', 'big', esc(s.text))}${el(0.35, 'pop', 'sub', esc(s.sub))}${el(0.8, 'pop', 'btn', no ? `프로필 링크 → ${no}번` : esc(s.btn))}${el(0.8, 'pop', 'url', esc(s.next || 'jjanbox.com'))}</div>`;
   },
 };
 function planTyping(s) {
@@ -155,6 +155,7 @@ em{font-style:normal;color:#ffe14d}
 .line{background:#fff;color:#101014;font-size:56px;font-weight:900;line-height:1.3;border-radius:34px;padding:30px 30px;margin-top:44px}
 .bolt{position:absolute;left:50%;top:14%;margin-left:-110px;font-size:190px}
 .tag{position:absolute;left:50%;top:1500px;transform:translateX(-50%);white-space:nowrap;font-size:36px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:24px;padding:12px 28px}
+.ser{position:absolute;left:50%;top:120px;transform:translateX(-50%);z-index:9;white-space:nowrap;font-size:40px;font-weight:800;color:#fff;background:#101014;border-radius:30px;padding:12px 32px}
 .dim{position:absolute;inset:0;background:rgba(10,10,14,.74)}
 .check .banner{top:285px}
 .ck{position:absolute;left:60px;right:60px;top:575px}
@@ -227,7 +228,7 @@ buf.forEach((x, i) => wav.writeInt16LE(Math.round(Math.tanh(x) * 30000), 44 + i 
 
 // ---------- render ----------
 fs.writeFileSync(`${tmp}.wav`, wav);
-fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body>${body}${v.tag ? `<div class="tag">${esc(v.tag)}</div>` : ''}${v.pin ? `<div class="pin">${esc(v.pin)}</div>` : ''}<div class="bar"></div><script>${js}</script></body></html>`);
+fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body>${body}${v.series ? `<div class="ser">${esc(v.series)}</div>` : ''}${v.tag ? `<div class="tag">${esc(v.tag)}</div>` : ''}${v.pin ? `<div class="pin">${esc(v.pin)}</div>` : ''}<div class="bar"></div><script>${js}</script></body></html>`);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
 const frames = Math.round(total * FPS), N = 4;
