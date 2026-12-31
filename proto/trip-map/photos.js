@@ -26,8 +26,8 @@ window.Photos = (function () {
   async function walk(dir, out) { for await (var h of dir.values()) { if (h.kind === 'directory') { if (h.name[0] !== '.') await walk(h, out); } else if (/\.(jpe?g|heic|heif)$/i.test(h.name)) out.push(h); } return out; }
   async function readAll(list, step) {
     var out = [], done = 0, none = 0, wiped = 0, dated = 0, failed = 0, why = '', i = 0;
-    async function work() { while (i < list.length) { var h = list[i++], r = await read(h.getFile ? await h.getFile() : h); done++; if (r.lat != null && r.t) out.push(r); else { none++; if (r.fail) { failed++; why = r.fail; } else if (r.slot) wiped++; else if (r.d) dated++; } if (done % 10 === 0 || done === list.length) step(done, list.length, out.length); } }
-    await Promise.all([work(), work(), work(), work()]); return { photos: out, total: list.length, none: none, wiped: wiped, dated: dated, failed: failed, why: why };
+    async function work() { while (i < list.length) { if (!out.length && done >= 40) return; var h = list[i++], r = await read(h.getFile ? await h.getFile() : h); done++; if (r.lat != null && r.t) out.push(r); else { none++; if (r.fail) { failed++; why = r.fail; } else if (r.slot) wiped++; else if (r.d) dated++; } if (done % 10 === 0 || done === list.length) step(done, list.length, out.length); } }
+    await Promise.all([work(), work(), work(), work()]); return { photos: out, total: done, none: none, wiped: wiped, dated: dated, failed: failed, why: why };
   }
   return { read: read, walk: walk, readAll: readAll };
 })();
