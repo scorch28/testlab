@@ -3,14 +3,13 @@
   "slug": "car-loan",
   "beat": 0,
   "series": "돈 새는 남편 2화",
+  "wife": true,
   "scenes": [
     {
       "type": "slam",
       "sec": 1.7,
-      "bright": true,
-      "img": "img/couple2.jpg",
-      "focus": "50% 52%",
-      "zoom": "1.0 1.2",
+      "bg": "#bfe3d0",
+      "draw": "contract",
       "text": "남편이 *880만원*\n날릴 뻔함"
     },
     {
@@ -74,8 +73,8 @@
       "type": "slam",
       "sec": 1.5,
       "theme": "red",
-      "emoji": "🚨",
-      "text": "이자만\n*약 880만원*"
+      "text": "이자만\n*약 880만원*",
+      "mood": "scream"
     },
     {
       "type": "typing",

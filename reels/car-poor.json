@@ -3,14 +3,13 @@
   "slug": "car-salary",
   "beat": 0,
   "series": "돈 새는 남편 3화",
+  "wife": true,
   "scenes": [
     {
       "type": "slam",
       "sec": 1.7,
-      "bright": true,
-      "img": "img/couple3.jpg",
-      "focus": "48% 50%",
-      "zoom": "1.0 1.2",
+      "bg": "#4b5a8c",
+      "draw": "noodles",
       "text": "연봉 4천에\n*그랜저* 산 남편"
     },
     {
@@ -74,8 +73,8 @@
       "type": "slam",
       "sec": 1.5,
       "theme": "red",
-      "emoji": "😱",
-      "text": "월급의 *27%*가\n차로 나감"
+      "text": "월급의 *27%*가\n차로 나감",
+      "mood": "sad"
     },
     {
       "type": "check",

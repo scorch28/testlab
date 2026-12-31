@@ -8,6 +8,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { draw, husband, wife } from './reels/draw.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const [file, outArg] = process.argv.slice(2);
@@ -37,9 +38,10 @@ const el = (t, fx, cls, html) => `<div class="a ${cls}" data-t="${t}" data-fx="$
 const scene = {
   slam(s) {
     sfx.push([at, 'boom']);
+    if (s.draw) return `<svg class="dr" viewBox="0 0 1080 1400"><g filter="url(#wob)">${draw[s.draw]}</g></svg><div class="top">${el(0, 'slam', 'big', esc(s.text))}</div>`;
     // With a photo, the text sits at the top and the picture keeps moving in on `focus` (x% y%).
     if (s.img) return `<div class="photo" style="background-image:url('${pathToFileURL(path.join(path.dirname(path.resolve(file)), s.img)).href}');transform-origin:${s.focus}" data-zoom="${s.zoom}"></div><div class="shade ${s.bright ? 'light' : ''}"></div><div class="top">${el(0, 'slam', 'big', esc(s.text))}</div>`;
-    return `<div class="mid ${s.theme || ''}">${el(0, 'slam', 'hit', `<div class="face">${s.emoji}</div><div class="big">${esc(s.text)}</div>`)}${s.sub ? el(s.subAt ?? 0.5, 'pop', 'sub', esc(s.sub)) : ''}</div>`;
+    return `<div class="mid ${s.theme || ''}">${el(0, 'slam', 'hit', `<div class="face">${s.mood ? `<svg viewBox="-190 -230 380 390"><g filter="url(#wob)">${husband(s.mood, 0, 0, 1, 'data-shake="8"')}</g></svg>` : s.emoji}</div><div class="big">${esc(s.text)}</div>`)}${s.sub ? el(s.subAt ?? 0.5, 'pop', 'sub', esc(s.sub)) : ''}</div>`;
   },
   // A video clip with its own sound. `texts`: [{ t, to, text }], times in seconds from the start of the scene.
   clip(s) {
@@ -70,7 +72,7 @@ const scene = {
     if (s.cut) sfx.push([at, 'boom']);
     s.ev.forEach(([t, k]) => sfx.push([at + t, k]));
     const rows = s.log.map((m) => el(m.t, m.t === 0 ? 'none' : m.me ? 'right' : 'left', `msg ${m.me ? 'r' : 'l'}`,
-      `${m.me ? '' : '<div class="av">🐰</div>'}<div class="bub" style="background:${m.me ? '#ffe14d' : '#fff'}">${esc(m.text)}</div>`)).join('');
+      `${m.me ? '' : `<div class="av">${v.wife ? `<svg viewBox="-165 -175 330 330"><g filter="url(#wob)">${wife(0, 0, 1)}</g></svg>` : '🐰'}</div>`}<div class="bub" style="background:${m.me ? '#ffe14d' : '#fff'}">${esc(m.text)}</div>`)).join('');
     return `<div class="banner">${esc(s.banner)}</div><div class="log">${rows}</div><div class="inp" data-st="${esc(JSON.stringify(s.st))}"><span class="tx"></span><i></i><b>➤</b></div>`;
   },
   versus(s) {
@@ -158,6 +160,7 @@ em{font-style:normal;color:#ffe14d}
 .bolt{position:absolute;left:50%;top:14%;margin-left:-110px;font-size:190px}
 .tag{position:absolute;left:50%;top:1500px;transform:translateX(-50%);white-space:nowrap;font-size:36px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:24px;padding:12px 28px}
 .ser{position:absolute;left:50%;top:120px;transform:translateX(-50%);z-index:9;white-space:nowrap;font-size:40px;font-weight:800;color:#fff;background:#101014;border-radius:30px;padding:12px 32px}
+.face svg{width:520px;height:530px;display:block;margin:0 auto}.dr{position:absolute;left:0;top:500px;width:1080px;height:1400px;overflow:visible}.av svg{width:130px;height:130px;display:block}
 .dim{position:absolute;inset:0;background:rgba(10,10,14,.74)}
 .check .banner{top:285px}
 .ck{position:absolute;left:60px;right:60px;top:575px}
@@ -174,6 +177,7 @@ const ease = (p) => 1 - Math.pow(1 - p, 3);
 window.seek = async (t) => {
   const wait = [];
   document.querySelector('.bar').style.width = (t / ${total} * 100) + '%';
+  document.getElementById('tb').setAttribute('seed', Math.floor(t * 7) % 3 + 1); // the lines are redrawn 7 times a second
   document.querySelectorAll('.s').forEach((s) => {
     const from = +s.dataset.from, on = t >= from - 1e-6 && t < +s.dataset.to - 1e-6;
     s.style.visibility = on ? 'visible' : 'hidden';
@@ -192,6 +196,8 @@ window.seek = async (t) => {
         : fx === 'pop' ? 'scale(' + (0.7 + 0.3 * k + 0.08 * Math.sin(p * Math.PI)) + ')' : '';
     });
     s.style.transform = 'translate(' + Math.sin(t * 95) * 16 * shake + 'px,' + Math.cos(t * 80) * 12 * shake + 'px)';
+    s.querySelectorAll('[data-move]').forEach((e) => { const [x0, y0, x1, y1, t0, t1] = e.dataset.move.split(' ').map(Number), p = Math.min(1, Math.max(0, (t - from - t0) / (t1 - t0))) ** 2; e.setAttribute('transform', 'translate(' + (x0 + (x1 - x0) * p) + ' ' + (y0 + (y1 - y0) * p) + ')'); });
+    s.querySelectorAll('[data-shake]').forEach((e) => { const k = +e.dataset.shake, i = Math.floor(t * 15); e.setAttribute('transform', 'translate(' + Math.sin(i * 9.1) * k + ' ' + Math.cos(i * 7.3) * k + ')'); });
     const film = s.querySelector('.film');
     if (film) { film.src = film.dataset.dir + '/' + String(Math.min(+film.dataset.n, Math.floor((t - from) * ${FPS} + 1e-6) + 1)).padStart(4, '0') + '.jpg'; wait.push(film.decode()); }
     const ph = s.querySelector('.photo');
@@ -230,7 +236,7 @@ buf.forEach((x, i) => wav.writeInt16LE(Math.round(Math.tanh(x) * 30000), 44 + i 
 
 // ---------- render ----------
 fs.writeFileSync(`${tmp}.wav`, wav);
-fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body>${body}${v.series ? `<div class="ser">${esc(v.series)}</div>` : ''}${v.tag ? `<div class="tag">${esc(v.tag)}</div>` : ''}${v.pin ? `<div class="pin">${esc(v.pin)}</div>` : ''}<div class="bar"></div><script>${js}</script></body></html>`);
+fs.writeFileSync(`${tmp}.html`, `<!doctype html><html lang="ko"><meta charset="utf-8"><style>${css}</style><body><svg width="0" height="0" style="position:absolute"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".014" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter></svg>${body}${v.series ? `<div class="ser">${esc(v.series)}</div>` : ''}${v.tag ? `<div class="tag">${esc(v.tag)}</div>` : ''}${v.pin ? `<div class="pin">${esc(v.pin)}</div>` : ''}<div class="bar"></div><script>${js}</script></body></html>`);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
 const frames = Math.round(total * FPS), N = 4;

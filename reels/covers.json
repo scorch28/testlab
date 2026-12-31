@@ -76,21 +76,20 @@
   },
   {
     "name": "car-tax",
-    "bg": "#d9480f",
-    "emoji": "🍗",
-    "text": "남편이 *치킨*\n한 마리 버림",
-    "tag": "돈 새는 남편 1화"
+    "bg": "#ffd3a8",
+    "draw": "chicken",
+    "text": "남편이\n*치킨 한 마리* 버림"
   },
   {
     "name": "car-loan",
-    "img": "img/couple2.jpg",
-    "focus": "50% 60%",
+    "bg": "#bfe3d0",
+    "draw": "contract",
     "text": "남편이 *880만원*\n날릴 뻔함"
   },
   {
     "name": "car-poor",
-    "img": "img/couple3.jpg",
-    "focus": "50% 60%",
+    "bg": "#4b5a8c",
+    "draw": "noodles",
     "text": "연봉 4천에\n*그랜저* 산 남편"
   }
 ]

@@ -3,12 +3,13 @@
   "slug": "car-tax-2027",
   "beat": 0,
   "series": "돈 새는 남편 1화",
+  "wife": true,
   "scenes": [
     {
       "type": "slam",
-      "sec": 1.5,
-      "bg": "#d9480f",
-      "emoji": "🍗🗑️",
+      "sec": 1.7,
+      "bg": "#ffd3a8",
+      "draw": "chicken",
       "text": "남편이\n*치킨 한 마리* 버림"
     },
     {
@@ -72,8 +73,8 @@
       "type": "slam",
       "sec": 1.5,
       "theme": "red",
-      "emoji": "🍗💸",
-      "text": "*2만 3,790원?*\n그거 치킨이잖아"
+      "text": "*2만 3,790원?*\n그거 치킨이잖아",
+      "mood": "scream"
     },
     {
       "type": "typing",
