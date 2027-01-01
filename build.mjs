@@ -165,12 +165,34 @@ const sourceBox = (c, lang) => `<div class="src" id="src"><b>${UI[lang].src}</b>
 // Answers written out as plain HTML: a calculator that only answers after a tap is empty to search engines and AI assistants.
 const table = (t) => `<div class="tw"><table><thead><tr>${t.head.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => i ? `<td>${esc(x).replace(' · ', '<br>')}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="tn">${esc(t.note)}</p>` : ''}`;
 const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}${g.table ? table(g.table) : ''}`).join('')}
-${c.updated ? `<p class="upd">마지막으로 고친 날: <time datetime="${c.updated}">${c.updated.replace(/-0?/g, '.')}</time></p>` : ''}${sourceBox(c, lang)}</div>`;
+${lang === DEF ? articles.filter((x) => x.tool === c.slug).map((x) => `<div class="all"><a href="${href(DEF, `read/${x.slug}/`)}"><span>${x.emoji}</span>${esc(x.title)}</a></div>`).join('') : ''}${c.updated ? `<p class="upd">마지막으로 고친 날: <time datetime="${c.updated}">${c.updated.replace(/-0?/g, '.')}</time></p>` : ''}${sourceBox(c, lang)}</div>`;
 function othersList(slug, lang) {
   const list = contents.filter((o) => o.slug !== slug && o.text[lang]);
   const at = contents.findIndex((o) => o.slug === slug);
   const next = [...list.filter((o) => contents.indexOf(o) > at), ...list.filter((o) => contents.indexOf(o) < at)].slice(0, 3);
   return next.length ? `<h2>${UI[lang].others}</h2><div class="all">${next.map((o) => `<a href="${href(lang, `${o.slug}/`)}"><span>${o.emoji}</span>${esc(o.text[lang].title)}</a>`).join('')}</div>` : '';
+}
+
+// ---------- articles ----------
+// articles/<slug>.json: long Korean pieces built on our own calculations. `tool` is the calculator behind the numbers.
+const articles = fs.existsSync(path.join(ROOT, 'articles')) ? fs.readdirSync(path.join(ROOT, 'articles')).filter((f) => f.endsWith('.json')).map((f) => readJson('articles', f)).sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug)) : [];
+const day = (d) => d.replace(/-0?/g, '.');
+function articlePage(a) {
+  const rel = `read/${a.slug}/`, c = contents.find((x) => x.slug === a.tool), name = site.langs[DEF].name, rest = articles.filter((x) => x !== a).slice(0, 4);
+  if (!c || !a.sources.length || a.sections.length < 3) throw new Error(`[articles/${a.slug}] needs a tool, sources and at least three sections`);
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, url: abs(DEF, rel), inLanguage: DEF, datePublished: a.published, dateModified: a.updated, author: { '@type': 'Organization', name, url: abs(DEF, 'about/') }, publisher: { '@type': 'Organization', name, url: abs(DEF, '') } };
+  write(`${rel}index.html`, page({
+    lang: DEF, langs: [DEF], rel, title: `${a.seoTitle || a.title} | ${name}`, desc: a.desc, image: `${origin}${base}/assets/og-${DEF}.png`, color: c.color, bg: c.bg,
+    body: `<article class="card read doc"><h1>${esc(a.title)}</h1>
+<p class="upd">글: <a href="${href(DEF, 'about/')}">${esc(name)}</a> · 쓴 날 <time datetime="${a.published}">${day(a.published)}</time>${a.updated !== a.published ? ` · 고친 날 <time datetime="${a.updated}">${day(a.updated)}</time>` : ''}</p>
+<p><b>${esc(a.lead)}</b></p>
+${a.sections.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((x) => `<p>${esc(x)}</p>`).join('')}${g.table ? table(g.table) : ''}`).join('\n')}
+<h2>내 경우는 얼마일까요?</h2><div class="all"><a href="${href(DEF, `${c.slug}/`)}"><span>${c.emoji}</span>${esc(c.text[DEF].title)}</a></div>
+<div class="src" id="src"><b>${UI[DEF].src}</b><p>숫자는 아래 자료의 계산식으로 짠박스가 직접 계산했습니다. 글과 계산 코드를 만들 때 AI 도구의 도움을 받았습니다. 틀린 곳을 찾으면 문의로 알려주세요. 확인하고 고치겠습니다.</p>${a.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}</div>
+${rest.length ? `<h2>다른 글</h2><div class="all">${rest.map((x) => `<a href="${href(DEF, `read/${x.slug}/`)}"><span>${x.emoji}</span>${esc(x.title)}</a>`).join('')}</div>` : ''}</article>
+<script type="application/ld+json">${json(ld)}</script>`,
+  }));
+  return abs(DEF, rel);
 }
 
 // The menu on every page and the sections of the home page. Written for the languages offered to search engines.
@@ -182,7 +204,7 @@ const GROUPS = [
   ['fun', { ko: '재미', en: 'Fun' }, ['chat-style', 'boss-game']],
 ];
 const groups = (lang) => GROUPS.map(([id, name, slugs]) => [id, name[lang], slugs.map((x) => contents.find((c) => c.slug === x)).filter((c) => c && c.text[lang])]).filter((g) => g[1] && g[2].length);
-function menu(lang) { const g = groups(lang); return g.length ? `<nav class="menu">${g.map(([id, name]) => `<a href="${href(lang, '')}#${id}">${esc(name)}</a>`).join('')}</nav>` : ''; }
+function menu(lang) { const g = groups(lang); return g.length ? `<nav class="menu">${lang === DEF && articles.length ? `<a href="${href(lang, '')}#read">읽을거리</a>` : ''}${g.map(([id, name]) => `<a href="${href(lang, '')}#${id}">${esc(name)}</a>`).join('')}</nav>` : ''; }
 
 // ---------- hub ----------
 function hub(lang) {
@@ -202,6 +224,9 @@ function hub(lang) {
     desc: `${fill(u.hubDesc, { name: s.name })} ${mine.map((t) => t.text[lang].title).join(', ')}`,
     image: `${origin}${base}/assets/og-${lang}.png`,
     body: `<div class="hero"><h1>${u.hero}</h1><p>${esc(s.tagline)}</p></div>
+${lang === DEF && articles.length ? `<h2 id="read">읽을거리</h2><div class="list">${articles.map((x) => `<a href="${href(lang, `read/${x.slug}/`)}">
+<div class="e" style="background:#fff6e0">${x.emoji}</div>
+<div><b>${esc(x.title)}</b><p>${esc(x.desc)}</p></div></a>`).join('\n')}</div>` : ''}
 ${g.length ? g.map(([id, name, a]) => `<h2 id="${id}">${esc(name)}</h2>${list(a)}`).join('\n') : list(mine)}`,
   }));
 }
@@ -527,6 +552,7 @@ for (const lang of LANGS) {
   for (const c of tools.filter((x) => x.text[lang])) { (c.game ? gamePage : toolPage)(c, lang); urls.push(abs(lang, `${c.slug}/`)); if (c.updated) edited[abs(lang, `${c.slug}/`)] = c.updated; }
   for (const p of PAGES) { docPage(p, lang); urls.push(abs(lang, `${p}/`)); }
 }
+for (const a of articles) { const u = articlePage(a); urls.push(u); edited[u] = a.updated; }
 goPage();
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
