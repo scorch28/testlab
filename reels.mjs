@@ -8,7 +8,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
-import { draw, husband, wife } from './reels/draw.mjs';
+import { draw, shot, husband, wife } from './reels/draw.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const [file, outArg] = process.argv.slice(2);
@@ -75,13 +75,18 @@ const scene = {
       `${m.me ? '' : `<div class="av">${v.wife ? `<svg viewBox="-165 -175 330 330"><g filter="url(#wob)">${wife(0, 0, 1)}</g></svg>` : '🐰'}</div>`}<div class="bub" style="background:${m.me ? '#ffe14d' : '#fff'}">${esc(m.text)}</div>`)).join('');
     return `<div class="banner">${esc(s.banner)}</div><div class="log">${rows}</div><div class="inp" data-st="${esc(JSON.stringify(s.st))}"><span class="tx"></span><i></i><b>➤</b></div>`;
   },
+  // The opening: a face fills the screen, then it cuts to the chat "a minute ago". The same picture becomes the cover.
+  shot(s) {
+    sfx.push([at, 'boom'], [at + 0.12, 'boom'], [at + s.sec - 0.12, 'whoosh']);
+    return `<div class="zoomer"><svg viewBox="0 0 1080 1920"><g filter="url(#wob)">${shot[s.draw]}</g></svg></div><div class="yell">${s.text.split('\n').map((l) => `<span>${esc(l)}</span>`).join('<br>')}</div>`;
+  },
   // One unbroken phone screen: a chat room with a keyboard, as if it was recorded on a phone. See planPhone for the steps.
   phone(s) {
     s.ev.forEach(([t, k]) => sfx.push([at + t, k]));
     const face = (m) => `<svg viewBox="-190 -230 380 390"><g filter="url(#wob)">${m === 'wife' ? wife(0, 0, 1) : husband(m, 0, 0, 1, m === 'scream' ? 'data-shake="8"' : '')}</g></svg>`;
     const rows = s.log.map((m, i) => {
       const first = !m.me && (i === 0 || s.log[i - 1].me), time = `<span class="tm">${m.me ? `<b class="one" data-t="${m.read}">1</b>` : ''}${esc(s.time)}</span>`;
-      return el(m.t, m.t === 0 ? 'none' : 'rise', `pm ${m.me ? 'r' : 'l'}`, `${m.me ? '' : `<div class="pa">${first ? face(s.avatar) : ''}</div>`}<div>${first ? `<div class="pn">${esc(s.name)}</div>` : ''}<div class="pr">${m.face ? `<div class="stk">${face(m.face)}</div>` : `<div class="pb">${esc(m.text)}</div>`}${time}</div></div>`);
+      return el(m.t, m.t === 0 ? 'none' : 'rise', `pm ${m.me ? 'r' : 'l'}`, `${m.me ? '' : `<div class="pa">${first ? face(s.avatar) : ''}</div>`}<div>${first ? `<div class="pn">${esc(s.name)}</div>` : ''}<div class="pr">${m.link ? `<div class="lk"><div class="lt"><b>짠</b>박스</div><div class="lx"><b>${esc(m.link)}</b><span>jjanbox.com</span></div></div>` : m.face ? `<div class="stk">${face(m.face)}</div>` : `<div class="pb">${esc(m.text)}</div>`}${time}</div></div>`);
     }).join('');
     const keys = ['1234567890', 'ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', '⇧ㅋㅌㅊㅍㅠㅜㅡ⌫'].map((l) => `<div>${[...l].map((c) => `<i>${c}</i>`).join('')}</div>`).join('');
     const memo = s.memo ? `<div class="memo" data-t="${s.memoAt[0]}" data-end="${s.memoAt[1]}"><div class="paper"><h3>${esc(s.memo.title)}</h3>${s.memo.rows.map((x, i) => `<p class="${i ? '' : 'hot'}">${x.split('|').map((y) => `<span>${esc(y)}</span>`).join('')}</p>`).join('')}<svg class="ring" viewBox="0 0 400 130"><path d="M30 70C20 20 180 4 290 14s110 84 0 100S10 118 34 60" fill="none" stroke="#e0262b" stroke-width="7" stroke-linecap="round"/></svg><h4>${esc(s.memo.out)}</h4><small>${esc(s.memo.note)}</small></div></div>` : '';
@@ -119,7 +124,7 @@ function planTyping(s) {
   }
   s.sec = Math.round((t + (s.hold ?? 1.1)) * FPS) / FPS;
 }
-// Steps: ["type", text] ["del"] ["wait", sec] ["send"] ["reply", text] ["face", mood] ["memo", sec] ["zoom", scale] ["cap", text]
+// Steps: ["type", text] ["del"] ["wait", sec] ["send"] ["reply", text] ["face", mood] ["link", title] ["memo", sec] ["zoom", scale] ["cap", text]
 const JAMO = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
 const strokes = (c) => { const n = c.charCodeAt(0) - 0xac00; return n < 0 || n > 11171 ? [c] : [JAMO[Math.floor(n / 588)], ...(n % 28 ? [String.fromCharCode(0xac00 + n - n % 28)] : []), c]; };
 function planPhone(s) {
@@ -133,6 +138,7 @@ function planPhone(s) {
     else if (k === 'del') while (cur) { cur = [...cur].slice(0, -1).join(''); t += 1 / 26; s.st.push([t, cur]); s.ev.push([t, 'key']); }
     else if (k === 'send') { t += 0.1; s.log.push({ t, me: true, text: cur }); s.st.push([t, cur = '']); s.ev.push([t, 'tick']); }
     else if (k === 'reply' || k === 'face') { unread(); s.log.push({ t, [k === 'face' ? 'face' : 'text']: x }); s.ev.push([t, k === 'face' ? 'boom' : 'pop']); }
+    else if (k === 'link') { s.log.push({ t, me: true, link: x }); s.ev.push([t, 'ding']); } // the site, sent as a link preview
     else if (k === 'memo') { s.memoAt = [t, t + x]; s.ev.push([t, 'whoosh']); t += x; }
     else if (k === 'zoom') s.cam.push([t, x]);
     else if (k === 'cap') { cap[1] = t; s.caps.push(cap = [t, 0, x]); }
@@ -207,6 +213,8 @@ em{font-style:normal;color:#ffe14d}
 .s.end{z-index:8}.pin{z-index:7}
 .pin{position:absolute;left:50%;top:1496px;transform:translateX(-50%);white-space:nowrap;font-size:52px;font-weight:900;color:#101014;background:#ffe14d;border:6px solid #101014;border-radius:40px;padding:18px 40px}
 .bar{position:absolute;left:0;top:0;height:12px;background:#ffe14d;z-index:9}${v.scenes.some((s) => s.type === 'phone') ? '.bar{display:none}' : ''}
+.zoomer{position:absolute;inset:0}.zoomer svg{width:1080px;height:1920px;display:block;overflow:visible}
+.yell{position:absolute;left:0;right:0;top:262px;text-align:center;font-size:124px;font-weight:900;letter-spacing:-.05em;line-height:1.36;transform:rotate(-3deg);color:#101014}.yell span{background:#fff;border:9px solid #101014;border-radius:22px;padding:2px 34px 8px}.yell em{color:#e0162b}
 .phone{color:#191919;overflow:hidden}.cam{position:absolute;inset:0;background:#b9cbd9;transform-origin:42% 48%}
 .st{position:absolute;left:56px;right:56px;top:26px;display:flex;justify-content:space-between;font-size:34px;font-weight:600}.st u{display:inline-block;width:52px;height:26px;border:3px solid #191919;border-radius:8px;padding:3px;vertical-align:-3px}.st u i{display:block;width:38%;height:100%;background:#191919;border-radius:2px}
 .hd{position:absolute;left:40px;right:48px;top:92px;height:100px;display:flex;justify-content:space-between;align-items:center;font-size:44px;font-weight:600}.hd span{font-size:64px;font-weight:400}
@@ -215,12 +223,13 @@ em{font-style:normal;color:#ffe14d}
 .pa{width:96px;flex:none}.pa svg{width:96px;height:96px;background:#fff3c9;border-radius:38px;display:block}.pn{font-size:32px;font-weight:500;margin:0 0 8px;color:#3c4650}
 .pr{display:flex;align-items:flex-end;gap:10px}.r .pr{flex-direction:row-reverse}.pb{background:#fff;font-size:50px;font-weight:500;letter-spacing:-.02em;line-height:1.3;border-radius:30px;padding:19px 28px}.r .pb{background:#fee84a}
 .tm{font-size:25px;color:#5b6873;white-space:nowrap}.r .tm{text-align:right}.one{display:block;color:#f2c200;font-weight:700;font-size:28px}
+.lk{width:600px;border-radius:30px;overflow:hidden;background:#fff}.lt{background:#ffe14d;font-size:92px;font-weight:900;letter-spacing:-.05em;text-align:center;padding:22px 0 26px}.lt b{color:#e0262b}.lx{padding:20px 28px 24px;font-size:42px;line-height:1.35}.lx b{display:block;font-weight:700}.lx span{font-size:34px;color:#6b7680}
 .stk svg{width:300px;height:308px;display:block}
 .pi{left:0;right:0;top:1150px;border-radius:0;min-height:112px;font-size:48px;font-weight:500;line-height:72px;padding:20px 130px 20px 40px}.pi i{width:4px;height:52px}.pi b{top:12px;right:20px;width:88px;height:88px;font-size:40px;line-height:88px}
 .kb{position:absolute;left:0;right:0;top:1262px;bottom:0;background:#d3d6dc;padding:18px 8px}.kb div{display:flex;justify-content:center;gap:10px;margin-bottom:18px}.kb i{font-style:normal;width:96px;height:118px;border-radius:12px;background:#fff;font-size:44px;line-height:118px;text-align:center;box-shadow:0 3px 0 #9a9ea6}
 .cap{position:absolute;left:0;right:0;top:232px;text-align:center;z-index:5;font-size:60px;font-weight:700;letter-spacing:-.03em;line-height:1.5}.cap span{background:#fff;color:#111;border-radius:18px;padding:8px 26px;-webkit-box-decoration-break:clone}
 .memo{position:absolute;inset:0;background:#0c0c0e;z-index:4}.paper{position:absolute;left:70px;top:430px;width:920px;height:960px;padding:56px 66px;transform:rotate(-2deg);background:repeating-linear-gradient(#fffdf2 0 106px,#c9d8e8 106px 109px);font-family:"Nanum Pen Script",P;color:#26324a}
-.paper h3{font-size:104px;font-weight:400;line-height:109px}.paper p{display:flex;justify-content:space-between;font-size:96px;line-height:109px}.paper .hot{color:#d3122a}.paper h4{font-size:92px;font-weight:400;line-height:109px;margin-top:40px}.paper small{display:block;font-size:54px;line-height:60px;color:#68727f}.ring{position:absolute;right:20px;top:150px;width:440px;height:140px}`;
+.paper h3{font-size:104px;font-weight:400;line-height:109px}.paper p{display:flex;justify-content:space-between;font-size:96px;line-height:109px}.paper .hot{color:#d3122a}.paper h4{font-size:92px;font-weight:400;line-height:109px}.paper small{display:block;white-space:nowrap;font-size:48px;line-height:56px;color:#68727f}.ring{position:absolute;right:20px;top:150px;width:440px;height:140px}`;
 
 const js = `
 const ease = (p) => 1 - Math.pow(1 - p, 3);
@@ -259,6 +268,8 @@ window.seek = async (t) => {
     if (roll) roll.style.top = Math.min(0, (+roll.dataset.h || 1000) - bottom) + 'px';
     s.querySelectorAll('.one').forEach((e) => { e.style.visibility = t - from < +e.dataset.t ? 'inherit' : 'hidden'; });
     s.querySelectorAll('.cap,.memo').forEach((e) => { e.style.display = t - from >= +e.dataset.t - 1e-6 && t - from < +e.dataset.end - 1e-6 ? 'block' : 'none'; });
+    const zo = s.querySelector('.zoomer');
+    if (zo) { const d = t - from; zo.style.transform = 'scale(' + (1.02 + 0.3 * (1 - ease(Math.min(1, d / 0.18))) + 0.07 * d) + ')'; }
     const cam = s.querySelector('.cam');
     if (cam) { let z = 1; for (const [a, b] of JSON.parse(cam.dataset.cam)) if (a <= t - from + 1e-6) z = b; cam.style.transform = z === 1 ? '' : 'scale(' + z + ')'; }
   });
@@ -310,6 +321,11 @@ for (let i = 0; i < frames; i += N) {
   for (const b of shots) if (b && !ff.stdin.write(b)) await once(ff.stdin, 'drain');
 }
 ff.stdin.end();
+if (v.scenes[0].type === 'shot') {
+  const c = path.join(OUT, 'cover'); fs.mkdirSync(c, { recursive: true });
+  await pages[0].evaluate((t) => window.seek(t), 0.75);
+  await pages[0].screenshot({ path: path.join(c, `${v.name}.jpg`), type: 'jpeg', quality: 92 });
+}
 const [code] = await done;
 await browser.close();
 for (const e of ['wav', 'html']) fs.rmSync(`${tmp}.${e}`, { force: true });

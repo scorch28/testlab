@@ -48,3 +48,18 @@ ${arm('M150 860q-40-90 10-150', '#9aa3ad')}${hand(160, 700)}<path d="M160 690v-6
 <path d="M640 890l-20-120h150l-20 120z" ${F('#e0262b')}/><path d="M610 768h170" ${L} stroke-width="16"/><path d="M660 750q-14-50 10-70M700 750q-14-50 10-70M740 750q-14-50 10-70" stroke="#f5c542" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M600 620l70 130M640 600l50 150" ${L} stroke-width="9"/>
 <path d="M880 960h70M110 970h60" stroke="#ffe14d" stroke-width="30" stroke-linecap="round"/><circle cx="270" cy="1080" r="96" ${F('#1b1b22')}/><circle cx="270" cy="1080" r="40" ${F('#c9ced6')}/><circle cx="810" cy="1080" r="96" ${F('#1b1b22')}/><circle cx="810" cy="1080" r="40" ${F('#c9ced6')}/>`,
 };
+
+// Opening shots: a face that fills the screen with comic speed lines around it. 1080 x 1920.
+const lines = (c, n, cx, cy, rx, ry) => { let s = 5, o = ''; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < n; i++) { const a = (i + r() * 0.8) / n * Math.PI * 2, w = 0.012 + r() * 0.03, k = 1 + r() * 0.45; o += `M${cx + Math.cos(a) * rx * k} ${cy + Math.sin(a) * ry * k}L${cx + Math.cos(a - w) * 1700} ${cy + Math.sin(a - w) * 1700}L${cx + Math.cos(a + w) * 1700} ${cy + Math.sin(a + w) * 1700}z`; } return `<path d="${o}" fill="${c}"/>`; };
+const sweat = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-60q-46 70 0 84t0-84" fill="#58c7ff" stroke="#15151a" stroke-width="9"/>`;
+export const shot = {
+  chicken: `${lines('#15151a', 64, 540, 1060, 560, 660)}${husband('scream', 500, 1130, 3.3, 'data-shake="5"')}${sweat(150, 830, 1.5)}${sweat(930, 1290, 1.2)}
+<g data-move="250 -560 250 120 0 1.3"><g transform="translate(470 1210) rotate(28) scale(1.4)">${drum}</g></g>`,
+  contract: `${lines('#e0262b', 64, 540, 1080, 560, 660)}${husband('scream', 560, 1060, 3.1, 'data-shake="5"')}${sweat(120, 900, 1.5)}${sweat(985, 860, 1.5)}${sweat(960, 1180, 1)}
+<g transform="translate(0 -120)"><g data-shake="12"><g transform="rotate(-7 540 1600)"><path d="M130 1470h820v520H130z" ${F('#fff')}/><path d="M190 1700h380M190 1760h320" ${L}/><text x="180" y="1620" font-size="120" font-weight="900" fill="#15151a" font-family="P">이자 <tspan fill="#e0262b">880만원</tspan></text></g>
+<g transform="translate(830 1800) rotate(32)"><path d="M-26-250h52v230l-26 56-26-56z" ${F('#2c5bd8')}/><path d="M-26-20h52" ${L}/></g>${at(880, 1710, 2.1, `<circle r="38" ${F(SKIN)}/><path d="M-34-4h40M-32 14h36" ${L} stroke-width="7"/>`)}</g></g>`,
+  noodles: `${lines('#26365f', 46, 540, 1080, 600, 700)}${husband('sad', 540, 1030, 3.2, 'data-shake="2"')}
+<path d="M470 1300q-30 90 0 190t-10 130M520 1290q-20 110 10 200t-10 130M570 1290q30 100 0 200t20 130M620 1300q20 90-10 190t20 130" stroke="#15151a" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M470 1300q-30 90 0 190t-10 130M520 1290q-20 110 10 200t-10 130M570 1290q30 100 0 200t20 130M620 1300q20 90-10 190t20 130" stroke="#ffd35a" stroke-width="18" fill="none" stroke-linecap="round"/>
+<path d="M260 1580h580l-70 420H330z" ${F('#e0262b')}/><path d="M236 1580h628" ${L} stroke-width="44"/><path d="M236 1580h628" stroke="#fff" stroke-width="24" stroke-linecap="round"/><text x="550" y="1780" text-anchor="middle" font-size="130" font-weight="900" fill="#fff" font-family="P">컵라면</text>
+<path d="M700 1180L560 1560M790 1210L610 1560" stroke="#15151a" stroke-width="30" stroke-linecap="round"/><path d="M700 1180L560 1560M790 1210L610 1560" stroke="#c98d5a" stroke-width="14" stroke-linecap="round"/>`,
+};
