@@ -22,6 +22,12 @@
   },
   "reels": [
     {
+      "cover": "car-loan",
+      "slug": "car-loan",
+      "hook": "할부 이자만 880?? 호구냐 진짜 ㅋㅋㅋ",
+      "btn": "내 할부 진짜 금리 계산하기"
+    },
+    {
       "cover": "car-tax",
       "slug": "car-tax-2027",
       "hook": "자동차세로 치킨값 날린 인간 ㅋㅋㅋ",
