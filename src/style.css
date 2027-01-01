@@ -132,3 +132,8 @@ html[lang=th] body{word-break:normal}
 .row b{flex:none}
 .cards.three{grid-template-columns:repeat(3,1fr)}
 #tool>.bar{margin-top:22px}
+.tw{overflow-x:auto;margin-top:12px;border:1px solid #e6e6ea;border-radius:12px}
+.tw table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+.tw th,.tw td{padding:10px;text-align:left;border-bottom:1px solid #eee;min-width:84px;word-break:keep-all}
+.tw td{white-space:nowrap}.tw thead th{background:var(--bg,#f6f6f8);font-weight:700}.tw tbody th{font-weight:700;min-width:104px}.tw tbody tr:last-child>*{border-bottom:0}
+.read .tn,.read .upd{font-size:13px;color:#666}

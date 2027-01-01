@@ -156,8 +156,10 @@ ${scripts}
 // ---------- shared blocks ----------
 const citeLine = (c, lang) => `<p class="cite"><a href="#src">※ ${esc(c.text[lang].cite)}</a></p>`;
 const sourceBox = (c, lang) => `<div class="src" id="src"><b>${UI[lang].src}</b><p>${esc(c.text[lang].basis)}</p>${(c.text[lang].sources || c.sources).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div>`;
-const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
-${sourceBox(c, lang)}</div>`;
+// Answers written out as plain HTML: a calculator that only answers after a tap is empty to search engines and AI assistants.
+const table = (t) => `<div class="tw"><table><thead><tr>${t.head.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => i ? `<td>${esc(x).replace(' · ', '<br>')}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="tn">${esc(t.note)}</p>` : ''}`;
+const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}${g.table ? table(g.table) : ''}`).join('')}
+${c.updated ? `<p class="upd">마지막으로 고친 날: <time datetime="${c.updated}">${c.updated.replace(/-0?/g, '.')}</time></p>` : ''}${sourceBox(c, lang)}</div>`;
 function othersList(slug, lang) {
   const list = contents.filter((o) => o.slug !== slug && o.text[lang]);
   const at = contents.findIndex((o) => o.slug === slug);
@@ -351,8 +353,8 @@ function toolPage(c, lang) {
   const app = fs.readFileSync(path.join(ROOT, 'tools', c.slug, 'app.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
   write(`${pre(lang)}${rel}index.html`, page({
     lang, langs: c.langs, rel,
-    title: `${x.title} | ${site.langs[lang].name}`,
-    desc: x.desc,
+    title: `${x.seoTitle || x.title} | ${site.langs[lang].name}`,
+    desc: x.seoDesc || x.desc,
     image: abs(lang, `${rel}img/cover-og.png`),
     color: c.color, bg: c.bg,
     body: `<div class="card">
@@ -368,7 +370,8 @@ ${citeLine(c, lang)}
 </div>
 ${othersList(c.slug, lang)}
 </div>
-${readCard(c, lang)}`,
+${readCard(c, lang)}
+${c.updated ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'WebApplication', name: x.title, description: x.seoDesc || x.desc, url: abs(lang, rel), inLanguage: lang, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, datePublished: c.published, dateModified: c.updated, publisher: { '@type': 'Organization', name: site.langs[lang].name, url: abs(lang, '') } })}</script>` : ''}`,
     scripts: `<script>window.TOOL=${json({ lang, t: x.t, data: { holidays: x.holidays || c.holidays, workdays: x.workdays, regions: x.regions } })};window.SHARE=${json({ url: abs(lang, rel), title: x.title, text: x.desc, copied: u.copied })}</script>
 <script>${inline('tool.js')}</script>
 <script>${app}</script>
@@ -491,7 +494,7 @@ for (const f of ['style.css', 'lang.js']) fs.copyFileSync(path.join(ROOT, 'src',
 write('.nojekyll', '');
 // GitHub Pages reads the custom domain from this file.
 if (!host.includes('/') && !host.endsWith('github.io')) write('CNAME', `${host}\n`);
-const urls = [];
+const urls = [], edited = {};
 for (const lang of LANGS) {
   hub(lang);
   urls.push(abs(lang, ''));
@@ -500,13 +503,13 @@ for (const lang of LANGS) {
     urls.push(abs(lang, `${t.slug}/`));
     for (const key of t.order) { resultPage(t, lang, key); urls.push(abs(lang, `${t.slug}/r/${key}/`)); }
   }
-  for (const c of tools.filter((x) => x.text[lang])) { (c.game ? gamePage : toolPage)(c, lang); urls.push(abs(lang, `${c.slug}/`)); }
+  for (const c of tools.filter((x) => x.text[lang])) { (c.game ? gamePage : toolPage)(c, lang); urls.push(abs(lang, `${c.slug}/`)); if (c.updated) edited[abs(lang, `${c.slug}/`)] = c.updated; }
   for (const p of PAGES) { docPage(p, lang); urls.push(abs(lang, `${p}/`)); }
 }
 goPage();
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}
+${urls.map((u) => `<url><loc>${u}</loc>${edited[u] ? `<lastmod>${edited[u]}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 // a hidden trial page: not linked, not in the sitemap, noindex
