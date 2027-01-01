@@ -8,9 +8,11 @@ const mouths = {
   scream: `<ellipse cx="0" cy="66" rx="42" ry="52" ${F('#7a1420')}/><path d="M-24 96q24-18 48 0" fill="#ff7b86"/>`,
   grin: `<path d="M-62 38q62 26 124 0q-8 66-62 66t-62-66z" ${F('#fff')}/><path d="M-52 66h104M-22 46v52M22 46v52" ${L} stroke-width="6"/>`,
   sad: `<path d="M-40 82q40-44 80 0" ${L}/>`,
+  soul: `<path d="M-34 62q17-26 34-4t34-4q14 40-8 52t-46-4-14-40z" ${F('#7a1420')}/>`,
 };
 export function husband(mood, x, y, s, extra) {
-  const eyes = mood === 'scream' ? `<circle cx="-46" cy="-22" r="30" ${F('#fff')}/><circle cx="46" cy="-22" r="30" ${F('#fff')}/><circle cx="-46" cy="-20" r="8"/><circle cx="46" cy="-20" r="8"/>`
+  const eyes = mood === 'soul' ? `<circle cx="-48" cy="-14" r="34" ${F('#fff')}/><circle cx="48" cy="-14" r="34" ${F('#fff')}/><path d="M-84-62l44-10M84-62l-44-10" ${L}/>`
+    : mood === 'scream' ? `<circle cx="-46" cy="-22" r="30" ${F('#fff')}/><circle cx="46" cy="-22" r="30" ${F('#fff')}/><circle cx="-46" cy="-20" r="8"/><circle cx="46" cy="-20" r="8"/>`
     : mood === 'grin' ? `<path d="M-74-8q26-40 52 0M22-8q26-40 52 0" ${L}/>`
       : `<circle cx="-44" cy="-8" r="11"/><circle cx="44" cy="-8" r="11"/><path d="M-72-52l46-16M72-52l-46-16" ${L}/><path d="M-50 18q-20 40 0 48t0-48M50 18q-20 40 0 48t0-48" fill="#58b7ff" stroke="#15151a" stroke-width="6"/>`;
   return at(x, y, s, `<path d="M-128-10a128 134 0 1 0 256 0a128 134 0 1 0-256 0z" ${F(SKIN)}/>
@@ -62,4 +64,10 @@ export const shot = {
 <path d="M470 1300q-30 90 0 190t-10 130M520 1290q-20 110 10 200t-10 130M570 1290q30 100 0 200t20 130M620 1300q20 90-10 190t20 130" stroke="#15151a" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M470 1300q-30 90 0 190t-10 130M520 1290q-20 110 10 200t-10 130M570 1290q30 100 0 200t20 130M620 1300q20 90-10 190t20 130" stroke="#ffd35a" stroke-width="18" fill="none" stroke-linecap="round"/>
 <path d="M260 1580h580l-70 420H330z" ${F('#e0262b')}/><path d="M236 1580h628" ${L} stroke-width="44"/><path d="M236 1580h628" stroke="#fff" stroke-width="24" stroke-linecap="round"/><text x="550" y="1780" text-anchor="middle" font-size="130" font-weight="900" fill="#fff" font-family="P">컵라면</text>
 <path d="M700 1180L560 1560M790 1210L610 1560" stroke="#15151a" stroke-width="30" stroke-linecap="round"/><path d="M700 1180L560 1560M790 1210L610 1560" stroke="#c98d5a" stroke-width="14" stroke-linecap="round"/>`,
+  // 4: his soul leaves while the phone eats his money
+  phonebill: `${lines('#3b1d6e', 60, 540, 1080, 570, 670)}${husband('soul', 540, 1040, 3.1, 'data-shake="3"')}
+<g data-move="0 60 60 -90 0 1.4"><path d="M640 1290q120-10 150-130 10-150 120-150t112 130q0 120-96 150-130 50-270 40z" ${F('#fff')}/><circle cx="880" cy="1120" r="11"/><circle cx="946" cy="1120" r="11"/><path d="M892 1162q20-20 42 0" ${L} stroke-width="8"/></g>
+<g data-shake="9"><g transform="rotate(-5 500 1640)"><rect x="210" y="1420" width="580" height="620" rx="64" ${F('#22242e')}/><rect x="244" y="1456" width="512" height="560" rx="36" ${F('#ffe14d')}/>
+<path d="M330 1500l100 44M670 1500l-100 44" ${L} stroke-width="16"/><circle cx="395" cy="1570" r="20"/><circle cx="605" cy="1570" r="20"/><path d="M290 1630h420q-6 200-210 200t-210-200z" ${F('#7a1420')}/><path d="M300 1632l50 54 50-54 50 54 50-54 50 54 50-54 50 54 50-54z" ${F('#fff')} stroke-width="8"/></g></g>
+${[[0, -12], [0.45, 9], [0.9, -6]].map(([t, a]) => `<g data-move="0 -420 0 130 ${t} ${t + 0.5}"><g transform="translate(490 1560) rotate(${a})"><rect x="-130" y="-62" width="260" height="124" rx="10" ${F('#7fd18b')}/><text y="24" text-anchor="middle" font-size="66" font-weight="900" fill="#15151a" font-family="P">만원</text></g></g>`).join('')}`,
 };

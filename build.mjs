@@ -102,7 +102,12 @@ const ads = site.adsense ? `<meta name="google-adsense-account" content="ca-${si
 
 // ---------- page shell ----------
 // rel: path under the language root ("", "slug/", "slug/r/key/"); langs: languages this page exists in.
+// Only these languages are offered to search engines and carry ads. The other translations and every quiz result page
+// still work for people, but they are short or unreviewed, and hundreds of them made the site look like thin content.
+const OPEN_LANGS = ['ko', 'en'];
+const shown = (lang, rel) => OPEN_LANGS.includes(lang) && !/\/r\//.test(rel);
 function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg, plain, head = '', bodyClass, before = '' }) {
+  plain = plain || !shown(lang, rel);
   const s = site.langs[lang];
   const u = UI[lang];
   const alt = Object.fromEntries(langs.map((l) => [l, href(l, rel)]));
@@ -120,8 +125,8 @@ function page({ lang, langs, rel, title, desc, image, body, scripts = '', color,
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(lang, rel)}">
-${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, rel)}">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${abs(xdef, rel)}">
+${plain ? '' : `${langs.filter((l) => shown(l, rel)).map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, rel)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${abs(xdef, rel)}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(s.name)}">
 <meta property="og:locale" content="${lang}">
@@ -142,6 +147,7 @@ ${head}
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 ${before}<div class="wrap">
 <div class="top"><a class="home" href="${href(lang, '')}">${esc(s.name)}</a><span>${esc(s.tagline)}</span></div>
+${plain ? '' : menu(lang)}
 ${body}
 ${switcher}
 <footer>${u.footer}<br>${PAGES.map((p) => `<a href="${href(lang, `${p}/`)}">${u[p]}</a>`).join('')}<br>© ${esc(s.name)}</footer>
@@ -167,21 +173,36 @@ function othersList(slug, lang) {
   return next.length ? `<h2>${UI[lang].others}</h2><div class="all">${next.map((o) => `<a href="${href(lang, `${o.slug}/`)}"><span>${o.emoji}</span>${esc(o.text[lang].title)}</a>`).join('')}</div>` : '';
 }
 
+// The menu on every page and the sections of the home page. Written for the languages offered to search engines.
+const GROUPS = [
+  ['money', { ko: '돈 계산', en: 'Money' }, ['car-tax-2027', 'car-loan', 'car-salary', 'money-rank']],
+  ['days', { ko: '날짜·습관', en: 'Dates' }, ['leave-2027', 'habit-date', 'newyear-plan']],
+  ['health', { ko: '건강·러닝', en: 'Health' }, ['who-exercise', 'run-check', 'run-style', 'chronotype']],
+  ['travel', { ko: '여행', en: 'Travel' }, contents.filter((c) => c.slug.startsWith('travel-')).map((c) => c.slug)],
+  ['fun', { ko: '재미', en: 'Fun' }, ['chat-style', 'boss-game']],
+];
+const groups = (lang) => GROUPS.map(([id, name, slugs]) => [id, name[lang], slugs.map((x) => contents.find((c) => c.slug === x)).filter((c) => c && c.text[lang])]).filter((g) => g[1] && g[2].length);
+function menu(lang) { const g = groups(lang); return g.length ? `<nav class="menu">${g.map(([id, name]) => `<a href="${href(lang, '')}#${id}">${esc(name)}</a>`).join('')}</nav>` : ''; }
+
 // ---------- hub ----------
 function hub(lang) {
   const s = site.langs[lang];
   const u = UI[lang];
   const mine = contents.filter((t) => t.text[lang]);
-  const items = mine.map((t) => `<a href="${href(lang, `${t.slug}/`)}">
+  const item = (t) => `<a href="${href(lang, `${t.slug}/`)}">
 <div class="e" style="background:${t.bg}">${t.emoji}</div>
-<div><b>${esc(t.text[lang].title)}</b><p>${esc(t.text[lang].desc)}</p><small>※ ${esc(t.text[lang].cite)}</small></div></a>`).join('\n');
+<div><b>${esc(t.text[lang].title)}</b><p>${esc(t.text[lang].desc)}</p><small>※ ${esc(t.text[lang].cite)}</small></div></a>`;
+  const g = groups(lang);
+  const lost = g.length ? mine.filter((t) => !g.some((x) => x[2].includes(t))) : [];
+  if (lost.length) throw new Error(`[GROUPS] not in any section: ${lost.map((t) => t.slug)}`);
+  const list = (a) => `<div class="list">${a.map(item).join('\n')}</div>`;
   write(`${pre(lang)}index.html`, page({
     lang, langs: LANGS, rel: '',
     title: `${s.name} | ${s.tagline}`,
     desc: `${fill(u.hubDesc, { name: s.name })} ${mine.map((t) => t.text[lang].title).join(', ')}`,
     image: `${origin}${base}/assets/og-${lang}.png`,
     body: `<div class="hero"><h1>${u.hero}</h1><p>${esc(s.tagline)}</p></div>
-<div class="list">${items}</div>`,
+${g.length ? g.map(([id, name, a]) => `<h2 id="${id}">${esc(name)}</h2>${list(a)}`).join('\n') : list(mine)}`,
   }));
 }
 
@@ -509,7 +530,7 @@ for (const lang of LANGS) {
 goPage();
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `<url><loc>${u}</loc>${edited[u] ? `<lastmod>${edited[u]}</lastmod>` : ''}</url>`).join('\n')}
+${urls.filter((u) => LANGS.some((l) => OPEN_LANGS.includes(l) && u.startsWith(abs(l, '')) && !LANGS.some((m) => m !== l && abs(m, '').length > abs(l, '').length && u.startsWith(abs(m, '')))) && !/\/r\//.test(u)).map((u) => `<url><loc>${u}</loc>${edited[u] ? `<lastmod>${edited[u]}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 // a hidden trial page: not linked, not in the sitemap, noindex

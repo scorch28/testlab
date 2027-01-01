@@ -137,3 +137,5 @@ html[lang=th] body{word-break:normal}
 .tw th,.tw td{padding:10px;text-align:left;border-bottom:1px solid #eee;min-width:84px;word-break:keep-all}
 .tw td{white-space:nowrap}.tw thead th{background:var(--bg,#f6f6f8);font-weight:700}.tw tbody th{font-weight:700;min-width:104px}.tw tbody tr:last-child>*{border-bottom:0}
 .read .tn,.read .upd{font-size:13px;color:#666}
+.menu{display:flex;gap:6px;overflow-x:auto;margin:-8px 0 16px;padding-bottom:4px}
+.menu a{flex:none;padding:10px 14px;border-radius:99px;background:#fff;color:inherit;text-decoration:none;font-size:14px;font-weight:700}
