@@ -102,17 +102,17 @@ const ads = site.adsense ? `<meta name="google-adsense-account" content="ca-${si
 
 // ---------- page shell ----------
 // rel: path under the language root ("", "slug/", "slug/r/key/"); langs: languages this page exists in.
-// Only these languages are offered to search engines and carry ads. The other translations and every quiz result page
-// still work for people, but they are short or unreviewed, and hundreds of them made the site look like thin content.
-const OPEN_LANGS = ['ko', 'en'];
-const shown = (lang, rel) => OPEN_LANGS.includes(lang) && !/\/r\//.test(rel);
+// Search engines and ads get one clear subject: money pages in Korean, with real text on each of them. Quizzes, games, result
+// pages and translations still work for people who have the link, but they are short, and together they read as thin content.
+const OPEN = ['car-tax-2027', 'car-loan', 'car-salary', 'money-rank', 'leave-2027', 'about', 'privacy', 'contact'];
+const shown = (lang, rel) => lang === DEF && (rel === '' || rel.startsWith('read/') || OPEN.includes(rel.replace(/\/$/, '')));
 function page({ lang, langs, rel, title, desc, image, body, scripts = '', color, bg, plain, head = '', bodyClass, before = '' }) {
   plain = plain || !shown(lang, rel);
   const s = site.langs[lang];
   const u = UI[lang];
   const alt = Object.fromEntries(langs.map((l) => [l, href(l, rel)]));
   const xdef = langs.includes(site.fallbackLang) ? site.fallbackLang : DEF;
-  const switcher = langs.length > 1
+  const switcher = plain && langs.length > 1
     ? `<div class="langs">${langs.map((l) => `<a href="${alt[l]}" data-lang="${l}" hreflang="${l}"${l === lang ? ' class="on"' : ''}>${esc(site.langs[l].label)}</a>`).join('')}</div>`
     : '';
   return `<!doctype html>
@@ -177,6 +177,7 @@ function othersList(slug, lang) {
 // articles/<slug>.json: long Korean pieces built on our own calculations. `tool` is the calculator behind the numbers.
 const articles = fs.existsSync(path.join(ROOT, 'articles')) ? fs.readdirSync(path.join(ROOT, 'articles')).filter((f) => f.endsWith('.json')).map((f) => readJson('articles', f)).sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug)) : [];
 const day = (d) => d.replace(/-0?/g, '.');
+const bars = (b) => { const top = Math.max(...b.rows.map((r) => r[1])); return `<figure class="bars"><figcaption>${esc(b.title)}</figcaption>${b.rows.map(([n, v]) => `<div><span>${esc(n)}</span><i style="width:${Math.round(v / top * 100)}%"></i><b>${v.toLocaleString('ko-KR')}${esc(b.unit)}</b></div>`).join('')}</figure>`; };
 function articlePage(a) {
   const rel = `read/${a.slug}/`, c = contents.find((x) => x.slug === a.tool), name = site.langs[DEF].name, rest = articles.filter((x) => x !== a).slice(0, 4);
   if (!c || !a.sources.length || a.sections.length < 3) throw new Error(`[articles/${a.slug}] needs a tool, sources and at least three sections`);
@@ -186,7 +187,7 @@ function articlePage(a) {
     body: `<article class="card read doc"><h1>${esc(a.title)}</h1>
 <p class="upd">글: <a href="${href(DEF, 'about/')}">${esc(name)}</a> · 쓴 날 <time datetime="${a.published}">${day(a.published)}</time>${a.updated !== a.published ? ` · 고친 날 <time datetime="${a.updated}">${day(a.updated)}</time>` : ''}</p>
 <p><b>${esc(a.lead)}</b></p>
-${a.sections.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((x) => `<p>${esc(x)}</p>`).join('')}${g.table ? table(g.table) : ''}`).join('\n')}
+${a.sections.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((x) => `<p>${esc(x)}</p>`).join('')}${g.bars ? bars(g.bars) : ''}${g.table ? table(g.table) : ''}`).join('\n')}
 <h2>내 경우는 얼마일까요?</h2><div class="all"><a href="${href(DEF, `${c.slug}/`)}"><span>${c.emoji}</span>${esc(c.text[DEF].title)}</a></div>
 <div class="src" id="src"><b>${UI[DEF].src}</b><p>숫자는 아래 자료의 계산식으로 짠박스가 직접 계산했습니다. 글과 계산 코드를 만들 때 AI 도구의 도움을 받았습니다. 틀린 곳을 찾으면 문의로 알려주세요. 확인하고 고치겠습니다.</p>${a.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}</div>
 ${rest.length ? `<h2>다른 글</h2><div class="all">${rest.map((x) => `<a href="${href(DEF, `read/${x.slug}/`)}"><span>${x.emoji}</span>${esc(x.title)}</a>`).join('')}</div>` : ''}</article>
@@ -195,15 +196,13 @@ ${rest.length ? `<h2>다른 글</h2><div class="all">${rest.map((x) => `<a href=
   return abs(DEF, rel);
 }
 
-// The menu on every page and the sections of the home page. Written for the languages offered to search engines.
+// The menu on every page and the sections of the home page (Korean only).
 const GROUPS = [
-  ['money', { ko: '돈 계산', en: 'Money' }, ['car-tax-2027', 'car-loan', 'car-salary', 'money-rank']],
-  ['days', { ko: '날짜·습관', en: 'Dates' }, ['leave-2027', 'habit-date', 'newyear-plan']],
-  ['health', { ko: '건강·러닝', en: 'Health' }, ['who-exercise', 'run-check', 'run-style', 'chronotype']],
-  ['travel', { ko: '여행', en: 'Travel' }, contents.filter((c) => c.slug.startsWith('travel-')).map((c) => c.slug)],
-  ['fun', { ko: '재미', en: 'Fun' }, ['chat-style', 'boss-game']],
+  ['money', '돈 계산', OPEN.slice(0, 4)],
+  ['days', '쉬는 날 계산', ['leave-2027']],
+  ['fun', '재미 테스트', contents.map((c) => c.slug).filter((x) => !OPEN.includes(x))],
 ];
-const groups = (lang) => GROUPS.map(([id, name, slugs]) => [id, name[lang], slugs.map((x) => contents.find((c) => c.slug === x)).filter((c) => c && c.text[lang])]).filter((g) => g[1] && g[2].length);
+const groups = (lang) => lang === DEF ? GROUPS.map(([id, name, slugs]) => [id, name, slugs.map((x) => contents.find((c) => c.slug === x)).filter(Boolean)]) : [];
 function menu(lang) { const g = groups(lang); return g.length ? `<nav class="menu">${lang === DEF && articles.length ? `<a href="${href(lang, '')}#read">읽을거리</a>` : ''}${g.map(([id, name]) => `<a href="${href(lang, '')}#${id}">${esc(name)}</a>`).join('')}</nav>` : ''; }
 
 // ---------- hub ----------
@@ -556,12 +555,14 @@ for (const a of articles) { const u = articlePage(a); urls.push(u); edited[u] = 
 goPage();
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.filter((u) => LANGS.some((l) => OPEN_LANGS.includes(l) && u.startsWith(abs(l, '')) && !LANGS.some((m) => m !== l && abs(m, '').length > abs(l, '').length && u.startsWith(abs(m, '')))) && !/\/r\//.test(u)).map((u) => `<url><loc>${u}</loc>${edited[u] ? `<lastmod>${edited[u]}</lastmod>` : ''}</url>`).join('\n')}
+${urls.filter((u) => u.startsWith(abs(DEF, '')) && shown(DEF, u.slice(abs(DEF, '').length))).map((u) => `<url><loc>${u}</loc>${edited[u] ? `<lastmod>${edited[u]}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 // a hidden trial page: not linked, not in the sitemap, noindex
 fs.mkdirSync(path.join(OUT, 'trip-map'), { recursive: true });
 for (const f of ['index.html', 'mapdata.js', 'mp4-muxer.js', 'mp4-muxer.LICENSE.txt', 'engine.js', 'photos.js']) fs.copyFileSync(path.join(ROOT, 'proto/trip-map', f), path.join(OUT, 'trip-map', f));
+write('404.html', page({ lang: DEF, langs: [DEF], rel: '404.html', plain: true, title: `없는 페이지 | ${site.langs[DEF].name}`, desc: '주소가 바뀌었거나 없는 페이지입니다.', image: `${origin}${base}/assets/og-${DEF}.png`,
+  body: `<div class="card read doc"><h1>없는 페이지예요</h1><p>주소가 바뀌었거나 잘못 적힌 것 같아요.</p><div class="all"><a href="${href(DEF, '')}"><span>🏠</span>처음으로 가기</a></div></div>` }));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 if (withImages) await images();
 console.log(`built ${tests.length} quiz(zes) and ${tools.length} calculator(s) in ${LANGS.length} language(s), ${urls.length} pages${withImages ? ', images rendered' : ''}`);
