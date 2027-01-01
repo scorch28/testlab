@@ -22,6 +22,12 @@
   },
   "reels": [
     {
+      "cover": "car-tax",
+      "slug": "car-tax-2027",
+      "hook": "자동차세로 치킨값 날린 인간 ㅋㅋㅋ",
+      "btn": "내 차는 얼마 깎아주는지 보기"
+    },
+    {
       "cover": "pay-middle",
       "slug": "money-rank",
       "hook": "나이별 연봉, 딱 중간은 얼마?",
