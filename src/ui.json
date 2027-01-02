@@ -20,13 +20,14 @@
     "others": "이것도 해보세요",
     "hero": "내 돈,<br>얼마나 새고 있을까요?",
     "hubDesc": "{name}는 자동차세, 할부 이자, 연봉처럼 생활에 드는 돈을 공식 자료로 직접 계산해 보여줍니다.",
-    "footer": "참고용 정보이며 세무, 금융 상담을 대신하지 않습니다. 테스트는 재미로 봐주세요.",
+    "footer": "참고용 정보이며 세무, 금융 상담을 대신하지 않습니다.",
     "shareTitle": "{test} 결과: {name}",
     "shareText": "나는 \"{name}\" {emoji} {tagline}. 너는?",
     "src": "📚 이 콘텐츠의 근거",
     "about": "소개",
     "privacy": "개인정보처리방침",
-    "contact": "문의"
+    "contact": "문의",
+    "footerFun": "재미와 참고를 위한 콘텐츠이며 전문적인 진단이 아닙니다."
   },
   "en": {
     "start": "Start the quiz",

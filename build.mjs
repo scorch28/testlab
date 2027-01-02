@@ -18,7 +18,8 @@ const onlyNew = process.argv.includes('--new-img');
 // Small scripts are inlined so a tap never lands before its handler has loaded.
 const inline = (f) => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8').replace(/<\/script/gi, '<\\/script');
 
-const LANGS = Object.keys(site.langs);
+// Languages in site.build are published. The texts of the other languages stay in the source folders.
+const LANGS = site.build;
 const DEF = site.defaultLang;
 const origin = new URL(site.url).origin;
 const base = new URL(site.url).pathname.replace(/\/$/, ''); // "" on a root domain, "/testlab" on a project site
@@ -150,7 +151,7 @@ ${before}<div class="wrap">
 ${plain ? '' : menu(lang)}
 ${body}
 ${switcher}
-<footer>${u.footer}<br>${PAGES.map((p) => `<a href="${href(lang, `${p}/`)}">${u[p]}</a>`).join('')}<br>© ${esc(s.name)}</footer>
+<footer>${shown(lang, rel) ? u.footer : u.footerFun || u.footer}<br>${PAGES.map((p) => `<a href="${href(lang, `${p}/`)}">${u[p]}</a>`).join('')}<br>© ${esc(s.name)}</footer>
 </div>
 <div class="toast" id="toast"></div>
 ${scripts}
@@ -167,7 +168,8 @@ const table = (t) => `<div class="tw"><table><thead><tr>${t.head.map((x) => `<th
 const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}${g.table ? table(g.table) : ''}`).join('')}
 ${lang === DEF ? articles.filter((x) => x.tool === c.slug).map((x) => `<div class="all"><a href="${href(DEF, `read/${x.slug}/`)}"><span>${x.emoji}</span>${esc(x.title)}</a></div>`).join('') : ''}${c.updated ? `<p class="upd">마지막으로 고친 날: <time datetime="${c.updated}">${c.updated.replace(/-0?/g, '.')}</time></p>` : ''}${sourceBox(c, lang)}</div>`;
 function othersList(slug, lang) {
-  const list = contents.filter((o) => o.slug !== slug && o.text[lang]);
+  // Money pages lead only to money pages; quizzes only to quizzes.
+  const list = contents.filter((o) => o.slug !== slug && o.text[lang] && OPEN.includes(o.slug) === OPEN.includes(slug));
   const at = contents.findIndex((o) => o.slug === slug);
   const next = [...list.filter((o) => contents.indexOf(o) > at), ...list.filter((o) => contents.indexOf(o) < at)].slice(0, 3);
   return next.length ? `<h2>${UI[lang].others}</h2><div class="all">${next.map((o) => `<a href="${href(lang, `${o.slug}/`)}"><span>${o.emoji}</span>${esc(o.text[lang].title)}</a>`).join('')}</div>` : '';
@@ -200,7 +202,6 @@ ${rest.length ? `<h2>다른 글</h2><div class="all">${rest.map((x) => `<a href=
 const GROUPS = [
   ['money', '돈 계산', OPEN.slice(0, 4)],
   ['days', '쉬는 날 계산', ['leave-2027']],
-  ['fun', '재미 테스트', contents.map((c) => c.slug).filter((x) => !OPEN.includes(x))],
 ];
 const groups = (lang) => lang === DEF ? GROUPS.map(([id, name, slugs]) => [id, name, slugs.map((x) => contents.find((c) => c.slug === x)).filter(Boolean)]) : [];
 function menu(lang) { const g = groups(lang); return g.length ? `<nav class="menu">${lang === DEF && articles.length ? `<a href="${href(lang, '')}#read">읽을거리</a>` : ''}${g.map(([id, name]) => `<a href="${href(lang, '')}#${id}">${esc(name)}</a>`).join('')}</nav>` : ''; }
@@ -209,7 +210,7 @@ function menu(lang) { const g = groups(lang); return g.length ? `<nav class="men
 function hub(lang) {
   const s = site.langs[lang];
   const u = UI[lang];
-  const mine = contents.filter((t) => t.text[lang]);
+  const mine = contents.filter((t) => t.text[lang] && OPEN.includes(t.slug));
   const item = (t) => `<a href="${href(lang, `${t.slug}/`)}">
 <div class="e" style="background:${t.bg}">${t.emoji}</div>
 <div><b>${esc(t.text[lang].title)}</b><p>${esc(t.text[lang].desc)}</p><small>※ ${esc(t.text[lang].cite)}</small></div></a>`;
