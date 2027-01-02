@@ -55,8 +55,10 @@ const load = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true
     return { ...meta, dir, text, langs: LANGS.filter((l) => text[l]) };
   });
 const byRank = (a, b) => a.rank - b.rank;
-const tests = load('tests').sort(byRank);
-const tools = load('tools').sort(byRank);
+// Only the slugs in site.publish go out. The quizzes, the game and the map stay in the source folders.
+const live = (c) => site.publish.includes(c.slug);
+const tests = load('tests').filter(live).sort(byRank);
+const tools = load('tools').filter(live).sort(byRank);
 const contents = [...tests, ...tools].sort(byRank);
 const PAGES = ['about', 'privacy', ...(site.contact ? ['contact'] : [])];
 
@@ -164,7 +166,7 @@ ${scripts}
 const citeLine = (c, lang) => `<p class="cite"><a href="#src">※ ${esc(c.text[lang].cite)}</a></p>`;
 const sourceBox = (c, lang) => `<div class="src" id="src"><b>${UI[lang].src}</b><p>${esc(c.text[lang].basis)}</p>${(c.text[lang].sources || c.sources).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div>`;
 // Answers written out as plain HTML: a calculator that only answers after a tap is empty to search engines and AI assistants.
-const table = (t) => `<div class="tw"><table><thead><tr>${t.head.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => i ? `<td>${esc(x).replace(' · ', '<br>')}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="tn">${esc(t.note)}</p>` : ''}`;
+const table = (t) => `<div class="tw${t.head.length > 3 ? ' many' : ''}"><table><thead><tr>${t.head.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => i ? `<td>${esc(x).replace(' · ', '<br>')}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="tn">${esc(t.note)}</p>` : ''}`;
 const readCard = (c, lang) => `<div class="card read">${c.text[lang].guide.map((g) => `<h2>${esc(g.h)}</h2>${g.p.map((p) => `<p>${esc(p)}</p>`).join('')}${g.table ? table(g.table) : ''}`).join('')}
 ${lang === DEF ? articles.filter((x) => x.tool === c.slug).map((x) => `<div class="all"><a href="${href(DEF, `read/${x.slug}/`)}"><span>${x.emoji}</span>${esc(x.title)}</a></div>`).join('') : ''}${c.updated ? `<p class="upd">마지막으로 고친 날: <time datetime="${c.updated}">${c.updated.replace(/-0?/g, '.')}</time></p>` : ''}${sourceBox(c, lang)}</div>`;
 function othersList(slug, lang) {
@@ -200,8 +202,7 @@ ${rest.length ? `<h2>다른 글</h2><div class="all">${rest.map((x) => `<a href=
 
 // The menu on every page and the sections of the home page (Korean only).
 const GROUPS = [
-  ['money', '돈 계산', OPEN.slice(0, 4)],
-  ['days', '쉬는 날 계산', ['leave-2027']],
+  ['money', '계산기', ['car-tax-2027', 'car-loan', 'car-salary', 'money-rank', 'leave-2027']],
 ];
 const groups = (lang) => lang === DEF ? GROUPS.map(([id, name, slugs]) => [id, name, slugs.map((x) => contents.find((c) => c.slug === x)).filter(Boolean)]) : [];
 function menu(lang) { const g = groups(lang); return g.length ? `<nav class="menu">${lang === DEF && articles.length ? `<a href="${href(lang, '')}#read">읽을거리</a>` : ''}${g.map(([id, name]) => `<a href="${href(lang, '')}#${id}">${esc(name)}</a>`).join('')}</nav>` : ''; }
@@ -221,7 +222,7 @@ function hub(lang) {
   write(`${pre(lang)}index.html`, page({
     lang, langs: LANGS, rel: '',
     title: `${s.name} | ${s.tagline}`,
-    desc: `${fill(u.hubDesc, { name: s.name })} ${mine.map((t) => t.text[lang].title).join(', ')}`,
+    desc: fill(u.hubDesc, { name: s.name }),
     image: `${origin}${base}/assets/og-${lang}.png`,
     body: `<div class="hero"><h1>${u.hero}</h1><p>${esc(s.tagline)}</p></div>
 ${lang === DEF && articles.length ? `<h2 id="read">읽을거리</h2><div class="list">${articles.map((x) => `<a href="${href(lang, `read/${x.slug}/`)}">
@@ -240,7 +241,8 @@ function goPage() {
   for (const c of all) if (!live.numbers[c.slug]) throw new Error(`[reels/live.json] "${c.slug}" needs a number`);
   const nos = Object.values(live.numbers);
   if (new Set(nos).size !== nos.length) throw new Error('[reels/live.json] a number is used twice');
-  for (const v of live.reels) if (!all.some((c) => c.slug === v.slug)) throw new Error(`[reels/live.json] unknown slug "${v.slug}"`);
+  for (const v of live.reels) if (!live.numbers[v.slug]) throw new Error(`[reels/live.json] unknown slug "${v.slug}"`);
+  live.reels = live.reels.filter((v) => all.some((c) => c.slug === v.slug)); // reels of pages that are not published
   all.sort((x, y) => live.numbers[x.slug] - live.numbers[y.slug]);
   const link = (c) => href(DEF, `${c.slug}/`);
   const cover = (v) => {
@@ -256,8 +258,8 @@ function goPage() {
   };
   write('go/index.html', page({
     lang: DEF, langs: [DEF], rel: 'go/', plain: true,
-    title: `영상에서 본 테스트 | ${site.langs[DEF].name}`,
-    desc: '인스타 영상에서 본 그 테스트, 번호만 누르면 바로 시작',
+    title: `영상에서 본 계산기 | ${site.langs[DEF].name}`,
+    desc: '인스타 영상에서 본 그 계산기, 번호만 누르면 바로 시작',
     image: `${origin}${base}/assets/og-${DEF}.png`,
     body: `<div class="hero"><h1>영상에서 몇 번 봤어? 👀</h1><p>번호 누르면 바로 시작 ㄱㄱ</p></div>
 <div class="nums">${all.map((c) => `<a href="${link(c)}" aria-label="${live.numbers[c.slug]}번 ${esc(c.text[DEF].title)}">${live.numbers[c.slug]}</a>`).join('')}</div>
@@ -397,6 +399,7 @@ function toolPage(c, lang) {
   const u = UI[lang];
   const rel = `${c.slug}/`;
   const app = fs.readFileSync(path.join(ROOT, 'tools', c.slug, 'app.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+  const next = othersList(c.slug, lang);
   write(`${pre(lang)}${rel}index.html`, page({
     lang, langs: c.langs, rel,
     title: `${x.seoTitle || x.title} | ${site.langs[lang].name}`,
@@ -414,9 +417,9 @@ ${citeLine(c, lang)}
 <button class="btn" id="share" type="button">${u.share}</button>
 <button class="btn line" id="copy" type="button">${u.copy}</button>
 </div>
-${othersList(c.slug, lang)}
 </div>
 ${readCard(c, lang)}
+${next && `<div class="card read">${next}</div>`}
 ${c.updated ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'WebApplication', name: x.title, description: x.seoDesc || x.desc, url: abs(lang, rel), inLanguage: lang, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, datePublished: c.published, dateModified: c.updated, publisher: { '@type': 'Organization', name: site.langs[lang].name, url: abs(lang, '') } })}</script>` : ''}`,
     scripts: `<script>window.TOOL=${json({ lang, t: x.t, data: { holidays: x.holidays || c.holidays, workdays: x.workdays, regions: x.regions } })};window.SHARE=${json({ url: abs(lang, rel), title: x.title, text: x.desc, copied: u.copied })}</script>
 <script>${inline('tool.js')}</script>
@@ -560,8 +563,8 @@ ${urls.filter((u) => u.startsWith(abs(DEF, '')) && shown(DEF, u.slice(abs(DEF, '
 </urlset>
 `);
 // a hidden trial page: not linked, not in the sitemap, noindex
-fs.mkdirSync(path.join(OUT, 'trip-map'), { recursive: true });
-for (const f of ['index.html', 'mapdata.js', 'mp4-muxer.js', 'mp4-muxer.LICENSE.txt', 'engine.js', 'photos.js']) fs.copyFileSync(path.join(ROOT, 'proto/trip-map', f), path.join(OUT, 'trip-map', f));
+if (site.publish.includes('trip-map')) fs.mkdirSync(path.join(OUT, 'trip-map'), { recursive: true });
+if (site.publish.includes('trip-map')) for (const f of ['index.html', 'mapdata.js', 'mp4-muxer.js', 'mp4-muxer.LICENSE.txt', 'engine.js', 'photos.js']) fs.copyFileSync(path.join(ROOT, 'proto/trip-map', f), path.join(OUT, 'trip-map', f));
 write('404.html', page({ lang: DEF, langs: [DEF], rel: '404.html', plain: true, title: `없는 페이지 | ${site.langs[DEF].name}`, desc: '주소가 바뀌었거나 없는 페이지입니다.', image: `${origin}${base}/assets/og-${DEF}.png`,
   body: `<div class="card read doc"><h1>없는 페이지예요</h1><p>주소가 바뀌었거나 잘못 적힌 것 같아요.</p><div class="all"><a href="${href(DEF, '')}"><span>🏠</span>처음으로 가기</a></div></div>` }));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);

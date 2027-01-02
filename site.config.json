@@ -64,5 +64,12 @@
   },
   "build": [
     "ko"
+  ],
+  "publish": [
+    "car-tax-2027",
+    "car-loan",
+    "car-salary",
+    "money-rank",
+    "leave-2027"
   ]
 }
